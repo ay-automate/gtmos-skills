@@ -109,8 +109,10 @@ node -e "const n=require('net');for(const p of [3000,3001,3004,5432])n.createSer
 >    other ports)?"
 > 2. Organization name.
 > 3. Owner email (the account you work as; Claude acts as an agent on its behalf).
-> 4. Approver email: a DIFFERENT person (or at least a different identity) from the owner. GTM OS
->    has a four-eyes rule: whoever proposes a change can never approve it.
+> 4. "Just you, or a team?" Just you (the default): you approve your own changes and no second
+>    person is needed. A team: a second person approves every change; then ask for the approver's
+>    email (a DIFFERENT person from the owner). Either way it can be changed later in
+>    Settings > Safety. Never ask a solo user for an approver.
 > 5. Version: "<local tag> (local images, no download)" or "stable" -- show the default.
 > 6. Ports: the defaults above, or the free ones you propose for each busy port.
 > 7. Provider keys: which do you have ready -- the AI model key first (Anthropic or OpenRouter;
@@ -130,18 +132,20 @@ node -e "const n=require('net');for(const p of [3000,3001,3004,5432])n.createSer
 ## Step 3 -- Install (new instance only)
 
 **Use existing:** skip this step. `<api>` = `http://127.0.0.1:3001`, `<owner env file>` = the path
-the user gave. If that org has no second admin yet, see step 7.
+the user gave. Read `org.approval_policy.get` in step 7 to see who approves there.
 
 **Install new:** the stack goes in the subfolder `instance/`, so its compose file and `.env` never
 mix with this agent workspace:
 
 ```bash
-gtm setup instance --org "<org name>" --email <owner> --approver-email <approver> \
+gtm setup instance --org "<org name>" --email <owner> --solo \
   --version <tag|stable> [--no-pull] \
   [--api-port <n>] [--console-port <n>] [--mcp-port <n>] [--postgres-port <n>] \
   --no-harness
 ```
 
+- Just you: `--solo` (setup records "I can approve my own changes" as the owner's choice). A team:
+  replace `--solo` with `--team --approver-email <approver>`.
 - `--no-harness`: this workspace already has the harness from `gtm init`.
 - Pass a `--*-port` flag only for a port the user changed. The generated `instance/.env` keeps
   `PUBLIC_API_URL` / `PUBLIC_CONSOLE_URL` / `PUBLIC_MCP_URL` in step with those ports.
@@ -157,8 +161,8 @@ gtm setup instance --org "<org name>" --email <owner> --approver-email <approver
   "run `/mcp` to reconnect the gtmos server" before you use the MCP tools again.
 
 Tell the user (never print the passwords): "GTM OS is running. Console: <console>. Your password is
-in `instance/.env` as `GTMOS_OWNER_PASSWORD`; the approver's is `GTMOS_APPROVER_PASSWORD` -- give it
-to the approver privately, I will never use it."
+in `instance/.env` as `GTMOS_OWNER_PASSWORD`." For a team add: "The approver's is
+`GTMOS_APPROVER_PASSWORD` -- give it to the approver privately, I will never use it."
 
 ## Step 4 -- Agent key, connect this workspace, check
 
@@ -337,29 +341,40 @@ connection in the console is the alternative.
 Finish with `instance.readiness` (or `gtm doctor`): show the "Required connections" that are still
 not live and what each needs.
 
-## Step 7 -- Approvals (four-eyes)
+## Step 7 -- Approvals
 
-Explain to the user, briefly: Claude PROPOSES every customer-facing action and every config change
-that goes live; a DIFFERENT human approves it. The approver signs in to the console AS THE APPROVER
-account and decides in **Approvals** (<console>/org/<org id>/approvals). You never use the
-approver's credentials and you never approve.
+Read `org.approval_policy.get`. Explain to the user, briefly: Claude PROPOSES every customer-facing
+action and every config change that goes live, and a person approves it in **Approvals**
+(<console>/org/<org id>/approvals). You never approve, and you never use anyone else's credentials.
 
-> **ASK THE USER** (existing instance with no second admin): "Your organization needs a second
-> admin to approve. Please run in YOUR own terminal (not here, so I never see the password):
+- `self_approval_allowed` (just you): the owner approves, signs and runs Claude's proposals in
+  person, in the console. No second admin is needed; do not ask for one.
+- `second_person_required` (a team): a DIFFERENT human approves. The approver signs in to the console
+  AS THE APPROVER account; you never use the approver's credentials.
+
+> **ASK THE USER** (only `second_person_required` with no second admin): "Your organization needs a
+> second admin to approve, or, if you work alone, choose 'I can approve my own changes' in
+> Settings > Safety (<console>/org/<org id>/safety). To add an admin, run in YOUR own
+> terminal (not here, so I never see the password):
 > `gtm member add --email <approver> --password '<a password>' --role admin --org <org id>` with
 > that instance's `.env` loaded, or invite them in Settings > Members
 > (<console>/org/<org id>/members)."
+> If they say they work alone, you may call `org.approval_policy.request_change`
+> `{"policy":"self_approval_allowed","reason":"<their words>"}`: it changes nothing until they click
+> Confirm in Settings > Safety.
 >
 > After "done": continue.
 
 When something you proposed is waiting (e.g. `connections.test`), report the approval id and the
-link, ask the user to have the approver approve it, and continue with other work.
+link, ask the user to approve it (or to have the approver approve it, in a team), and continue with
+other work.
 
 **Config goes live by sign + promote.** Definitions you seed land in `dev`; the runtime reads
 `prod`. Read `config.promotion_status` and, while `attention` is true, tell the user: "N definitions
-are in dev, not live. The approver opens Environments > Go live, clicks 'Review & sign all proposed
-(N)', then 'Promote dev -> prod', and approves + executes the promotion in Approvals." You may propose
-`env.promote`; you never sign (`definition.sign_many` is human-only, and never by the person you act for).
+are in dev, not live. Open Environments > Go live, click 'Review & sign all proposed (N)', then
+'Promote dev -> prod', and approve + execute the promotion in Approvals" (the user when just you,
+the approver in a team). You may propose `env.promote`; you never sign (`definition.sign_many` is
+human-only; in a team never by the person you act for).
 
 ## Step 8 -- Hand-off
 
