@@ -99,7 +99,7 @@ Every recommender, monitor and classifier is an AI agent, so the model key is st
 | Operation | Access | Use |
 |---|---|---|
 | `model.status` | read (`gtm_query`) | Is an AI available: the model key state, spend against the monthly cap, and whether the user's own agent (your key) was seen in the last 7 days (aiAvailable, reason, externalAgent). Read it before anything else. |
-| `model.connect` | **human only**: agent keys are refused | The user pastes a model key (OpenRouter or Anthropic first; OpenAI / Gemini also work): it is sealed, tested with a structured call, and the default model policy is published. Never ask for the key in chat and never write it to a file: send the user to the AI model step. |
+| `model.connect` | **human only**: agent keys are refused | The user pastes a model key (OpenRouter or Anthropic first; OpenAI / Gemini also work): it is sealed and tested with a structured call. Since GTM OS 0.3.1 it does not propose or publish a default model policy into a live environment (the result says `policy: skipped`): the model policy is set later in the console, by a person. Never ask for the key in chat and never write it to a file: send the user to the AI model step. |
 | `model.budget.set` | **human only**: agent keys are refused | The monthly model spend cap in dollars, or an explicit no-cap answer. The user sets it. |
 
 1. Call `model.status`. `configured` true: say which provider and model, and go on. `aiAvailable` true with

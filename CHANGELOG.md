@@ -4,6 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## Unreleased (planned 0.6.2, for GTM OS 0.3.1)
 
+- `gtmos-onboarding`: `model.connect` no longer says the default model policy is published. In GTM OS 0.3.1 it seals and tests the key and returns `policy: skipped` (nothing is proposed or published into a live environment); the model policy is set later in the console.
 - `gtmos-setup`: just you or a team. Setup asks "just you, or a team?" and never asks a solo user for a second approver: `gtm setup ... --solo` records "I can approve my own changes" as the owner's choice; a team uses `--team --approver-email <approver>`. Step 7 reads `org.approval_policy.get` and only asks for a second admin when the organization needs one (`second_person_required`). If a user who works alone is stuck on that, the agent may ask for the switch with `org.approval_policy.request_change`; it changes nothing until the owner clicks Confirm in Settings > Safety.
 
 ## 0.6.1 (2026-11-16)
