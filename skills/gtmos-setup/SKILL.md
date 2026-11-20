@@ -260,9 +260,12 @@ as Connections (stored per org, live at once, no container restart) -- never by 
 2. **looot** (`looot`): the only third-party data provider (enrichment, search, intent).
 3. **Resend** (`resend`): email sending when no Gmail / Microsoft 365 mailbox sends.
 
-A connection stored but never tested reads `configured_unverified`. `connections.test` is
-customer-facing: it is PROPOSED and the approver approves it (step 7); clicking **Test** on the
-connection in the console is the alternative.
+A connection stored but never tested reads `configured_unverified`. `connections.test`, `connections.preflight` and
+`crm.sync` run DIRECTLY with your agent key when the key is granted that app (Integrations > Agents): call them, read the
+result (`status`, `message`, `cached`) and fix what it says; do not ask a person to press Test or Sync. They are limited (6 checks a
+minute, one check per connection every 30 seconds, 100 a day per organization, one agent CRM sync every 10 minutes): on
+`RATE_LIMITED` wait `retryAfterMs`; on `FORBIDDEN` with `no_grant` or `app_not_granted` ask a person to grant the app, or call again with
+`mode: "propose"` and the approver approves it (step 7). `crm.sync` only reads the CRM. You never see a secret.
 
 4. **Composio** (the user's own apps: CRM, Search Console, Ahrefs, Slack, ...). In 0.3.0 there is NO
    Composio sign-in. The person links their Composio project once with a project key that starts with
@@ -364,7 +367,7 @@ action and every config change that goes live, and a person approves it in **App
 >
 > After "done": continue.
 
-When something you proposed is waiting (e.g. `connections.test`), report the approval id and the
+When something you proposed is waiting (e.g. `connections.test` with `mode: "propose"`), report the approval id and the
 link, ask the user to approve it (or to have the approver approve it, in a team), and continue with
 other work.
 
