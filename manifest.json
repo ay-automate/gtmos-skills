@@ -627,8 +627,8 @@
     },
     {
       "path": "skills/gtmos-engine-catalog/SKILL.md",
-      "sha256": "72ba91bd42aa9dd6e27f88e4480763f8ed59da83b94faff41d56a0147c7cb14b",
-      "bytes": 23314
+      "sha256": "bc24793962c2c22f2480d26336d3227d7869b8615104e9235a15418f8a09e860",
+      "bytes": 23326
     },
     {
       "path": "skills/gtmos-leads-buying-committee/SKILL.md",
@@ -1927,8 +1927,8 @@
     },
     {
       "path": "skills/model-providers/SKILL.md",
-      "sha256": "55f77d1256c5b37705114fefa09799ac7246cd3b9c7d5a8e04ce6b99d45cfd45",
-      "bytes": 5298
+      "sha256": "75302fdd38986b4eae4e7023b0f7dec423d38f80b9a57499b82c6520bfea4344",
+      "bytes": 5458
     },
     {
       "path": "skills/nango/SKILL.md",

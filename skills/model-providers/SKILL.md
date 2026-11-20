@@ -18,7 +18,7 @@ coverage map. Discover the live input and output schema with `gtm describe` befo
 the registry for the current organization is authoritative if it differs from this static guide.
 
 - Providers register with the ModelProviderRegistry; do not invoke provider SDKs directly from agent workflow code.
-- Anthropic is generate-only; OpenAI (`text-embedding-3-small`) and Gemini (`gemini-embedding-001`) serve generation and dimensions-aware embeddings -- whichever key the org has, or a `definition.model_policy` route for the `embedding` task class.
+- Anthropic is generate-only; OpenAI (`text-embedding-3-small`), Gemini (`gemini-embedding-001`) and OpenRouter (`openai/text-embedding-3-small`, width-checked against the stored width) serve generation and dimensions-aware embeddings -- whichever key the org has first, or a `definition.model_policy` route for the `embedding` task class.
 - Missing key degrades to the kernel fixture backend. Region-specific routing fails closed without a configured endpoint.
 
 ## Connect it
@@ -36,7 +36,7 @@ through its documented operator workflow.
 
 - Model calls return generated text or embeddings plus usage, cost, and provenance to the gateway.
 - They do not directly read/write `gtm.*` records; the invoking operation determines object access.
-- OpenAI and Gemini embeddings must respect requested dimensions.
+- OpenAI, Gemini and OpenRouter embeddings must respect requested dimensions (OpenRouter rejects any other width).
 
 Read and write records through registered operations and `gtm.*` objects only. A vendor-side
 record is not automatically a canonical GTM OS record; use the connector's declared mapping and
@@ -56,7 +56,7 @@ Model spend is quoted/reserved/settled by the gateway; respect route budgets and
 - No API key: fixture backend may answer; don't call it live provider output.
 - Region unavailable: configure the correct regional endpoint; fail closed.
 - 429/transport error: gateway may fail over according to policy; don't create a parallel raw SDK call.
-- Wrong capability: embeddings come from OpenAI or Gemini; Anthropic has no embedding model (generate only). No OpenAI/Gemini key: semantic search is text-only.
+- Wrong capability: embeddings come from OpenAI, Gemini or OpenRouter (width-checked); Anthropic has no embedding model (generate only). No such key: semantic search is text-only.
 
 - Check the connection state and provider health before retrying; use the connector's fixture mode only for development.
 - Read the operation error and lineage/receipt before changing inputs or repeating a write.
