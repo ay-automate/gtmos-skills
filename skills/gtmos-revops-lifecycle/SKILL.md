@@ -23,7 +23,7 @@ metadata:
 
 **2. Find the gaps.** `stage_map.unmapped` Q lists CRM stage values with no meaning yet (they are held for review, never defaulted). `journey.funnel` Q shows counts and conversion between stages; quote it with the window it covers, and say "not enough data yet" when stages are thin. `routing.reconcile` D shows unowned records.
 
-**3. Propose changes.** New stages, mappings, scoring thresholds or routing rules are drafted and proposed with `config.propose_changeset` M; a person signs them (`definition.propose_for_signing`). Mapping help: `stage_map.suggest` Q. Nothing in the lifecycle changes silently.
+**3. Propose changes.** New stages, mappings, scoring thresholds or routing rules are drafted and proposed with `config.propose_changeset` M; once a change is approved, running the approved `config.apply` already sends the new definitions for signing; then a human runs `definition.sign` / `definition.sign_many` (older drafts: `definition.propose_for_signing` or the Drafts group in Go live). Mapping help: `stage_map.suggest` Q. Nothing in the lifecycle changes silently.
 
 **4. Make it run.** Handoff SLAs and alerts become plays (gtmos-ops-marketing-loops), owner assignment uses `routing.assign`, and qualification uses the Score engine (gtmos-score-icp).
 

@@ -37,7 +37,7 @@ In GTM OS the ICP is not a spreadsheet; it is the org's **signed scoring model**
 
 **3. Explain before you change.** For "why is this account tier 2?", call `score.explain_subject {subjectType: "gtm.account", subjectId}`: factors with points and maximum, greyed signals (data source not wired, never imputed), top signals, reasons. Quote those, not a recomputation.
 
-**4. Propose the change.** Draft the new spec and submit it with `config.propose_changeset` (then `config.validate_changeset` and `config.compute_impact` to show what moves). Submit the published version for sign-off with `definition.propose_for_signing`. A different person signs it (`definition.sign`, human only); signing triggers a re-score of every stale account. Tell the user what will change and that it waits for their sign-off.
+**4. Propose the change.** Draft the new spec and submit it with `config.propose_changeset` (then `config.validate_changeset` and `config.compute_impact` to show what moves). Once it is approved, running the approved `config.apply` already sends the new definitions for signing; then a human runs `definition.sign` / `definition.sign_many` (older drafts: `definition.propose_for_signing` or the Drafts group in Go live). A different person signs it (a solo owner under self_approval_allowed signs their own; `definition.sign`, human only); signing triggers a re-score of every stale account. Tell the user what will change and that it waits for their sign-off.
 
 **5. Learn from outcomes.** Prefer these over hand-tuning once the org has outcomes.
 

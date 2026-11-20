@@ -229,7 +229,7 @@ overridden at all.
    `approved`, `pending_approval` (a different human approves: rule 7) or `failed` (say why; the card
    stays editable). A card whose draft is not complete yet is refused with VALIDATION_FAILED and its
    `issues` (e.g. an `icp` card with no rules on an org without closed-won deals): fill it with the
-   user's own criteria (`onboarding.card.edit`), or skip it. The `icp` card also holds
+   user's own criteria (`onboarding.card.edit`), or the person skips it (press Later). The `icp` card also holds
    `disqualifiers` (who never fits, whatever the traits: a relationship status, an account field in /
    not in a list, a signal kind within N days, or a signed suppression reason such as `competitor`; each
    caps the fit score at `cap`): ask the user for them, never guess. The `consent` card carries

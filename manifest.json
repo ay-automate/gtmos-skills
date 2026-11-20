@@ -627,8 +627,8 @@
     },
     {
       "path": "skills/gtmos-engine-catalog/SKILL.md",
-      "sha256": "bc24793962c2c22f2480d26336d3227d7869b8615104e9235a15418f8a09e860",
-      "bytes": 23326
+      "sha256": "dfa993accb77a10e1a38ccb5cde661af78886fdcacb48bd91818f1fe5810f446",
+      "bytes": 23402
     },
     {
       "path": "skills/gtmos-leads-buying-committee/SKILL.md",
@@ -972,8 +972,8 @@
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
-      "sha256": "eb79bdb98cec9dfee44213092f718e58453fb17055d1e9cd6a3729171470d579",
-      "bytes": 61862
+      "sha256": "f23b4203f17d3cd432a151c283ed8dcc3721789a9aada6373c41ea2076ce952f",
+      "bytes": 61888
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/SKILL.md",
@@ -1087,8 +1087,8 @@
     },
     {
       "path": "skills/gtmos-outreach-sequences/SKILL.md",
-      "sha256": "eb56ca95bf7b4b0db5e155ade87da338f7f889d27858998d553e28de60389dca",
-      "bytes": 10511
+      "sha256": "bcf5f5bded15beb2b6db4bf7cafee227e19cd718a55188b6e4f1b6ad474e6e7c",
+      "bytes": 10685
     },
     {
       "path": "skills/gtmos-research-account/SKILL.md",
@@ -1137,8 +1137,8 @@
     },
     {
       "path": "skills/gtmos-revops-lifecycle/SKILL.md",
-      "sha256": "52268afdc010febc62a025a351373fd581042f4e75f2ca2c49374ddad98e3eb4",
-      "bytes": 17817
+      "sha256": "ab4cd9ad83b532017412542078dd85a329752b288e5df11231e38f60f1595e69",
+      "bytes": 18013
     },
     {
       "path": "skills/gtmos-revops-lifecycle/references/automation-playbooks.md",
@@ -1237,8 +1237,8 @@
     },
     {
       "path": "skills/gtmos-score-icp/SKILL.md",
-      "sha256": "6ba31cfba65dfc1a45c9d624f7265c4c1dd6adb4f879a27d918df6cc6a4a4972",
-      "bytes": 25344
+      "sha256": "fbf62a9b49094c264eb0c9053a79978185a0f38e667c58ee982702b9d07d181d",
+      "bytes": 25567
     },
     {
       "path": "skills/gtmos-score-icp/references/clay-icp-matrix-builder.md",
