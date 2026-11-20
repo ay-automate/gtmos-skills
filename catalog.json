@@ -80,7 +80,7 @@
     { "name": "gtmos-engine-catalog", "category": "agents", "origin": "gtmos", "summary": "The GTM OS engines, what each reads and how to verify it live." },
     { "name": "gtmos-source-mapping", "category": "crm", "origin": "gtmos", "summary": "Map any connected app's records into the GTM OS ontology." },
     { "name": "composio", "category": "agents", "origin": "gtmos", "summary": "Composio in GTM OS: connected apps, CRM of record, data sources and outbound rails." },
-    { "name": "mcp", "category": "agents", "origin": "gtmos", "summary": "Use any MCP server's tools as GTM OS capability backends." },
+    { "name": "gtmos-mcp", "category": "agents", "origin": "gtmos", "summary": "Use any MCP server's tools as GTM OS capability backends." },
     { "name": "nango", "category": "agents", "origin": "gtmos", "summary": "Nango-backed connections in GTM OS." },
     { "name": "model-providers", "category": "agents", "origin": "gtmos", "summary": "Anthropic, OpenAI and Gemini as GTM OS model providers." },
     { "name": "output-docgen", "category": "agents", "origin": "gtmos", "summary": "Generate DOCX and PDF documents through GTM OS." },

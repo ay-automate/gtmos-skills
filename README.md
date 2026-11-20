@@ -262,7 +262,7 @@ Setup, onboarding, the engine catalog, plays and loops, and the connectors agent
 | [`gtmos-onboarding`](skills/gtmos-onboarding/SKILL.md) | Guide one organization through the GTM OS setup wizard over MCP. | GTM OS |
 | [`gtmos-engine-catalog`](skills/gtmos-engine-catalog/SKILL.md) | The GTM OS engines, what each reads and how to verify it live. | GTM OS |
 | [`composio`](skills/composio/SKILL.md) | Composio in GTM OS: connected apps, CRM of record, data sources and outbound rails. | GTM OS |
-| [`mcp`](skills/mcp/SKILL.md) | Use any MCP server's tools as GTM OS capability backends. | GTM OS |
+| [`gtmos-mcp`](skills/gtmos-mcp/SKILL.md) | Use any MCP server's tools as GTM OS capability backends. | GTM OS |
 | [`nango`](skills/nango/SKILL.md) | Nango-backed connections in GTM OS. | GTM OS |
 | [`model-providers`](skills/model-providers/SKILL.md) | Anthropic, OpenAI and Gemini as GTM OS model providers. | GTM OS |
 | [`output-docgen`](skills/output-docgen/SKILL.md) | Generate DOCX and PDF documents through GTM OS. | GTM OS |

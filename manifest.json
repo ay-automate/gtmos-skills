@@ -187,8 +187,8 @@
     },
     {
       "path": "skills/composio/SKILL.md",
-      "sha256": "31bdb928a2ad783dcfbb7cfd4de010470c277acb7bcbc203f1dba3ee83e5ea71",
-      "bytes": 16614
+      "sha256": "e61a53da137cac44c2198c4a6a2ba166cf3516a734887fc3fce9615c84dec18a",
+      "bytes": 16620
     },
     {
       "path": "skills/ga4/SKILL.md",
@@ -964,6 +964,11 @@
       "path": "skills/gtmos-marketing-positioning/references/brand-voice.md",
       "sha256": "938b57ca041efc9c74dd11c8e4a2279c754aa17cfafc569a4c4886f861a615b1",
       "bytes": 8388
+    },
+    {
+      "path": "skills/gtmos-mcp/SKILL.md",
+      "sha256": "4c5bae8e174551a979e7768645ea2af1f2c0b2af784d727b1e9cec0038aed5d6",
+      "bytes": 6308
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
@@ -1919,11 +1924,6 @@
       "path": "skills/looot/SKILL.md",
       "sha256": "e58eba11da5e13917fe56c69345a610dca754bdcbc53683a630dc6d595598cc8",
       "bytes": 12743
-    },
-    {
-      "path": "skills/mcp/SKILL.md",
-      "sha256": "d5427bedefe60ab50967eae84fc297c1d020a7e8ba48bbd94445d6096b855600",
-      "bytes": 6296
     },
     {
       "path": "skills/model-providers/SKILL.md",

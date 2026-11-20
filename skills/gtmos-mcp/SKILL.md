@@ -1,9 +1,9 @@
 ---
-name: mcp
+name: gtmos-mcp
 description: Use when the GTM engineer wants GTM OS to use tools from an MCP (Model Context Protocol) server -- the organization's own servers, added per org in Integrations > Connections > MCP servers (mcp_servers.*), with no restart.
 ---
 
-# mcp with GTM OS
+# gtmos-mcp with GTM OS
 
 ## When to use this skill
 

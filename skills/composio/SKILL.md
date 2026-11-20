@@ -63,7 +63,7 @@ mapping -- see `gtmos-source-mapping` (card: a connected app > Map to ontology).
 
 **Composio vs your own MCP servers.** For an MCP server that is not an app in the Apps grid -- an
 internal tool, a vendor's MCP endpoint -- do not route it through Composio: add it per org in
-Integrations > Connections > **MCP servers** (`mcp_servers.*`, see the `mcp` skill) and bind its
+Integrations > Connections > **MCP servers** (`mcp_servers.*`, see the `gtmos-mcp` skill) and bind its
 tools as `mcp:<server>:<tool>`.
 
 Disconnect an app account with `integrations.disconnect` (humans only; it deletes the connection at
