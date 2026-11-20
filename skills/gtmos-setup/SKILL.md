@@ -241,14 +241,12 @@ Check what is missing first: `instance.readiness` (or `gtm doctor`). Provider ke
 as Connections (stored per org, live at once, no container restart) -- never by editing
 `instance/.env`. For each key below (the user told you in step 2 which they have ready):
 
-> **ASK THE USER** (per provider): "Paste your <provider> key in the console (private, recommended):
-> <console>/org/<org id>/connections > Add a connection > <provider>. Or paste it here and I will
-> store it -- but a key pasted in chat stays visible in this transcript."
+> **ASK THE USER** (per provider): never take a key pasted in chat. Call `connections.request_secret`
+> `{"provider":"<provider>","label":"<provider>"}` (or `{"connectionId":"<id>"}` to replace a key), give the
+> person the returned `item.url`, and tell them to type the key there (private; it goes from their browser to
+> GTM OS and never through you).
 >
-> If they used the console: wait for "done", then check `instance.readiness`.
-> If they pasted it in chat: store it with `connections.create` (POST, the agent key works) and
-> never repeat the key afterwards:
-> `{"provider":"<provider>","label":"<provider>","secret":"<key>"}`.
+> Then wait for "done" and check `instance.readiness`. Never ask for the key in chat and never repeat one.
 
 1. **AI model (the first setup step, do it before anything else):** every recommender, monitor and
    classifier in GTM OS is an AI agent, so the model key comes first. Anthropic and OpenRouter are the

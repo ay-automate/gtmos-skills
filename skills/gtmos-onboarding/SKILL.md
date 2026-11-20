@@ -100,7 +100,7 @@ Every recommender, monitor and classifier is an AI agent, so the model key is st
 |---|---|---|
 | `model.status` | read (`gtm_query`) | Is an AI available: the model key state, spend against the monthly cap, and whether the user's own agent (your key) was seen in the last 7 days (aiAvailable, reason, externalAgent). Read it before anything else. |
 | `model.connect` | **human only**: agent keys are refused | The user pastes a model key (OpenRouter or Anthropic first; OpenAI / Gemini also work): it is sealed and tested with a structured call. Since GTM OS 0.3.1 it does not propose or publish a default model policy into a live environment (the result says `policy: skipped`): the model policy is set later in the console, by a person. Never ask for the key in chat and never write it to a file: send the user to the AI model step. |
-| `model.budget.set` | **human only**: agent keys are refused | The monthly model spend cap in dollars, or an explicit no-cap answer. The user sets it. |
+| `model.budget.set` | **agent** | The monthly model spend cap in dollars, or an explicit no-cap answer. An agent may lower it at once; raising or removing it is a proposal the user approves. |
 
 1. Call `model.status`. `configured` true: say which provider and model, and go on. `aiAvailable` true with
    reason `agent_only`: you (the user's own agent) are the AI; the user may still add a key so GTM OS generates
@@ -382,9 +382,9 @@ GTM OS 0.2.7).
 | `policy.guardrails.get` | read (`gtm_query`) | The caps, quiet hours, timezone and channels in force. |
 | `policy.engine_modes.get` | read (`gtm_query`) | Each engine's dry / live mode. |
 | `policy.get_autonomy_scopes` | read (`gtm_query`) | The autonomy grants (org baseline and per engine). |
-| `policy.set_dry_mode` | **human only**: agent keys are refused | Dry mode: part of the trust card, a human approves it. |
+| `policy.set_dry_mode` | **agent** | Needs engine.configure (the `build` scope). Dry mode: part of the trust card. An agent may turn it ON; turning it off stays with a person. |
 | `policy.guardrails.set` | **human only**: agent keys are refused | Caps, quiet hours, timezone, channels: part of the trust card, a human approves it. |
-| `policy.engine_modes.set` | **human only**: agent keys are refused | Engine live / dry: part of the autonomy card (and Launch), a human approves it. |
+| `policy.engine_modes.set` | **agent** | Needs engine.configure (the `build` scope). Engine live / dry: part of the autonomy card (and Launch); an agent may set an engine dry, going live is a proposal a person approves. |
 | `policy.set_autonomy_scope` | **human only**: agent keys are refused | Autonomy grants: part of the autonomy card, a human approves it. |
 | `roles.list` | read (`gtm_query`) | Role profiles (Operator, Ops lead, Exec, Engineer + custom) with keepsSetupAuthority, who holds which, setupStewards, the KPI / action catalog. |
 | `roles.my_dashboard` | read (`gtm_query`) | The caller's seat dashboard (an agent sees its delegator's). |
@@ -516,7 +516,6 @@ screen and the button, and record it as an Open item.
 | Refused for agents | What you do instead |
 |---|---|
 | `model.connect` | Never ask for the model key in chat or write it to a file. Send the user to Setup > AI model (paste, Test and save); read model.status afterwards. |
-| `model.budget.set` | The user sets the monthly model spend cap in Setup > AI model (an agent never raises its own spend limit). |
 | `profile.arrBand` | Never ask for it, never store it. Tell the user to set it in Setup > Welcome themselves (or leave it empty: it stays private). |
 | `composio.connect` | Connecting a new app is an OAuth sign-in: give the user the console link (Connections > Composio > Connect), then run composio.sync_connections when they say done. |
 | `money.settings.set` | Prepare the money card (edit it to what the user confirmed); the user approves it in Setup > Your definitions. |
@@ -525,9 +524,7 @@ screen and the button, and record it as an Open item.
 | `brand.set` | Prepare the brand_voice card from their words and their brand documents; the user approves it in Setup > Your definitions. |
 | `buying_roles.set` | Prepare the buying_roles card; the user approves it in Setup > Rules. |
 | `privacy.settings.set` | Prepare the consent card; the user approves it in Setup > Rules. |
-| `policy.set_dry_mode` | Prepare the trust card; the user approves it in Setup > Rules. |
 | `policy.guardrails.set` | Prepare the trust card (caps, quiet hours, timezone, channels); the user approves it in Setup > Rules. |
-| `policy.engine_modes.set` | Prepare the autonomy card; the user approves it in Setup > Rules. Engines go live only at Launch, per that approved card. |
 | `policy.set_autonomy_scope` | Prepare the autonomy card; the user approves it in Setup > Rules. |
 | `roles.upsert` | Describe the profile the user wants (base role, denied operations, KPIs, actions: it only narrows); an owner / admin creates it in Settings > Members. |
 | `roles.assign` | Save the seats with onboarding.seats.set (its roles.errors is expected); an owner / admin saves them again in Setup > Rules, or assigns the profile in Settings > Members (never the sole owner as Operator or Exec: LAST_OWNER_NARROWING). |

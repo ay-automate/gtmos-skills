@@ -37,7 +37,7 @@ Skills to read for the details: `gtmos-ads-campaigns`, `gtmos-ads-creative`, `gt
 
 **6. Young campaigns.** A campaign with too few conversions for a stable CAC gets "not enough data yet" and a hold, not a verdict.
 
-**Human-only.** `money.settings.set`, `policy.guardrails.set`, `policy.engine_modes.set`, `runtime.approve_action`, `runtime.execute_action`.
+**Human-only.** `money.settings.set`, `policy.guardrails.set`, `runtime.approve_action`, `runtime.execute_action`.
 
 **What you hand back.** Spend against cap, then per campaign: spend, platform conversions, attributed revenue, real CAC against target (each with its operation), the verdict (scale, hold, cut, not enough data) and the proposal id if you proposed one.
 

@@ -12,8 +12,8 @@
     },
     {
       "path": "agents/ads-analyst.md",
-      "sha256": "8035b83c70b65c6664744ee62c9f7c7cc55e80f5eede768663b30a496a9090cf",
-      "bytes": 11135
+      "sha256": "939dc6a872df11a15b87c9b26d3c4dfb7a04be2e892395bce652dc105ef261cd",
+      "bytes": 11108
     },
     {
       "path": "agents/competitive-analyst.md",
@@ -32,8 +32,8 @@
     },
     {
       "path": "agents/data-steward.md",
-      "sha256": "a76e4be7acc4ad62a4fcb850ec322310f1980edf4086b0194ba3e7ce4fe1a83a",
-      "bytes": 10640
+      "sha256": "6da41322b111dfcf2ae6d9ec04b3b755aa55796b36c96a6b39f3ed488142d38f",
+      "bytes": 10615
     },
     {
       "path": "agents/deal-reviewer.md",
@@ -47,8 +47,8 @@
     },
     {
       "path": "agents/gtm-operator.md",
-      "sha256": "fb5625fd45875fa2058273dd80c437e5cec795406ac71f55c6d8dda4fbb2b443",
-      "bytes": 10403
+      "sha256": "25db51af273856b9da7a644150b6af37b65b5df99639627fcc31b4e7036276c0",
+      "bytes": 10353
     },
     {
       "path": "agents/revops-analyst.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "skills/GTMOS-RULES.md",
-      "sha256": "4936e3e99b02496d4894fafddfbc2bd592fe016938162e2d282c3f4472176be2",
-      "bytes": 5842
+      "sha256": "ca01bdb5956f7845df2f734d749ed55bc75d298a5aee185abd89b14a48d3a9c3",
+      "bytes": 5817
     },
     {
       "path": "skills/ads/SKILL.md",
@@ -972,8 +972,8 @@
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
-      "sha256": "f23b4203f17d3cd432a151c283ed8dcc3721789a9aada6373c41ea2076ce952f",
-      "bytes": 61888
+      "sha256": "22982d2ccd47fa1c42c6b5daa3e8d918bc80cdf94672a7f3288693e30a9d5c11",
+      "bytes": 61676
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/SKILL.md",
@@ -1782,8 +1782,8 @@
     },
     {
       "path": "skills/gtmos-setup/SKILL.md",
-      "sha256": "0617a946a60e5eba5805c7eeac280939d1824d89fb9cda6ec7cd193d967d3d98",
-      "bytes": 25376
+      "sha256": "875418e269dcf6aac000eb744b8f3159f62fef4f066cde79989315466035de54",
+      "bytes": 25286
     },
     {
       "path": "skills/gtmos-signals-account-digest/SKILL.md",

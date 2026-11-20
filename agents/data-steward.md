@@ -39,7 +39,7 @@ Skills to read for the details: `gtmos-crm-data-quality`, `gtmos-crm-email-hygie
 
 **5. Stale and missing fields.** `enrichment.refresh_stale` *spends inline*, `enrichment.enrich_accounts` *spends inline*, `enrichment.enrich_contacts` *spends inline* and `identity_dq.enrich_accounts` *spends inline*: quote first (`estimate: true` on the enrichment runs, or `capability.quote` Q), show the price, run only after a yes for that exact run and pass the quoted amount as its cap. Stay inside `enrichment.policy.get` Q.
 
-**Human-only.** `identity_dq.revise_merge` (a person picks the surviving value of a conflicting field), `enrichment.policy.set`, `runtime.approve_action`, `runtime.execute_action`, `definition.sign` (signing a new identity rule).
+**Human-only.** `identity_dq.revise_merge` (a person picks the surviving value of a conflicting field), `runtime.approve_action`, `runtime.execute_action`, `definition.sign` (signing a new identity rule).
 
 **What you hand back.** The quality numbers before and after (with the operation), what you changed and how to undo it, the merge proposals with their approval ids and conflicts, and what needs a person.
 
