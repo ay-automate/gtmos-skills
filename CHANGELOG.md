@@ -4,6 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## Unreleased (planned 0.6.2, for GTM OS 0.3.1)
 
+- Messaging add-on wording: Unipile is the messaging add-on that sends LinkedIn invites and messages today; more channels are planned and no skill claims other channels. `gtmos-engine-catalog`, `gtmos-setup`, `unipile` and the catalog summary say so, and that a LinkedIn app connection cannot send invites or messages.
 - `mcp` is renamed `gtmos-mcp`: the old name shadowed Claude Code's built-in `/mcp` command. Folder, skill name, catalog, README index, marketplace and the `composio` skill reference are updated.
 - `gtmos-onboarding`: `model.connect` no longer says the default model policy is published. In GTM OS 0.3.1 it seals and tests the key and returns `policy: skipped` (nothing is proposed or published into a live environment); the model policy is set later in the console.
 - `gtmos-setup`: just you or a team. Setup asks "just you, or a team?" and never asks a solo user for a second approver: `gtm setup ... --solo` records "I can approve my own changes" as the owner's choice; a team uses `--team --approver-email <approver>`. Step 7 reads `org.approval_policy.get` and only asks for a second admin when the organization needs one (`second_person_required`). If a user who works alone is stuck on that, the agent may ask for the switch with `org.approval_policy.request_change`; it changes nothing until the owner clicks Confirm in Settings > Safety.

@@ -5,6 +5,8 @@ description: Use when a GTM workflow needs LinkedIn profile, inbox, connection, 
 
 # unipile with GTM OS
 
+Messaging add-on (Unipile): LinkedIn invites and messages today; more channels are planned. A LinkedIn app connection cannot send invites or messages.
+
 ## When to use this skill
 
 Use when a GTM workflow needs LinkedIn profile, inbox, connection, or outreach capabilities through the GTM OS Unipile connector.

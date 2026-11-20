@@ -171,7 +171,7 @@ Cold outreach, sequences, LinkedIn, prospecting, buying signals, inbound triage,
 | [`gtmos-outreach-linkedin`](skills/gtmos-outreach-linkedin/SKILL.md) | LinkedIn connection notes, first messages and follow-ups on the org's LinkedIn seats, every send approved by a person. | [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) |
 | [`gmail`](skills/gmail/SKILL.md) | Gmail sending and reply ingestion in GTM OS. | GTM OS |
 | [`resend`](skills/resend/SKILL.md) | Resend as a GTM OS sender. | GTM OS |
-| [`unipile`](skills/unipile/SKILL.md) | LinkedIn steps through Unipile in GTM OS (human-only sends). | GTM OS |
+| [`unipile`](skills/unipile/SKILL.md) | Messaging add-on (Unipile): LinkedIn invites and messages today, more channels planned (human-only sends). | GTM OS |
 | [`cal-com`](skills/cal-com/SKILL.md) | Cal.com booking in GTM OS. | GTM OS |
 | [`webform`](skills/webform/SKILL.md) | Inbound web forms into GTM OS. | GTM OS |
 | [`gtmos-looot`](skills/gtmos-looot/SKILL.md) | Read first for any looot work in GTM OS: the governed data-acquisition layer. | GTM OS |

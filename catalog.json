@@ -90,7 +90,7 @@
     { "name": "google-calendar", "category": "crm", "origin": "gtmos", "summary": "Google Calendar meetings in GTM OS." },
     { "name": "gmail", "category": "outbound", "origin": "gtmos", "summary": "Gmail sending and reply ingestion in GTM OS." },
     { "name": "resend", "category": "outbound", "origin": "gtmos", "summary": "Resend as a GTM OS sender." },
-    { "name": "unipile", "category": "outbound", "origin": "gtmos", "summary": "LinkedIn steps through Unipile in GTM OS (human-only sends)." },
+    { "name": "unipile", "category": "outbound", "origin": "gtmos", "summary": "Messaging add-on (Unipile): LinkedIn invites and messages today, more channels planned (human-only sends)." },
     { "name": "cal-com", "category": "outbound", "origin": "gtmos", "summary": "Cal.com booking in GTM OS." },
     { "name": "webform", "category": "outbound", "origin": "gtmos", "summary": "Inbound web forms into GTM OS." },
     { "name": "gtmos-looot", "category": "outbound", "origin": "gtmos", "summary": "Read first for any looot work in GTM OS: the governed data-acquisition layer." },

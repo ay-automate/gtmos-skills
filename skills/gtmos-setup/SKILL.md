@@ -335,7 +335,7 @@ connection in the console is the alternative.
    > `nslookup -type=TXT _dmarc.<domain>`. Not visible yet: DNS can take time; continue and
    > re-check before go-live.
 
-6. **Unipile** (LinkedIn) -- optional. Ask whether they want LinkedIn steps; if yes they add it on
+6. **Messaging add-on (Unipile)** -- optional. Today it sends LinkedIn invites and messages; more channels are planned. Ask whether they want LinkedIn steps; if yes they add it on
    the Unipile card of the Connections page (API key + DSN).
 
 Finish with `instance.readiness` (or `gtm doctor`): show the "Required connections" that are still
