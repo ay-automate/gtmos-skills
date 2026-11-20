@@ -2,7 +2,7 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/); each release is a git tag with `manifest.json` attached.
 
-## Unreleased (planned 0.6.2, for GTM OS 0.3.1)
+## 0.6.2 (for GTM OS 0.3.1)
 
 - Go live signing: running the approved `config.apply` already sends the new definitions for signing, so skills no longer tell a person to call `definition.propose_for_signing` after it. A human then runs `definition.sign` / `definition.sign_many` (older drafts: `definition.propose_for_signing` or the Drafts group in Go live). The lifecycle line is now: ChangeSet approved and run (proposed for signing in the same step) -> a different human signs (a solo owner under `self_approval_allowed` signs their own). Touches `gtmos-engine-catalog`, `gtmos-outreach-sequences`, `gtmos-revops-lifecycle`, `gtmos-score-icp`.
 - `gtmos-onboarding` wizard lines: `onboarding.card.skip` is a person only (agents are refused; tell the person to press Later), and `onboarding.get` `satisfiedCards` are definitions signed in dev or prod and settings a person saved, never a proposal.
