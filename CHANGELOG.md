@@ -2,6 +2,10 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/); each release is a git tag with `manifest.json` attached.
 
+## 0.6.3 (for GTM OS 0.3.1)
+
+- `GTMOS-RULES` rule 8: the spends-inline list now names `proof.draft_from_sources` (it reads the website through `capability.acquire`), `seo_geo.accuracy_fix` and `seo_geo.suggest_tracked_prompts` (each calls the org's model inside its own call). The list matches every operation the GTM OS registry flags `spendsInline` that an agent could call.
+
 ## 0.6.2 (for GTM OS 0.3.1)
 
 - `gtmos-setup`: `connections.test`, `connections.preflight` and `crm.sync` run directly with a granted agent key (rate-limited); `mode: "propose"` keeps the approval path.

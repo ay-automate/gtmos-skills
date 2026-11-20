@@ -1,6 +1,6 @@
 {
   "name": "gtmos-skills",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "repository": "https://github.com/ay-automate/gtmos-skills",
   "skills": 107,
   "agents": 11,
@@ -172,8 +172,8 @@
     },
     {
       "path": "skills/GTMOS-RULES.md",
-      "sha256": "521fb690f11b004afe94236d2c0921bd936a05c2e96151206713fa1ce0e9a30b",
-      "bytes": 5851
+      "sha256": "14c7e4396e935f3a9c125b1a21b8c4161b436488dfdd97317db0b515169cad87",
+      "bytes": 5938
     },
     {
       "path": "skills/ads/SKILL.md",
