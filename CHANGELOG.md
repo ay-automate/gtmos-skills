@@ -4,6 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## Unreleased (planned 0.6.2, for GTM OS 0.3.1)
 
+- `gtmos-onboarding` wizard lines: `onboarding.card.skip` is a person only (agents are refused; tell the person to press Later), and `onboarding.get` `satisfiedCards` are definitions signed in dev or prod and settings a person saved, never a proposal.
 - OpenRouter embeddings: `model-providers` and `gtmos-engine-catalog` say embeddings come from OpenAI, Gemini or OpenRouter (`openai/text-embedding-3-small`, width-checked; OpenRouter rejects any other width), whichever key the org has first or a `definition.model_policy` route for the `embedding` task class.
 - `gtmos-setup`: sign-in uses `gtm login --instance <instance dir>` instead of reading `instance/.env` with `sed` or handing the agent the owner password; the org id comes from the line `gtm setup` printed. The skill says the agent never prints or asks for the owner password and never reads a `.env` file, and no longer offers typing the owner password in chat.
 - Messaging add-on wording: Unipile is the messaging add-on that sends LinkedIn invites and messages today; more channels are planned and no skill claims other channels. `gtmos-engine-catalog`, `gtmos-setup`, `unipile` and the catalog summary say so, and that a LinkedIn app connection cannot send invites or messages.

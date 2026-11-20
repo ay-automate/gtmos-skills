@@ -83,7 +83,7 @@ Operations for every screen:
 
 | Operation | Access | Use |
 |---|---|---|
-| `onboarding.get` | read (`gtm_query`) | The session (status, currentStep, completedSteps, profile, version), cards with evidence, runbook, docs checklist, seats, plan, progress. Read it first and after every write. |
+| `onboarding.get` | read (`gtm_query`) | The session (status, currentStep, completedSteps, profile, version), cards with evidence, runbook, docs checklist, seats, plan, progress. Read it first and after every write. `satisfiedCards` are definitions signed in dev or prod and settings a person saved, never a proposal. |
 | `onboarding.update` | you may call it (`gtm_act`) | Save answers the USER gave (profile, pains, engines, sources, team, stakeholders) and step progress (completeStep / reopenStep / currentStep). Always pass expectedVersion. |
 | `asks.list` | read (`gtm_query`) | The org's open asks (access requests, document requests, questions) with their numbers and owners. |
 | `asks.get` | read (`gtm_query`) | One open ask. |
@@ -222,8 +222,8 @@ overridden at all.
    opens a numbered question ask; without a model the card says so (`evidence.model`). Edited,
    approved, pending and skipped cards are kept (pass `force` only when the user asks to redraft one).
 3. For each card of this step (`onboarding.get` `cards`), show the draft WITH its evidence (rule 3).
-   The user confirms, changes or skips it: `onboarding.card.edit` (shape per card in the reference)
-   / `onboarding.card.skip`.
+   The user confirms, changes or skips it: you change a draft with `onboarding.card.edit` (shape per card in the reference);
+   skipping is a person only (an agent is refused): tell the person to press Later.
 4. Approve with `onboarding.card.approve` only what the card table lets you; for the rest, tell the
    user to approve it in Setup > Your definitions (rule 5). The answer's `card.status` is
    `approved`, `pending_approval` (a different human approves: rule 7) or `failed` (say why; the card
@@ -308,7 +308,7 @@ The cards of this screen and who can approve them:
 | `onboarding.request_docs` | you may call it (`gtm_act`) | Ask for the setup documents (ICP notes, stage definitions, pricing, brand voice, suppression lists, DPA) as numbered open asks. |
 | `onboarding.draft_cards` | you may call it (`gtm_act`) | Needs engine.configure (the `build` scope). Draft the definition cards from the org's own data, answers and documents (mode auto: the org's model drafts with cited evidence, else the deterministic drafter with the reason). Each draft carries its evidence. |
 | `onboarding.card.edit` | you may call it (`gtm_act`) | Needs engine.configure (the `build` scope). Change a card's draft to a value the user confirmed. |
-| `onboarding.card.skip` | you may call it (`gtm_act`) | Needs engine.configure (the `build` scope). Skip a card for now, or reopen it. |
+| `onboarding.card.skip` | agents refused (a person only) | A person only: you prepare and approve (a person confirms); tell the person to press Later. |
 | `onboarding.card.approve` | you may call it (`gtm_act`) | Needs engine.configure (the `build` scope). Publish a card through the operation that owns it, as the caller. Only for the cards the card table lets you finish: a human-only target refuses you and marks the card failed. |
 | `stage_map.unmapped` | read (`gtm_query`) | CRM stage values not mapped to a canonical stage yet (real values from the CRM): the crm_stages card. |
 | `stage_map.suggest` | read (`gtm_query`) | Deterministic stage mapping suggestions. |
