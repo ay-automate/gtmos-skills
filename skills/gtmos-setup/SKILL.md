@@ -17,13 +17,14 @@ Conventions used below:
   and miss Docker's port). Browser links use the console URL the setup printed
   (`http://localhost:<console port>` by default).
 - `<api>` = `http://127.0.0.1:3001` unless the user chose other ports; `<console>` = the console URL;
-  `<org id>` = the organization id; `<owner>` = the owner email; `<owner env file>` = the `.env`
-  that holds `GTMOS_OWNER_PASSWORD` (`instance/.env` for a new install).
+  `<org id>` = the organization id; `<owner>` = the owner email; `<instance dir>` = the folder whose
+  `.env` holds `GTMOS_OWNER_PASSWORD` (`instance` for a new install).
 - Shell state does not survive between your Bash calls: put the variables a command needs in the
   same call.
-- Passwords: never print, echo or `cat` a password or a `.env` file. Read one value straight into a
-  variable inside the command that needs it:
-  `"$(sed -n 's/^GTMOS_OWNER_PASSWORD=//p' <owner env file> | tr -d '\r')"`.
+- Passwords and `.env`: never print or ask for the owner password, and never read a `.env` file (do not
+  open, `cat`, `sed` or `grep` it; this workspace's `.claude/settings.json` refuses any command that
+  names a `.env` file). The owner sign-in is `gtm login --instance <instance dir>`: the CLI reads the
+  password itself and never prints it.
 - You NEVER read, use or ask for the approver's password. You never approve anything.
 - **Never silent.** If any operation or command is refused (FORBIDDEN, NOT_CONFIGURED,
   VALIDATION_FAILED) or turns into a proposal, tell the user in the same reply: the operation, the
@@ -122,16 +123,16 @@ node -e "const n=require('net');for(const p of [3000,3001,3004,5432])n.createSer
 >    no restart. No model key? Your own agent connected over MCP can do the AI work instead."
 >
 > For **use existing** ask instead: the owner email of that instance, the organization id
-> (console Settings > Developer shows it), and where its `.env` is if it holds
-> `GTMOS_OWNER_PASSWORD` (e.g. the folder `gtm setup` ran in). If there is no such file, offer two
-> options: they type the owner password in chat (warn: it stays in this transcript), or they do the
-> owner-only steps themselves in the console when you reach them.
+> (console Settings > Developer shows it), and the folder whose `.env` holds
+> `GTMOS_OWNER_PASSWORD` (e.g. the folder `gtm setup` ran in; you only pass the folder to the CLI, you never
+> open the file). If there is no such folder, the person does the owner-only steps themselves in the
+> console when you reach them. Never ask them to type the owner password in chat.
 >
 > After the reply: summarise the answers back in one line and continue with step 3.
 
 ## Step 3 -- Install (new instance only)
 
-**Use existing:** skip this step. `<api>` = `http://127.0.0.1:3001`, `<owner env file>` = the path
+**Use existing:** skip this step. `<api>` = `http://127.0.0.1:3001`, `<instance dir>` = the folder
 the user gave. Read `org.approval_policy.get` in step 7 to see who approves there.
 
 **Install new:** the stack goes in the subfolder `instance/`, so its compose file and `.env` never
@@ -151,8 +152,8 @@ gtm setup instance --org "<org name>" --email <owner> --solo \
   `PUBLIC_API_URL` / `PUBLIC_CONSOLE_URL` / `PUBLIC_MCP_URL` in step with those ports.
 - It takes a few minutes (first start runs the database migrations). It is idempotent: if it stops
   half-way, fix what it reports and run the same command again.
-- `<owner env file>` = `instance/.env`; `<org id>` = its `ORGANIZATION_ID` (read only that value:
-  `sed -n 's/^ORGANIZATION_ID=//p' instance/.env`).
+- `<instance dir>` = `instance`; `<org id>` = the `Org id` line `gtm setup` printed (never read it
+  from the `.env`).
 - Provider keys (the AI model key first, then looot, Resend) go in the console in step 6 (per
   org, live immediately, no restart). Do NOT add them to `instance/.env` after the stack is up: an
   env change only applies when the containers are recreated.
@@ -171,8 +172,7 @@ ONE call so the session token and the password never appear in the transcript:
 
 ```bash
 export GTMOS_API_URL=<api> GTMOS_ORG=<org id>
-export GTMOS_PASSWORD="$(sed -n 's/^GTMOS_OWNER_PASSWORD=//p' <owner env file> | tr -d '\r')"
-export GTMOS_TOKEN="$(gtm login --email <owner> --console-url <console> | sed -n "s/^export GTMOS_TOKEN='\(.*\)'$/\1/p")"
+export GTMOS_TOKEN="$(gtm login --instance <instance dir> --email <owner> --console-url <console> | sed -n "s/^export GTMOS_TOKEN='\(.*\)'$/\1/p")"
 gtm token create --name claude-code --client claude-code --preset full-gtm-engineer --expires-days 90
 ```
 
@@ -181,7 +181,8 @@ never action.approve) lets you configure everything an owner/admin can, except a
 keys / roles, OAuth sign-ins and Dry Mode. A key without engine.configure is refused every
 "build" operation (definitions, workspace settings, research profile, fields, pipelines, flags).
 
-(`gtm login` reads the password from `GTMOS_PASSWORD`; `--console-url` must be the console origin
+(`gtm login --instance` reads the owner password from that folder's `.env` itself and never prints it;
+`--console-url` must be the console origin
 the API trusts.) The output shows the key ONCE with its export lines. Then connect this workspace
 to the instance and pull the LIVE reference docs:
 

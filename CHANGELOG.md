@@ -4,6 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## Unreleased (planned 0.6.2, for GTM OS 0.3.1)
 
+- `gtmos-setup`: sign-in uses `gtm login --instance <instance dir>` instead of reading `instance/.env` with `sed` or handing the agent the owner password; the org id comes from the line `gtm setup` printed. The skill says the agent never prints or asks for the owner password and never reads a `.env` file, and no longer offers typing the owner password in chat.
 - Messaging add-on wording: Unipile is the messaging add-on that sends LinkedIn invites and messages today; more channels are planned and no skill claims other channels. `gtmos-engine-catalog`, `gtmos-setup`, `unipile` and the catalog summary say so, and that a LinkedIn app connection cannot send invites or messages.
 - `mcp` is renamed `gtmos-mcp`: the old name shadowed Claude Code's built-in `/mcp` command. Folder, skill name, catalog, README index, marketplace and the `composio` skill reference are updated.
 - `gtmos-onboarding`: `model.connect` no longer says the default model policy is published. In GTM OS 0.3.1 it seals and tests the key and returns `policy: skipped` (nothing is proposed or published into a live environment); the model policy is set later in the console.
