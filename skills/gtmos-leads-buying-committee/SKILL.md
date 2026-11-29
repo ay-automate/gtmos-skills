@@ -19,7 +19,7 @@ metadata:
 
 > **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
-> **Spend.** Quote first (`capability.quote`, or `estimate: true`), show the user the total, and run only after a yes that covers exactly that run; pass the quoted amount as the run's cap. The operations marked *spends inline* below are never granted to GTM OS pack agents: a person runs them, or you quote and hand the run over.
+> **Spend.** Quote first (`capability.quote`, or `estimate: true`), show the user the total, and run only after a yes that covers exactly that run; pass the quoted amount as the run's cap. The operations marked *spends inline* below run only after a person approved a quote for that exact run (rule 8); without that yes, hand the run to a person.
 
 **1. See what the account already covers.** `buying_roles.list` Q is the org's role vocabulary (the defaults plus its own roles from `definition.committee_model`) and the champion role. `score.committee_coverage {accountId}` Q reports, for the largest open deal: required roles identified, engaged and recently touched, coverage (capped at 50% without a champion), the gaps and the multithread risk. `computed: false` with a reason means no open deal or no committee contacts: say so, never a 0. Start from `gaps`, not from a blank map.
 

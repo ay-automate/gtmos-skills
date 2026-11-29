@@ -56,7 +56,8 @@ Treat account writeback as a governed GTM OS write. Use registered operations so
 - Authentication/401: refresh or reconnect the org's HubSpot connection.
 - 403: check the installed grant scopes and HubSpot user permissions.
 - Missing company fields: inspect adapter mapping and source payload; do not fabricate values.
-- Rate limit: back off according to the provider response.
+- Rate limit (429): back off and reduce page size; HubSpot limits private apps to 100 requests per 10 seconds on Free and Starter and 190 on Professional and Enterprise, public OAuth apps to 110 per 10 seconds per installing account, plus a daily cap (https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines).
+- If the CRM is connected through Composio (Integrations > Apps), use the `composio` skill path (`crm.settings.set`, `crm.sync`); this note is for the native connector.
 
 - Check the connection state and provider health before retrying; use the connector's fixture mode only for development.
 - Read the operation error and lineage/receipt before changing inputs or repeating a write.

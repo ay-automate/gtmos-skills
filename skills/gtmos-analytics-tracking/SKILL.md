@@ -211,7 +211,7 @@ checkout_payment_completed
 2. Install gtag.js or GTM
 3. Enable enhanced measurement
 4. Configure custom events
-5. Mark conversions in Admin
+5. Mark key events in Admin (GA4 renamed conversions to key events)
 
 ### Custom Event Example
 
@@ -338,7 +338,7 @@ You can't tag links that ChatGPT, Claude, Perplexity, Gemini, or Copilot put in 
 
 ### Implementation
 - Use consent mode (wait for consent)
-- IP anonymization
+- GA4 does not log or store IP addresses; honor consent with Consent Mode
 - Only collect what you need
 - Integrate with consent management platform
 

@@ -2,6 +2,19 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/); each release is a git tag with `manifest.json` attached.
 
+## 0.6.4 (for GTM OS 0.3.1)
+
+Rebased on 0.6.3; the 0.6.3 change (rule 8 names `proof.draft_from_sources`, `seo_geo.accuracy_fix` and `seo_geo.suggest_tracked_prompts` in the spends-inline list) is kept as released.
+
+- `GTMOS-RULES` rule 8 (decision, 2026-11-29): an operation that spends inside its own call runs from an agent working with a person (a Claude Code or Codex session, or one of the role subagents) only after that person approved a quote for that exact run (quote, show the price, wait for the yes, pass the quoted amount as the cap); without that yes the agent hands the run to the person. The runtime pack agents (`packages.agents`) stay never granted these operations: the registry refuses the grant. This matches what the eight role subagents already did and what the ten skills with a Spend note, `gtmos-leads-prospecting`, `gtmos-looot` and `gtmos-engine-catalog` now say; it replaces "never granted to pack agents", which was wrong for a session working with a person.
+- `GTMOS-RULES` rule 1 and `gtmos-engine-catalog`, `model-providers`: the AI hold. AI calls (`model.call`, AI field fill, Studio drafting, the journey stage-map suggestion, the adapter AI mapping) are held only while Dry Mode is on, unless an owner or admin released the hold (`policy.dry_mode.ai_hold.set`, human only; read as `aiHold`). Embeddings and search indexing are outside the hold. Rule 2 covers the solo workspace, rule 9 `model.connect` and the AI-hold switch, rule 11 the real default: the justification and risk-tier flags are off at 0.3.1.
+- `gtmos-onboarding`: the `scoring` (How we rank accounts) row is in the build-steps table (the whole drift that failed the CLI `skills-release` test); the justification and risk-tier lines no longer claim the flags are on by default.
+- `gtmos-setup`, `gtmos-source-mapping`, `docs/connecting-gtmos.md`: the justification sentence says required only where the instance enforces it (off by default as of 0.3.1), not "from 0.2.7". `gtmos-setup` is rendered by the CLI: re-vendor and refresh the released-skill hashes with it.
+- `gtmos-mcp`, `gtmos-source-mapping`: `mcp_servers.add` is not human only (an agent key may add, test and remove a server, never with `toolEffects`); `mcp_servers.set_tool_effects` is.
+- `gtmos-engine-catalog`: `outreach.edit_draft`; `sequence.step.skip` and `.snooze` (a signed-in owner or admin only); the agent lifecycle (`agent.history` and `agent.cost` reads; `agent.pause`, `.resume`, `.deploy`, `.rollback` human only); a Dry Mode and AI hold bullet; `enrichment.policy.set` is a proposal for an agent.
+- `composio`: never accept the project key pasted in chat. `gtmos-looot`: quote and a yes before any paid call (replaces "~100 paid calls"). `output-docgen`: wrong repository URL replaced. `model-providers`, `hubspot`, `gmail`, `resend`, `cal-com`: AI hold, API limits and restricted-scope facts, trigger description.
+- Content and method fixes: A/B sample-size table, ops-marketing-loops (no unattended publish, send or spend), unproven copywriting statistic removed, content-social publishing, FAQPage and HowTo rich results, llms.txt claim, missing `assets/` templates in seo-plan, standing "yes" in signals-account-digest, FTC Click-to-Cancel (vacated in 2025) no longer cited as current law, speed-to-lead SLAs, first-name subject, and more.
+
 ## 0.6.3 (for GTM OS 0.3.1)
 
 - `GTMOS-RULES` rule 8: the spends-inline list now names `proof.draft_from_sources` (it reads the website through `capability.acquire`), `seo_geo.accuracy_fix` and `seo_geo.suggest_tracked_prompts` (each calls the org's model inside its own call). The list matches every operation the GTM OS registry flags `spendsInline` that an agent could call.

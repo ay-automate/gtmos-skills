@@ -25,7 +25,7 @@ the registry for the current organization is authoritative if it differs from th
 
 Connect Google/Gmail for the organization via console Connections; auth may use a Google OAuth grant. `.env.example` names `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` for OAuth application configuration, not a user's mailbox token. Google or Microsoft sign-in to GTM OS authenticates a GTM OS user and does not itself grant mailbox access. Gmail with no live connection may use fixtures.
 
-Request only the Gmail scopes declared by the installed Google auth/connector flow for reply read/ingest and any explicitly enabled send feature. Check the displayed OAuth consent scopes; do not reuse calendar scopes or request full mailbox access by assumption.
+Request only the Gmail scopes declared by the installed Google auth/connector flow for reply read/ingest and any explicitly enabled send feature. Check the displayed OAuth consent scopes; do not reuse calendar scopes or request full mailbox access by assumption. Reading mail needs a restricted Google scope (`gmail.readonly` or `gmail.modify`) while `gmail.send` alone is only sensitive (https://developers.google.com/workspace/gmail/api/auth/scopes); a public app that uses restricted scopes must pass Google's verification and security assessment, so do not promise a one-click mailbox connect on an unverified app.
 
 Use the console Connections/settings page for the provider when present. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess

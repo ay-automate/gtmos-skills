@@ -98,7 +98,7 @@ Neither alone is sufficient. A perfect-fit company that never engages isn't an M
 
 Define response times and document them:
 - MQL alert sent to assigned rep
-- Rep contacts within **4 hours** (business hours)
+- Demo or contact requests: contact within minutes (see Speed-to-Lead); content-download MQLs: within 4 business hours
 - Rep qualifies or rejects within **48 hours**
 - Rejected MQLs go to recycling nurture with reason code
 
@@ -118,7 +118,7 @@ Define response times and document them:
 **Implicit scoring (engagement)** — What they do:
 - Page visits (especially pricing, demo, case studies)
 - Content downloads, webinar attendance
-- Email engagement (opens, clicks)
+- Email engagement (replies and clicks; opens are unreliable since Apple Mail Privacy Protection)
 - Product usage (for PLG)
 
 **Negative scoring** — Disqualifying signals:
@@ -168,7 +168,7 @@ Define response times and document them:
 ### Speed-to-Lead
 
 Response time is the single biggest factor in lead conversion:
-- Contact within **5 minutes** = 21x more likely to qualify (Lead Connect)
+- Faster first response converts better; the often-quoted multipliers (such as 21x within 5 minutes) come from older studies and vendor datasets, so treat them as direction, not a promise. Aim for minutes on demo requests
 - After **30 minutes**, conversion drops by 10x
 - After **24 hours**, the lead is effectively cold
 
@@ -220,7 +220,7 @@ For form-submit enrichment, booking branches, missing-data fallbacks, and late r
 - **Lifecycle stage updates** — Auto-advance stages when criteria are met
 - **Task creation on handoff** — Create follow-up task when MQL assigned to rep
 - **SLA alerts** — Notify manager if rep misses response time SLA
-- **Deal stage triggers** — Auto-send proposals, update forecasts, notify CS on close
+- **Deal stage triggers** — Draft proposals, update forecasts, notify CS on close (with GTM OS a send stays approval-gated)
 
 ### Marketing-to-Sales Automations
 

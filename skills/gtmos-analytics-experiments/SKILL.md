@@ -108,10 +108,12 @@ We'll know this is true when [metrics].
 
 | Baseline | 10% Lift | 20% Lift | 50% Lift |
 |----------|----------|----------|----------|
-| 1% | 150k/variant | 39k/variant | 6k/variant |
-| 3% | 47k/variant | 12k/variant | 2k/variant |
-| 5% | 27k/variant | 7k/variant | 1.2k/variant |
-| 10% | 12k/variant | 3k/variant | 550/variant |
+| 1% | ~163k/variant | ~43k/variant | ~7.8k/variant |
+| 3% | ~53k/variant | ~14k/variant | ~2.5k/variant |
+| 5% | ~31k/variant | ~8.2k/variant | ~1.5k/variant |
+| 10% | ~15k/variant | ~3.8k/variant | ~690/variant |
+
+Per variant, two-sided alpha 0.05, 80% power, relative lift; confirm with a calculator before you plan a test.
 
 **Calculators:**
 - [Evan Miller's](https://www.evanmiller.org/ab-testing/sample-size.html)

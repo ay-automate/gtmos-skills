@@ -131,13 +131,13 @@ Google explicitly says:
 
 **Other AI engines (ChatGPT, Claude, Perplexity, Copilot) behave differently:**
 - They actively reward extractable structure — passages, FAQs, comparison tables, definition blocks
-- They parse `llms.txt`, structured pricing pages, and machine-readable files when present
+- Some may read machine-readable files such as structured pricing pages; no major engine has confirmed using `llms.txt`, and Google says Search does not use it
 - They cite beyond top-ranked pages, including Reddit, Wikipedia, and review sites, in a mix that varies by engine
 
 **What this means for the work:**
 - The structural patterns in this skill (40–60 word answer blocks, FAQ schema, comparison tables) help **non-Google AI engines** materially. They also don't hurt Google — they're just normal good content organization.
 - For Google AI Overviews / AI Mode specifically: optimize for people and core Search, full stop. Strong E-E-A-T, original information, semantic HTML, clean indexability.
-- For ChatGPT/Claude/Perplexity: layer on the extractable structure + llms.txt + machine-readable files. When in doubt, write for people and organize for clarity; that satisfies both camps.
+- For ChatGPT/Claude/Perplexity: layer on the extractable structure and, optionally, machine-readable files (`llms.txt` is unproven and harmless to add). When in doubt, write for people and organize for clarity; that satisfies both camps.
 
 ### Query Fan-Out (Google AI Search)
 
@@ -199,7 +199,7 @@ For each priority page, verify:
 | Statistics with sources cited? | |
 | Comparison tables for "[X] vs [Y]" queries? | |
 | FAQ section with natural-language questions? | |
-| Schema markup (FAQ, HowTo, Article, Product)? | |
+| Schema markup (Article, Product, Organization; FAQPage and HowTo no longer earn Google rich results)? | |
 | Expert attribution (author name, credentials)? | |
 | Recently updated (within 6 months)? | |
 | Heading structure matches query patterns? | |
@@ -244,7 +244,7 @@ For detailed templates for each block type, see [references/content-patterns.md]
 
 **Structural rules:**
 - Lead every section with a direct answer (don't bury it)
-- Keep key answer passages to 40-60 words (optimal for snippet extraction)
+- Lead sections with a direct answer; 40-60 words is a heuristic, not a Google rule, and do not chunk pages into fragments for AI
 - Use H2/H3 headings that match how people phrase queries
 - Tables beat prose for comparison content
 - Numbered lists beat paragraphs for process content
@@ -378,8 +378,8 @@ Structured data helps AI systems understand your content. Key schemas:
 | Content Type | Schema | Why It Helps |
 |-------------|--------|-------------|
 | Articles/Blog posts | `Article`, `BlogPosting` | Author, date, topic identification |
-| How-to content | `HowTo` | Step extraction for process queries |
-| FAQs | `FAQPage` | Direct Q&A extraction |
+| How-to content | none (HowTo rich results were removed in 2023; use clear numbered steps) | Step extraction for process queries |
+| FAQs | none for a Google rich result (FAQPage stopped earning one; keep it only if already on the page, `QAPage` fits real user Q&A) | Direct Q&A extraction |
 | Products | `Product` | Pricing, features, reviews |
 | Comparisons | `ItemList` | Structured comparison data |
 | Reviews | `Review`, `AggregateRating` | Trust signals |
@@ -511,7 +511,7 @@ With GTM OS connected, run this work through the connectors and operations in *W
 
 ## Related Skills
 
-- **gtmos-seo-audit**: For traditional technical and on-page SEO audits; **link-building** for earning links and mentions on the third-party pages AI engines cite
+- **gtmos-seo-audit**: For traditional technical and on-page SEO audits; **gtmos-seo-backlinks** for earning links and mentions on the third-party pages AI engines cite
 - **gtmos-seo-schema**: For implementing structured data that helps AI understand your content
 - **gtmos-content-strategy**: For planning what content to create
 - **gtmos-seo-competitor-pages**: For building comparison pages that get cited

@@ -19,13 +19,13 @@ the registry for the current organization is authoritative if it differs from th
 
 - `mcp_servers.add {name, url, authHeader?, authValue?}` registers a server (owner/admin; the URL, auth header and effects are sealed in a Connection of provider `mcp`; the auth value is never returned).
 - `mcp_servers.test {name}` runs a LIVE initialize + tools/list, stores the tool catalog and marks the server connected (or failed with the reason).
-- `mcp_servers.set_tool_effects {name, effects: {tool: read|write|null}}` declares what each tool may do; `mcp_servers.list`, `mcp_servers.remove`.
+- `mcp_servers.set_tool_effects {name, effects: {tool: read|write|null}}` declares what each tool may do (human only: a person declares read or write, an agent never does); `mcp_servers.list`, `mcp_servers.remove`.
 - Packages call the typed entry point `executeMcpTool(prisma, {organizationId, serverName, tool, args})` from @gtmos/connector-mcp.
 - This is NOT the GTM OS MCP server the agent talks to (`gtm_*` tools; see `.claude/MCP-SETUP.md`).
 
 ## Connect it
 
-Console: Integrations > Connections > **MCP servers** -> name + URL (`https://.../mcp`) + optional auth header (e.g. `Authorization: Bearer ...` or `x-api-key: ...`) -> **Add and test** -> mark each tool Read or Write. Agent: `gtm_act mcp_servers.add` then `mcp_servers.test` -- a human owner/admin must do the add (humanOnly). Then publish a binding, e.g. `{capability: "notes.search", backend: "mcp", opId: "mcp:notes:search_notes", maxUnitCostUsd: 0.01}`. No env change, no restart.
+Console: Integrations > Connections > **MCP servers** -> name + URL (`https://.../mcp`) + optional auth header (e.g. `Authorization: Bearer ...` or `x-api-key: ...`) -> **Add and test** -> mark each tool Read or Write. Agent: `gtm_act mcp_servers.add` then `mcp_servers.test` -- an agent key may add, test and remove a server (never with `toolEffects`), but only a person signed in as owner/admin declares each tool read or write (`mcp_servers.set_tool_effects` is human only), so hand that step over. Then publish a binding, e.g. `{capability: "notes.search", backend: "mcp", opId: "mcp:notes:search_notes", maxUnitCostUsd: 0.01}`. No env change, no restart.
 
 The server's own auth (a bearer token or API-key header) is whatever that server requires; GTM OS seals it per org and sends it on every request. Put credentials in the auth header, never in the URL (`user:pass@` is refused; query values are redacted in every listing). Cloud metadata hosts are refused.
 

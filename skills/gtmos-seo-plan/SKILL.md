@@ -51,7 +51,7 @@ Use the user's Search Console and analytics exports plus a competitor scan, foll
 - Estimate their domain authority
 
 ### 3. Architecture Design
-- Load industry template from `assets/` directory
+- Adapt the structure to the industry detected in `gtmos-seo-engine`
 - Design URL hierarchy and content pillars
 - Plan internal linking strategy
 - Sitemap structure with quality gates applied
@@ -141,7 +141,7 @@ If DataForSEO MCP tools are available, use `dataforseo_labs_google_competitors_d
 |----------|--------|
 | Unrecognized business type | Fall back to `generic.md` template. Inform user that no industry-specific template was found and proceed with the general business template. |
 | No website URL provided | Proceed with new-site planning mode. Skip current site assessment and competitive gap analysis that require a live URL. |
-| Industry template not found | Check `assets/` directory for available templates. If the requested template file is missing, use `generic.md` and note the missing template in output. |
+| Industry not recognised | Use the generic structure and say so in the output. |
 
 ## Security
 

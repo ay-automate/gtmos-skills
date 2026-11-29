@@ -83,7 +83,7 @@ Put the sharpest hook in the first line. A per-lead first line comes from `gtmos
 
 ## Subject craft
 
-Make the subject look like it is not marketing: lowercase, a 2 to 4 word fragment, no sales words (a first-name prefix like `{{firstName}} - quick one` reads personal). Follow-ups carry no subject, so they thread onto step 1. The subject's only job is to not look like an ad.
+Make the subject look like it is not marketing: lowercase, a 2 to 4 word fragment, no sales words (no first-name prefix: it reads as a mail-merge template). Follow-ups carry no subject, so they thread onto step 1. The subject's only job is to not look like an ad.
 
 ## Framework shapes (pick one)
 
@@ -121,7 +121,7 @@ Specificity is about their world, not your stats. Hold product proof for a later
 
 ## Worked example 1: SaaS to a Series A fintech VP of Sales (3 steps)
 
-- **Step 1** subject: `{{firstName}} - quick one`. "Hi {{firstName}}, noticed {{companyName}} just raised, which usually means reps get hired faster than they can ramp. Curious how you are handling that stretch, worth exploring?" (observation, no product claim; wait 3 days)
+- **Step 1** subject: `rep ramp`. "Hi {{firstName}}, noticed {{companyName}} just raised, which usually means reps get hired faster than they can ramp. Curious how you are handling that stretch, worth exploring?" (observation, no product claim; wait 3 days)
 - **Step 2** no subject (threads). "Following on, the ramp gap tends to bite hardest in a new rep's first 60 days. How are you getting them productive today?" (new angle, still interest; wait 4 days)
 - **Step 3** no subject. "Last note from me, {{firstName}}: is fixing rep ramp a this-quarter thing or not right now?" (clean binary breakup)
 

@@ -19,7 +19,7 @@ metadata:
 
 > **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
-> **Spend.** Quote first (`capability.quote`, or `estimate: true`), show the user the total, and run only after a yes that covers exactly that run; pass the quoted amount as the run's cap. The operations marked *spends inline* below are never granted to GTM OS pack agents: a person runs them, or you quote and hand the run over.
+> **Spend.** Quote first (`capability.quote`, or `estimate: true`), show the user the total, and run only after a yes that covers exactly that run; pass the quoted amount as the run's cap. The operations marked *spends inline* below run only after a person approved a quote for that exact run (rule 8); without that yes, hand the run to a person.
 
 **1. The feed is the state.** `signals.feed {since, kinds?, accountId?}` Q is the org-wide signal feed, newest first, filtered by class, kind, status, party tier and time; each signal carries its evidence. No state file is needed: the daily scan dedupes per fact, so a re-run never records the same article or posting twice.
 
@@ -64,7 +64,7 @@ Expected total: about $0.002 per account with one watched page, $0.004 with two 
 ## Quote before you run
 
 1. Accounts × (1 news + 1 jobs + watched pages) × the prices above.
-2. Tell the user the total and the `balance`; wait for a yes. More than 100 runs: an explicit yes. A scheduled weekly run can reuse the yes for the same watchlist and the same quote; re-quote when the list grows.
+2. Tell the user the total and the `balance`; wait for a yes. More than 100 runs: an explicit yes. Each run needs its own yes (GTMOS-RULES 8): for a weekly run, ask the person to approve a recurring cap for this exact watchlist and re-confirm whenever the list or the price changes.
 3. Cap each run with `fallback.maxCostUsd` (0.02).
 
 ## Run it

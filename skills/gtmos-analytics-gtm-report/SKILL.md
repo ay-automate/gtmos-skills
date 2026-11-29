@@ -38,7 +38,7 @@ Pull numbers from the CRM, analytics and ad platforms the user has, name each so
 
 ## Source of truth
 
-`hubspot <command> --help` is authoritative. Build on `bulk-operations/SKILL.md` — JSONL shape, batch-read rules, and pagination live there. Reshape patterns: `bulk-operations/resources/json-patterns.md`. `search`/`list` cap at 100 rows per call; a result of exactly 100 is almost always truncated — paginate via `bulk-operations/SKILL.md` before aggregating.
+`hubspot <command> --help` is authoritative. Use `hubspot <command> --help` for the JSONL shape, batch-read rules and pagination (no separate bulk-operations skill exists here). Reshape patterns: `bulk-operations/resources/json-patterns.md`. `search`/`list` cap at 100 rows per call; a result of exactly 100 is almost always truncated — paginate via `bulk-operations/SKILL.md` before aggregating.
 
 ## Property and output shape notes
 

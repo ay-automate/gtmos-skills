@@ -50,8 +50,8 @@ start here.)
    Skip the call, carry on with Step 1, and come back to `gtm_describe` after Step 4, once
    `gtm doctor` passes.
 5. Any call that proposes an effect (`gtm_act`) takes an optional `justification`: why now, in your own
-   words, at least 10 characters. Optional in GTM OS 0.2.6; required for agent proposals at tier T2 and
-   above from 0.2.7. Send one every time.
+   words, at least 10 characters. Required for agent proposals at tier T2 and above only where the
+   instance enforces it (`GTMOS_JUSTIFICATION_ENFORCE`; off by default as of 0.3.1). Send one every time.
 
 ## Step 1 -- Prerequisites and an existing instance
 

@@ -198,7 +198,7 @@ capability), not through the raw call.
 - Check what GTM OS already stored before paying for the same field again (`records.search`, the
   company / contact record and its provenance). Never pay twice for the same row.
 - Run **one** call, check the output shape, then run the batch.
-- Before more than ~100 paid calls, tell the human the estimated total and wait for a yes.
+- Before any paid call, quote it (`capability.quote`), show the human the price and wait for a yes for that exact run (a yes covers one quoted batch, not the next). `capability.acquire` spends inside its own call: as a pack agent run it only after a person approved that quote, with the quoted amount as the cap (a runtime pack agent is never granted it); otherwise hand the run to a person.
 - Prefer jobs + fallback over a pinned provider; set a cost cap on bulk work.
 - Respect suppression and opt-outs: never enrich or look up a person who is suppressed in GTM OS.
 

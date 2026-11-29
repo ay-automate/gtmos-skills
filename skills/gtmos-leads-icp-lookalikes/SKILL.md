@@ -19,7 +19,7 @@ metadata:
 
 > **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
-> **Spend.** Quote first (`capability.quote`, or `estimate: true`), show the user the total, and run only after a yes that covers exactly that run; pass the quoted amount as the run's cap. The operations marked *spends inline* below are never granted to GTM OS pack agents: a person runs them, or you quote and hand the run over.
+> **Spend.** Quote first (`capability.quote`, or `estimate: true`), show the user the total, and run only after a yes that covers exactly that run; pass the quoted amount as the run's cap. The operations marked *spends inline* below run only after a person approved a quote for that exact run (rule 8); without that yes, hand the run to a person.
 
 **1. Seeds and filters from the org.** Best customers come from won deals (`records.list {objectType: "gtm.deal", ...}` filtered to won, or `money.revenue {groupBy: "account"}` Q for the accounts that pay most), not from logos the user admires. Hard filters come from `definition.segment`, `definition.customer_type` and the ICP-fit model (`config.get {kind: "definition.scoring_model", key: "icp_fit"}`), and `definition.suppression_rule` lists who never goes on a list.
 

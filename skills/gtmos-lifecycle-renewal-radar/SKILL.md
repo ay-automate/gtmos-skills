@@ -35,7 +35,7 @@ Pull renewals due in 90 days from the CRM or billing system with owner, amount a
 
 ---
 
-> The method below is the upstream HubSpot skill. Its HubSpot CLI and MCP calls are the path for a HubSpot portal without GTM OS; with GTM OS connected, run each data step through the operations in the section above instead.
+> The method below is the upstream HubSpot Solutions-Partner skill: it reads a partner's PARTNER_CLIENT book of HubSpot Hub renewals, so use it only for that case. For any other renewal book use the generic bands: 0-30, 31-60 and 61-90 days to renewal (start planning at 90-120), score usage trend, champion still present, committee coverage, open support issues and billing status, rank by amount at risk, treat a past renewal date as "verify" not "at risk", and propose save or expand plays as drafts a person approves. Its HubSpot CLI and MCP calls are the path for a HubSpot portal without GTM OS; with GTM OS connected, run each data step through the operations in the section above instead.
 
 > **Tool names** below are expected names for the HubSpot MCP connector. If a named tool isn't available, check for updates to the skill and/or alternates in the HubSpot toolset as available tools may change.
 

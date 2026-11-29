@@ -41,7 +41,7 @@ Inbound triage in GTM OS is three engines working one record: **Score** decides 
 
 **4. Route it.** Preview with `territory.match {subjectType: "gtm.contact", subjectId}`: the winning territory, its owner or rotation, and why. Then `routing.assign {subjectType, subjectId, ownerId | strategy: "territory" | "round_robin", rule, reason}` writes the owner and an auditable decision record. It is an internal write; say who got the lead and why. If the account is already owned, assign the lead to that owner and note "existing relationship" (the territory's stickiness does this by default). Round robin skips members who are out of office or at their cap (`routing.member_settings.list` Q); when nobody can take the lead it goes to the territory's overflow owner or is queued, and the result says so. An exact email-domain match attaches a lead with no company to that account.
 
-**5. Set the first touch.** `task.create {title, subject, dueAt, assigneePrincipalId}` with the SLA as the due date (P0 same day, P1 within 48 hours, P2 this week). For the first message, hand off to `gtmos-outreach-cold-email`: it drafts through the Outreach engine and proposes the send for a person to approve. In dry mode (`policy.get_dry_mode`) the draft is where it stops.
+**5. Set the first touch.** `task.create {title, subject, dueAt, assigneePrincipalId}` with the SLA as the due date (P0 first touch within minutes in business hours and the same business day at the latest, P1 within 4 business hours, P2 within 2 business days). For the first message, hand off to `gtmos-outreach-cold-email`: it drafts through the Outreach engine and proposes the send for a person to approve. In dry mode (`policy.get_dry_mode`) the draft is where it stops.
 
 **6. CRM of record.** Lead status or owner changes in HubSpot or Salesforce go through `crm.update_record` (E): it proposes, a different person approves. Never claim the CRM was updated before the approval executes.
 
@@ -120,7 +120,7 @@ When triaging a batch, add a short summary before the per-lead cards: leads by t
 
 ## Recommended action
 - **Route to:** [self / named owner / DQ queue]
-- **Response SLA:** [P0: same day / P1: 48h / P2: this week]
+- **Response SLA:** [P0: minutes (same business day at the latest) / P1: 4 business hours / P2: 2 business days]
 - **First touch:** [e.g. a drafted email with [hook], qualification questions, or a polite no]
 
 ## Suggested CRM updates

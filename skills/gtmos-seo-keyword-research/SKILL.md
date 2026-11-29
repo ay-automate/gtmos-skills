@@ -78,7 +78,7 @@ Apply these rules to every candidate source, including seed metrics, related ter
 
 ## MCP access and cost guardrails
 
-- Before the first `execute_report` call, tell the user that Semrush MCP queries consume API units. Request only the fields needed, use the smallest result limit that answers the question, and expand only after reviewing the first batch. Never request all rows by default.
+- Before the first `execute_report` call, tell the user the expected number of calls and units and run only after a yes for that run (GTMOS-RULES 8); Semrush MCP queries consume API units. Request only the fields needed, use the smallest result limit that answers the question, and expand only after reviewing the first batch. Never request all rows by default.
 - If authentication is incomplete, a required tool, report, schema, or field is unavailable, or execution fails because of access or units, stop that MCP branch. State what is unavailable and which findings are affected, then use the strongest fallback below. Never guess missing keyword metrics.
 
 ## Fallback ladder

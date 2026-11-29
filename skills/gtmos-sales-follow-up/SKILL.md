@@ -127,7 +127,6 @@ Below the editable fields render:
 1. **Open in HubSpot** (primary CTA button) — deep link with the current subject and body pre-populated (see Phase 5 for URL construction)
 
 Below the CTA, show this microcopy in small muted text:
-> "Sending via HubSpot lets you track email opens and link clicks."
 
 ### Widget CSS guidelines
 
@@ -181,7 +180,7 @@ Do not save a note. Do not store the draft body in HubSpot.
 
 With GTM OS connected, use step 6 above: `task.create` for the reminder, `deal.move_stage` for a stage change (ask first), and `crm.update_record` (proposed, approved by a person) for any write-back to the CRM of record. The HubSpot path:
 
-After the user opens the email in HubSpot, check whether deal fields should be updated. Do this proactively based on context — don't ask unless it's ambiguous.
+After the user opens the email in HubSpot, check whether deal fields should be updated. Propose each deal-field or task change and ask before writing it.
 
 **Next step / task**: If the email implies a clear next action (e.g. "I'll send the proposal Thursday", "Let me know by EOW"), update or create accordingly:
 - Update `hs_next_step` on the deal via `manage_crm_objects` deals, updateRequest

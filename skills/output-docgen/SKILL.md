@@ -76,6 +76,6 @@ Generating a document does not authorize sharing it. Any customer-facing deliver
 
 ## Official vendor documentation
 
-https://github.com/gtmos/gtmos (GTM OS package documentation; no external vendor API is used).
+GTM OS reference: `docs/gtmos/reference/connections.md` (installed by `gtm init`) and the live `gtm describe` schema; no external vendor API is used.
 
 GTM OS reference: `docs/gtmos/reference/connections.md` (installed by `gtm init`) and the live `gtm describe` schema.

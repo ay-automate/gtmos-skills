@@ -242,7 +242,7 @@ Create a single source of truth for each competitor with:
 
 For each competitor, gather:
 
-1. **Product research**: Sign up, use it, document features/UX/limitations
+1. **Product research**: use the public site, docs and a trial a person created; an agent never creates an account on a competitor's product or accepts its terms. Document features/UX/limitations
 2. **Pricing research**: Current pricing, what's included, hidden costs
 3. **Review mining**: G2, Capterra, TrustRadius for common praise/complaint themes
 4. **Customer feedback**: Talk to customers who switched (both directions)
@@ -289,7 +289,7 @@ Apply the Evidence Discipline rules above to every claim, including those in int
 - Create hub page linking to all competitor content
 
 ### Schema Markup
-Consider FAQ schema for common questions like "What is the best alternative to [Competitor]?"
+Answer common questions like "What is the best alternative to [Competitor]?" in visible copy; FAQ schema no longer earns a Google rich result.
 
 ---
 

@@ -39,9 +39,9 @@ Data you must BUY (enrichment, emails, intent) is looot's job, not a source mapp
    **approval** a DIFFERENT member releases; validation issues (unknown field, missing custom object,
    bad path, unknown transform) come back before anything is applied.
    Say why: pass a `justification` (the MCP argument of `gtm_act`, why this mapping and what it
-   brings in, at least 10 characters) on every `gtm_act` of this path that proposes. Optional in GTM OS
-   0.2.6; required for agent proposals at tier T2 and above from 0.2.7. Never write a reason you
-   cannot back with a preview or a count.
+   brings in, at least 10 characters) on every `gtm_act` of this path that proposes. Required for agent
+   proposals at tier T2 and above only where the instance enforces it (`GTMOS_JUSTIFICATION_ENFORCE`;
+   off by default as of 0.3.1). Never write a reason you cannot back with a preview or a count.
 6. **Sign** -- `gtm definition sign definition.source_mapping/<key> --env dev` (human only; an agent
    can never sign). Optionally `gtm promote` it to prod (again an approval).
 7. **Sync** -- `gtm_act source.sync { mappingKey }` enqueues the job (one running per mapping);
@@ -56,7 +56,7 @@ steps), then the mappings list: Propose for signing, Sign, Promote, Sync now, la
 
 Any of the org's own MCP servers (Integrations > Connections > MCP servers, `mcp_servers.*`) is a
 source: `source: { backend: mcp, toolkit: <server name>, listTool: <tool name> }`. The list tool
-must be declared **read** (`mcp_servers.set_tool_effects`); `source.list_tools {toolkit, backend:
+must be declared **read** (`mcp_servers.set_tool_effects`, human only: hand it to a person; an agent may add and test the server but never declares tool effects); `source.list_tools {toolkit, backend:
 "mcp"}` lists the server's stored catalog (read tools first) and `source.preview {..., backend:
 "mcp"}` runs one page live. A write-back `updateTool` must be declared **write** and runs only
 through the approval gate (`source.update_record`).

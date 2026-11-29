@@ -61,7 +61,7 @@ Before the first screen, and again at the start of a new session:
    Record it as an Open item in `.claude/memory/setup-status.md`.
 10. **Only what exists.** Use the operations listed below; if `gtm_describe` does not know one, see
    "On an older instance".
-11. **Say why.** A `gtm_act` that proposes an effect takes an optional `justification` (the MCP argument of `gtm_act`; over REST the `x-gtmos-justification` header): why now, in your own words, for the person who approves. In GTM OS 0.2.6 it is optional. An agent proposal at tier T2 or above without one is still recorded, and the approver sees "No reason given by the agent". From GTM OS 0.2.7 (`GTMOS_JUSTIFICATION_ENFORCE` on by default) it is required for agent proposals at T2 or above: at least 10 characters that are not spaces, or the call is refused with VALIDATION_FAILED and nothing is written. Always send one now. A good reason names the evidence and the effect: "14 of 22 closed-won accounts are in DE, so this saves the ICP card with country DE". A bad one repeats the operation name or says "as requested". It is a statement, not a proof: never write a reason you cannot back with a number or a source. A person may leave it out. At tier T3 and above a named person other than you approves, whatever the reason says.
+11. **Say why.** A `gtm_act` that proposes an effect takes an optional `justification` (the MCP argument of `gtm_act`; over REST the `x-gtmos-justification` header): why now, in your own words, for the person who approves. Where the instance enforces it (`GTMOS_JUSTIFICATION_ENFORCE` on; off by default as of 0.3.1) it is required for agent proposals at T2 or above: at least 10 characters that are not spaces, or the call is refused with VALIDATION_FAILED and nothing is written. Where it does not, a proposal at T2 or above without one is still recorded and the approver sees "No reason given by the agent". Always send one. A good reason names the evidence and the effect: "14 of 22 closed-won accounts are in DE, so this saves the ICP card with country DE". A bad one repeats the operation name or says "as requested". It is a statement, not a proof: never write a reason you cannot back with a number or a source. A person may leave it out. At tier T3 and above a named person other than you approves, whatever the reason says.
 
 ## The seven screens
 
@@ -287,6 +287,7 @@ The cards of this screen and who can approve them:
 | `positioning` (Positioning: who you compete with and why you win) | `competitor.upsert`, `config.propose_changeset`, `config.validate_changeset`, `config.apply`, `competitor.sync_suppression` | you may approve it: it becomes `pending_approval` and a different human approves the ChangeSet / journey / mapping in Approvals |
 | `stages` (Lifecycle stages) | `journey.propose`, `journey.apply` | you may approve it: it becomes `pending_approval` and a different human approves the ChangeSet / journey / mapping in Approvals |
 | `icp` (ICP and the weights sheet) | `config.propose_changeset`, `config.validate_changeset`, `config.apply` | you may approve it: it becomes `pending_approval` and a different human approves the ChangeSet / journey / mapping in Approvals |
+| `scoring` (How we rank accounts) | `config.propose_changeset`, `config.validate_changeset`, `config.apply` | you may approve it: it becomes `pending_approval` and a different human approves the ChangeSet / journey / mapping in Approvals |
 | `money` (Revenue truth and currency) | `money.settings.set`, `crm.settings.set` | **a human approves it in the console** (its target is human-only): you prepare the draft, they click Approve |
 | `deal_words` (Your words for deals) | `deal_type.set` | **a human approves it in the console** (its target is human-only): you prepare the draft, they click Approve |
 | `owners` (Who owns what) | `territory.upsert` | **a human approves it in the console** (its target is human-only): you prepare the draft, they click Approve |
@@ -373,8 +374,8 @@ The cards of this screen and who can approve them:
 | `exclusivity` (Client exclusivity) | `config.propose_changeset`, `config.validate_changeset`, `config.apply` | you may approve it: it becomes `pending_approval` and a different human approves the ChangeSet / journey / mapping in Approvals |
 
 Before the user decides who approves what, owners and admins can read `risk.tier_readiness`: it lists the
-operations that would start needing a named approver when the stricter risk tiers turn on (default on from
-GTM OS 0.2.7).
+operations that would start needing a named approver when the stricter risk tiers turn on (the
+`GTMOS_RISK_TIER_TIGHTEN` flag; off by default as of 0.3.1).
 
 | Operation | Access | Use |
 |---|---|---|
@@ -391,7 +392,7 @@ GTM OS 0.2.7).
 | `roles.upsert` | **human only**: agent keys are refused | Create or edit a role profile: owner / admin, human only. |
 | `roles.assign` | **human only**: agent keys are refused | Give a member a role profile: owner / admin, human only. |
 | `onboarding.seats.set` | you may call it (`gtm_act`) | Save the seats (operator, ops lead, exec, deputy); the role-profile binding it runs is human-only and comes back in roles.errors for an agent. |
-| `risk.tier_readiness` | read (`gtm_query`) | Owner or admin. Which operations would start needing approval when the stricter risk-tier flag turns on (default on from 0.2.7), and the org's T3 limits. Read it before the user decides who approves what. |
+| `risk.tier_readiness` | read (`gtm_query`) | Owner or admin. Which operations would start needing approval when the stricter risk-tier flag turns on (`GTMOS_RISK_TIER_TIGHTEN`; off by default as of 0.3.1), and the org's T3 limits. Read it before the user decides who approves what. |
 
 ## Screen 6 -- The build
 

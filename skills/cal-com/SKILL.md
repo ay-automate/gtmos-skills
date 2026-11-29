@@ -1,13 +1,13 @@
 ---
 name: cal-com
-description: Use when processing a Cal.com booking webhook as a GTM discovery-call signal.
+description: Use when setting up, verifying, debugging or processing a Cal.com booking webhook (a discovery-call booking) as a GTM signal: the per-org HMAC signing secret, a signature mismatch or a duplicate delivery. Not for creating or changing bookings.
 ---
 
 # cal-com with GTM OS
 
 ## When to use this skill
 
-Use when processing a Cal.com booking webhook as a GTM discovery-call signal.
+Use when setting up, verifying, debugging or processing a Cal.com booking webhook (a discovery-call booking) as a GTM signal: the per-org HMAC signing secret, a signature mismatch or a duplicate delivery. Not for creating or changing bookings.
 
 ## What GTM OS uses it for
 

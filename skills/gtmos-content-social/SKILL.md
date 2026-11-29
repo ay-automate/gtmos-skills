@@ -346,6 +346,8 @@ Extract "content atoms" — self-contained moments from any long-form content th
 
 ### Publishing From Your Agent
 
+With GTM OS connected, skip this section: GTM OS does not post, the person posts (see the GTM OS steps above). Without GTM OS, create drafts only and never schedule or publish a post without an explicit go-ahead for that post.
+
 Everything above produces drafts and a calendar — actually getting posts onto
 accounts still needs a scheduling tool. If the user has one with an MCP server
 or API, you can execute the plan directly instead of handing them copy-paste

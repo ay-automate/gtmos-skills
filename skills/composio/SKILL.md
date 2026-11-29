@@ -17,14 +17,13 @@ tool and checking an account -- not a side door for production writes.
 
 ## The GTM OS path (production)
 
-1. **Link the Composio account once (a project key)** -- there is no Composio sign-in in GTM OS 0.3.0.
+1. **Link the Composio account once (a project key)** -- there is no Composio sign-in in GTM OS 0.3.x.
    Only a **project key that starts with `ak_`** is accepted (get it at platform.composio.dev > your
    project > Settings > API Keys). A Connect key (`ck_...`) and a `uak_` user key are refused. The
    owner or admin pastes the key once in **Integrations > Apps** (or the instance sets
-   `COMPOSIO_API_KEY` as a fallback). If the person gives you the key and no working key is linked yet,
-   you may store it with `integrations.setup.link_key` `{"apiKey":"<key>"}` (the older name
-   `composio.set_api_key` still works; it is tested live, sealed and never echoed). Replacing a working
-   key needs a person in the console. Check with `integrations.setup.status` (state `linked` means done;
+   `COMPOSIO_API_KEY` as a fallback). Never ask for the key in chat and never accept one pasted there (it stays in the
+   transcript): tell the person to paste it in Integrations > Apps themselves. Replacing a working key needs a person
+   in the console. Check with `integrations.setup.status` (state `linked` means done;
    `needs_project_key`, `key_invalid` and `key_missing_permissions` say what to fix) and re-test with
    `integrations.setup.test`. Pasting the key is the first step, not the whole setup: the person also
    sets the **callback verifier** (the address shown on the Apps banner, `<console>/integrations/callback`)

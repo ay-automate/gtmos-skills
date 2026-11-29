@@ -44,7 +44,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 ## Governance and safety
 
-Model spend is quoted/reserved/settled by the gateway; respect route budgets and token limits. Follow data privacy/ZDR policy: OpenAI uses request-level `store:false`; Anthropic and Gemini ZDR is operator/account attestation, not a per-request wire flag. Do not send suppressed personal data into prompts without authorization.
+Model spend is quoted/reserved/settled by the gateway; respect route budgets and token limits. Follow data privacy/ZDR policy: OpenAI uses request-level `store:false`; Anthropic and Gemini ZDR is operator/account attestation, not a per-request wire flag. Do not send suppressed personal data into prompts without authorization. While organization Dry Mode is on, the org's AI calls are held unless an owner or admin released the AI hold (`policy.dry_mode.ai_hold.set`, human only): report a held call as held, never route around it. Embeddings and search indexing are outside the hold. `model.connect` needs a signed-in person; never accept a provider key in chat.
 
 - E-class/customer-facing writes are proposed for approval; a different human approves them.
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.

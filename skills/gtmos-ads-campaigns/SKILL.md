@@ -489,8 +489,8 @@ With GTM OS connected, run this work through the connectors and operations in *W
 
 - **gtmos-ads-creative**: For generating and iterating ad headlines, descriptions, and creative at scale
 - **gtmos-revops-lifecycle**: For the CRM side of ABM — lead scoring, routing, and the offline conversion loop
-- **customer-research / competitor-profiling / positioning**: Voice-of-customer that feeds ad copy and angles; and turning an organic-teardown shortlist + the personas doc from [creative-research-automation.md](references/creative-research-automation.md) into full competitor dossiers and positioning
+- **gtmos-research-customer / gtmos-research-competitor / gtmos-marketing-positioning**: Voice-of-customer that feeds ad copy and angles; and turning an organic-teardown shortlist + the personas doc from [creative-research-automation.md](references/creative-research-automation.md) into full competitor dossiers and positioning
 - **gtmos-content-copywriting**: For landing page copy that converts ad traffic
 - **gtmos-analytics-tracking**: For pixel and conversion tag installation, CAPI and server-side delivery, and tracking audits. Launching without conversion tracking is the first strategy mistake above
-- **analytics / attribution**: The blended-CAC inputs behind [payback-period.md](references/payback-period.md); **pricing** sets the ARPU + plan structure that drive its Payback math (why blended LTV:CAC hides $9-vs-$999 variance)
-- **ab-testing / cro**: For landing page tests and post-click conversion rates that improve ROAS
+- **gtmos-analytics-attribution**: The blended-CAC inputs behind [payback-period.md](references/payback-period.md); **pricing** sets the ARPU + plan structure that drive its Payback math (why blended LTV:CAC hides $9-vs-$999 variance)
+- **gtmos-analytics-experiments / gtmos-marketing-cro**: For landing page tests and post-click conversion rates that improve ROAS

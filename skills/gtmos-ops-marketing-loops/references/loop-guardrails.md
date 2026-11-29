@@ -12,18 +12,18 @@ read data, analyze, diff, score, **draft**, and **stage** work for review.
 **Tier 2 — Gated** (require a human checkpoint by default):
 **spend** money, **shift budget**, **send** messages, **publish** anything public, **delete/suppress** records, **change** live account settings.
 
-A Tier-2 action may run without a per-action human check only if the user has **explicitly authorized** it *and* it's bounded by caps + an allowlist (below). Absent that, the loop stages a draft and a human approves.
+A Tier-2 action is always proposed, never self-approved: a different person approves each one. Caps and an allowlist (below) limit the size of a proposal; they do not replace the approval.
 
 ## Spend guardrails (ad-fatigue, paid-search, retargeting, expansion)
 
 - **Hard caps**: a daily/weekly spend ceiling the loop can never exceed; halt and alert if approached.
 - **Per-run change limit**: cap how much budget can move in one run (e.g., ≤20%), so a bad read can't reallocate everything.
-- **Allowlist**: only specified accounts/campaigns are eligible for autonomous changes; everything else is staged.
+- **Allowlist**: only specified accounts/campaigns are eligible to be proposed; everything else is not touched.
 - **Directional guardrails**: judge paid changes on revenue/ROAS, not just CTR/CPA — never optimize a proxy metric into a revenue loss.
 
 ## Publish & send guardrails (email, social, PR, community, reviews)
 
-- **Default to a staging queue** + human approval for anything public or outbound. Auto-*drafting* is fine; auto-*publishing* is not, unless explicitly authorized.
+- **Default to a staging queue** + human approval for anything public or outbound. Auto-*drafting* is fine; auto-*publishing* is not.
 - **Volume caps**: per-run and per-recipient limits so a loop can't blast a list or over-post a channel.
 - **Suppression first**: always check suppression/unsubscribe/do-not-contact lists before sending.
 - **No auto-posting where detection/ToS bites**: owned social, press pitches, and community replies are staged for a human (bot detection + brand risk).
