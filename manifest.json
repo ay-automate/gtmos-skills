@@ -7,8 +7,8 @@
   "files": [
     {
       "path": "THIRD-PARTY-NOTICES.md",
-      "sha256": "e6cac477812f363954f8710b72ff1f96ef4be5b5db7e3dcd35b55bebfb28eee6",
-      "bytes": 30572
+      "sha256": "3f4d5cbfffa383a323907b4512fe004e7ed04c87a20115505ace53b99877f774",
+      "bytes": 30579
     },
     {
       "path": "agents/ads-analyst.md",
@@ -192,8 +192,8 @@
     },
     {
       "path": "skills/ga4/SKILL.md",
-      "sha256": "0c73cd216c0612899e9c745e503650345040acf4701e91b6563fc7d69df5e335",
-      "bytes": 4401
+      "sha256": "d58418af34202764ef864319a8b33c205f933ec7bed0bf232b9a72e2b25d5b14",
+      "bytes": 4384
     },
     {
       "path": "skills/gmail/SKILL.md",
@@ -372,8 +372,8 @@
     },
     {
       "path": "skills/gtmos-analytics-attribution/references/first-party-tracking.md",
-      "sha256": "1f2348ab818526e40a4d7cffaf5042cacfaeb43fd42c4f0afc9a24adbdeb3729",
-      "bytes": 19883
+      "sha256": "8d64f993b928998470484878f8d3a565c5a73e116ce99103d12bb5ece7ced171",
+      "bytes": 19899
     },
     {
       "path": "skills/gtmos-analytics-attribution/references/measurement-paradigms.md",
@@ -832,7 +832,7 @@
     },
     {
       "path": "skills/gtmos-marketing-cro/references/form.md",
-      "sha256": "51a3536444e1886a0dccbf8f2549fb55e1a471a66920813bd3aa90c996ebf26e",
+      "sha256": "3237def00ed68d54a651cd738327355e0622b2660829276a8c1c53588e707d5d",
       "bytes": 10419
     },
     {
@@ -882,13 +882,13 @@
     },
     {
       "path": "skills/gtmos-marketing-plan/SKILL.md",
-      "sha256": "f03e2ab592fa2f0ececab28b0e63a853bf6dad916c239cbdeb50984a27aea75b",
-      "bytes": 30189
+      "sha256": "44118ff638c2eb265b464147798986e34ce0b73604f93042032712e6b190a92d",
+      "bytes": 30188
     },
     {
       "path": "skills/gtmos-marketing-plan/references/aarrr-framework.md",
-      "sha256": "5c7bf583c2aa62e193789b6b1a88a978bf3ba9dc0c8c6653b53f7f62c0c1a0e3",
-      "bytes": 10766
+      "sha256": "4154ea84b21b43a769b9feb157a56b1ee6eeb88c185b3ef1ad28319996e67379",
+      "bytes": 10792
     },
     {
       "path": "skills/gtmos-marketing-plan/references/budget-planning.md",
@@ -897,8 +897,8 @@
     },
     {
       "path": "skills/gtmos-marketing-plan/references/client-types.md",
-      "sha256": "a7e50774eb3d415d4d4030b9faee12700e8f986f623bc74283974fd453355c4a",
-      "bytes": 11998
+      "sha256": "cd5c36179c6390ded9fc74ef8a81fadf7dde0bbec306dce39238071487c8d26b",
+      "bytes": 12074
     },
     {
       "path": "skills/gtmos-marketing-plan/references/current-state-rubric.md",
@@ -906,14 +906,14 @@
       "bytes": 11656
     },
     {
-      "path": "skills/gtmos-marketing-plan/references/example-quietude.md",
-      "sha256": "ec449c6a5b0792f50e3b01387f3b1e2e50e53b04644cc3d6c1576bd8d934db5d",
-      "bytes": 70494
+      "path": "skills/gtmos-marketing-plan/references/example-plan.md",
+      "sha256": "d12a4002a149346ede90b40e0335a4cb639d2824ee7affd3d73b5a7a9624854a",
+      "bytes": 66720
     },
     {
       "path": "skills/gtmos-marketing-plan/references/funding-stage-unlocks.md",
-      "sha256": "49f073653ac32dd42b7e5e10c3deabd7adae8120c41baf0cf813ec20164c6488",
-      "bytes": 9797
+      "sha256": "f4a5df9f5eb7c6e08fcb55510e6e3ee9d9af96a330c8c02b9c568136e17c7b0b",
+      "bytes": 9801
     },
     {
       "path": "skills/gtmos-marketing-plan/references/growth-patterns.md",
@@ -922,8 +922,8 @@
     },
     {
       "path": "skills/gtmos-marketing-plan/references/idea-cross-reference.md",
-      "sha256": "86e69574ead127e017f4d01c92c2632ecc5003bf6d7551cd9651ffd76446444b",
-      "bytes": 13553
+      "sha256": "ac590e9a071c66e52509547e73f8179be0bb24098793d46d9949d4940bf70bc2",
+      "bytes": 13520
     },
     {
       "path": "skills/gtmos-marketing-plan/references/market-sizing.md",
@@ -932,8 +932,8 @@
     },
     {
       "path": "skills/gtmos-marketing-plan/references/measurement-framework.md",
-      "sha256": "93d9bf9d9e624a6031a27ce61cf1617e3aa5a8fff57e1c6f80194f847234b745",
-      "bytes": 10845
+      "sha256": "6320419ac32be20db460060e18f5d82da466198a1936a900d88387cba3328774",
+      "bytes": 10847
     },
     {
       "path": "skills/gtmos-marketing-plan/references/methodology.md",
@@ -942,13 +942,13 @@
     },
     {
       "path": "skills/gtmos-marketing-plan/references/ops-stack-mapping.md",
-      "sha256": "25c2be53199386bc6bc79b0c78582009feb756f7699ec72e82cc1d8d3081c9e4",
-      "bytes": 12937
+      "sha256": "ef427ba0a5ed400cac0e5d26115ebf26d29977cfa28e3f76df4586a042b3b0ce",
+      "bytes": 12988
     },
     {
       "path": "skills/gtmos-marketing-plan/references/plan-template.md",
-      "sha256": "9c3d3bb4c3ca431d7f5655f0998583200c444f23fc60bbb9bdb8e398e70c44a0",
-      "bytes": 19156
+      "sha256": "3bb1b842ce8e4a9ca94e00d955b9ddbaeb2826e7281f1febed1e4f8f7e92bd67",
+      "bytes": 19188
     },
     {
       "path": "skills/gtmos-marketing-plan/references/team-and-agency-model.md",
@@ -1172,7 +1172,7 @@
     },
     {
       "path": "skills/gtmos-routing-lead-ownership/references/hubspot-team-ownership.md",
-      "sha256": "240de4c5f939f1229a17636239f6b6a428ac571cf3ec0a5da15d9fd6902520f5",
+      "sha256": "9ba67c475408008070543714e1078cce3c80b777cad26a4c12c09f9ff8ae996f",
       "bytes": 5090
     },
     {

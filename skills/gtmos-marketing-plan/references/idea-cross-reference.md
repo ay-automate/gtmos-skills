@@ -6,7 +6,7 @@ The plan's Section 12 ("Tactical idea bank") uses this mapping as the base, then
 
 ## How to read this doc
 
-- **139 unique ideas, 144 entries.** Five ideas cross-cut multiple AARRR stages and appear under each stage they serve (#79 Early-Access Referrals, #86 Lifetime Deals, #91 In-App Upsells, #114 Moneyball Marketing, #117 Product Competitions). Each duplicate row carries a cross-cut note.
+- **139 unique ideas, 143 entries.** Four ideas cross-cut multiple AARRR stages and appear under each stage they serve (#79 Early-Access Referrals, #91 In-App Upsells, #114 Moneyball Marketing, #117 Product Competitions). Each duplicate row carries a cross-cut note.
 - **"Entries" counts rows; idea IDs are unique.** Section header counts reflect rows in this doc, not unique ideas from `marketing-ideas` (upstream marketingskills).
 - **Numbers correspond exactly to the `marketing-ideas` (upstream marketingskills) skill ordering.** If `marketing-ideas` (upstream marketingskills) reorders or expands, update this doc.
 
@@ -230,9 +230,9 @@ Use the "Typical stage available" column as the default. Shift earlier if client
 ### Step 4 — Write the client-specific note
 
 Every "Now / Q2 / Q3+" idea gets a one-line client-specific note. Examples:
-- For idea #11 Competitor Comparison Pages: "Quietude vs. Calm / Headspace / Brain.fm / Endel / Wavepaths — high-intent SERPs"
-- For idea #133 Investor Marketing: "Alex's seed raise — leverage angel backchannel for PR + intros"
-- For idea #15 Engineering as Marketing: "HRV interpretation guide; nervous system self-assessment; sound bath finder directory"
+- For idea #11 Competitor Comparison Pages: "Example Co vs. Competitor A / Competitor B / Competitor C: high-intent SERPs"
+- For idea #133 Investor Marketing: "The founder's seed round: ask the angels for PR and intros"
+- For idea #15 Engineering as Marketing: "Room air-quality checker; filter-change calculator; city pollen and smoke alert page"
 
 ### Step 5 — Sum the bank
 

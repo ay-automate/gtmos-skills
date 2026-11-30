@@ -120,7 +120,7 @@ For each field, ask:
 **Good:**
 ```
 Email
-[name@company.com]
+[name@example.com]
 ```
 
 **Bad:**
@@ -178,7 +178,7 @@ Email
 - Positioned near the field
 - Don't clear their input
 
-**Good:** "Please enter a valid email address (e.g., name@company.com)"
+**Good:** "Please enter a valid email address (e.g., name@example.com)"
 **Bad:** "Invalid input"
 
 ### On Submit

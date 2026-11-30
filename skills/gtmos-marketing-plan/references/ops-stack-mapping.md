@@ -180,10 +180,10 @@ Section 11 of the plan must include at least one concrete operational example th
 - From this client's actual history if possible (most credible)
 - Tied to a non-technical person executing via the stack (proves it works without dedicated engineering)
 
-Examples from real engagements:
-- *"On the kickoff call, Alex drafted a working Customer.io abandoned-cart flow live, using Customer.io's Claude MCP. Validated that a non-technical founder can ship lifecycle work using the skill pattern independently."*
-- *"In two weeks, the team scaled from 0 to 14 ranking keywords using `gtmos-seo-programmatic` against the Ahrefs API + GitHub MCP — no dedicated SEO hire required."*
-- *"The first email campaign generated a 24% reply rate after `gtmos-outreach-cold-email` skill + GA4 MCP + Stripe MCP gave the team a verified target list of users with high LTV but no recent activity."*
+Examples of the shape (invented, for an invented company):
+- *"On the kickoff call, the founder drafted a working Customer.io abandoned-cart flow live, using Customer.io's MCP server. That showed a non-technical founder can ship lifecycle work with the skill pattern on their own."*
+- *"In three weeks, a five-person SaaS team went from 0 to 9 ranking keywords using `gtmos-seo-programmatic` against the Ahrefs API + GitHub MCP, with no dedicated SEO hire."*
+- *"A subscription app's first win-back email reached a 17% reply rate after `gtmos-outreach-cold-email` skill + GA4 MCP + Stripe MCP gave the team a verified target list of users with high LTV but no recent activity."*
 
 If the client has no such moment in their history yet, frame the example as the *first move* — "Here's the demonstration the team will run in week one to validate the stack:"
 

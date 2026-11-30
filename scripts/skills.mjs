@@ -225,7 +225,7 @@ function renderMarketplace(catalog) {
     JSON.stringify(
       {
         name: "gtmos-skills",
-        owner: { name: "AY Automate", url: "https://github.com/ay-automate" },
+        owner: { name: "The GTM OS project", url: "https://github.com/ay-automate" },
         metadata: { description: catalog.description, version: catalog.version },
         plugins,
       },
@@ -259,7 +259,6 @@ function renderReadme(catalog, readme) {
   return out;
 }
 
-const WEBSITE = "https://www.heyarnoux.com/gtmos/";
 const DOCS_SITE = "https://ay-automate.github.io/gtmos-releases/";
 
 /** llms.txt (https://llmstxt.org): what the repository is, how to install it, and one link per doc, skill and subagent. */
@@ -268,7 +267,7 @@ function renderLlms(catalog) {
   const out = [
     "# GTM OS Skills",
     "",
-    `> GTM OS Skills is an open-source (MIT) library of ${catalog.skills.length} agent skills and ${agents.length} subagents for go-to-market work: marketing, SEO and GEO (AI search visibility), cold outbound and lead generation, ICP scoring, paid ads, CRM and RevOps, analytics and content. Each skill is a folder with a SKILL.md file (the Agent Skills format) that works in Claude Code, Codex and other agents that read SKILL.md. Connected to GTM OS, an open-source, self-hosted go-to-market system, the skills run on the organization's own data, and every customer-facing effect is proposed by the agent and approved by a person.`,
+    `> GTM OS Skills is an open-source (MIT) library of ${catalog.skills.length} agent skills and ${agents.length} subagents for go-to-market work: marketing, SEO and GEO (AI search visibility), cold outbound and lead generation, ICP scoring, paid ads, CRM and RevOps, analytics and content. Each skill is a folder with a SKILL.md file (the Agent Skills format) that works in Claude Code, Codex and other agents that read SKILL.md. Connected to GTM OS, an open-source, self-hosted go-to-market system, the skills run on the organization's own data, and by default every customer-facing effect is proposed by the agent and approved by a person.`,
     "",
     `Version ${catalog.version}. Install in Claude Code: \`/plugin marketplace add ay-automate/gtmos-skills\`, then \`/plugin install gtmos-all@gtmos-skills\`. Codex and other agents: copy the folders in \`skills/\` into \`.agents/skills/\`. With GTM OS: \`npm install -g @gtmos/cli\`, then \`gtm init\`. Every adapted skill has a "With GTM OS connected" section (operations over MCP: \`gtm_describe\`, \`gtm_query\`, \`gtm_act\`) and a "Without GTM OS" section that works with any tools.`,
     "",
@@ -295,7 +294,7 @@ function renderLlms(catalog) {
   out.push(
     "## GTM OS",
     "",
-    `- [GTM OS website](${WEBSITE}): the open-source, self-hosted operating system for go-to-market`,
+    `- [GTM OS releases](https://github.com/ay-automate/gtmos-releases/releases): the open-source, self-hosted operating system for go-to-market, release notes and downloads`,
     `- [GTM OS documentation](${DOCS_SITE}): guides, release notes and runbooks`,
     "- [The gtm CLI on npm](https://www.npmjs.com/package/@gtmos/cli): `npm install -g @gtmos/cli`",
     "",

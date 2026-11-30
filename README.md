@@ -10,32 +10,32 @@
 ### Agent skills for marketing, SEO and GEO, cold outbound, lead generation, ads, CRM and RevOps
 
 **<!-- skills-count -->107<!-- /skills-count --> skills and <!-- agents-count -->11<!-- /agents-count --> subagents** for Claude Code, Codex and any agent that reads `SKILL.md`.<br>
-Free and MIT-licensed. Connected to GTM OS, they run on your real data and a person approves every send.
+Free and MIT-licensed. Connected to GTM OS, they run on your real data and, by default, a person approves every send.
 
-[![Skills](https://img.shields.io/badge/skills-107-F26A00?style=flat-square)](#skills-by-job)
-[![Subagents](https://img.shields.io/badge/subagents-11-111111?style=flat-square)](#subagents)
-[![License: MIT](https://img.shields.io/badge/license-MIT-F26A00?style=flat-square)](LICENSE)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square)](#claude-code-plugin-marketplace)
-[![Codex](https://img.shields.io/badge/Codex-.agents%2Fskills-111111?style=flat-square)](#codex)
-[![Works with GTM OS](https://img.shields.io/badge/works%20with-GTM%20OS-F26A00?style=flat-square)](#how-it-works-with-gtm-os)
+[![Skills](https://img.shields.io/badge/skills-107-f26a43?style=flat-square)](#skills-by-job)
+[![Subagents](https://img.shields.io/badge/subagents-11-17181b?style=flat-square)](#subagents)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f26a43?style=flat-square)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-17181b?style=flat-square)](#claude-code-plugin-marketplace)
+[![Codex](https://img.shields.io/badge/Codex-.agents%2Fskills-17181b?style=flat-square)](#codex)
+[![Works with GTM OS](https://img.shields.io/badge/works%20with-GTM%20OS-f26a43?style=flat-square)](#how-it-works-with-gtm-os)
 [![Lint](https://img.shields.io/github/actions/workflow/status/ay-automate/gtmos-skills/ci.yml?branch=main&style=flat-square&label=lint)](https://github.com/ay-automate/gtmos-skills/actions/workflows/ci.yml)
 
 [What's new](#whats-new-in-064) · [Install](#install) · [Skills by job](#skills-by-job) · [Subagents](#subagents) · [How it works](#how-it-works-with-gtm-os) · [FAQ](#faq) · [Docs](#documentation) · [Contributing](#contributing)
 
 If these skills save you time, please star the repo: it helps other GTM and marketing teams find it.<br>
-[![Star GTM OS Skills on GitHub](https://img.shields.io/github/stars/ay-automate/gtmos-skills?style=flat-square&color=F26A00&label=star%20on%20GitHub)](https://github.com/ay-automate/gtmos-skills)
+[![Star GTM OS Skills on GitHub](https://img.shields.io/github/stars/ay-automate/gtmos-skills?style=flat-square&color=f26a43&label=star%20on%20GitHub)](https://github.com/ay-automate/gtmos-skills)
 
 </div>
 
 ---
 
-**GTM OS Skills is an open-source library of agent skills for go-to-market work.** Each skill is a folder with a `SKILL.md` file that teaches an AI agent one job the way a strong operator does it: an SEO audit that ends in a fix queue, GEO work that tracks how AI answers cite you, a cold email sequence that earns replies, an ICP scoring model, a pipeline review, a forecast. The skills follow the open [Agent Skills](https://agentskills.io) format, so they work in Claude Code, Codex and other agents that read `SKILL.md`. Connected to [GTM OS](https://www.heyarnoux.com/gtmos/), the open-source, self-hosted operating system for go-to-market, the same skills run on your accounts, definitions and approval rules.
+**GTM OS Skills is an open-source library of agent skills for go-to-market work.** Each skill is a folder with a `SKILL.md` file that teaches an AI agent one job the way a strong operator does it: an SEO audit that ends in a fix queue, GEO work that tracks how AI answers cite you, a cold email sequence that earns replies, an ICP scoring model, a pipeline review, a forecast. The skills follow the open [Agent Skills](https://agentskills.io) format, so they work in Claude Code, Codex and other agents that read `SKILL.md`. Connected to [GTM OS](https://ay-automate.github.io/gtmos-releases/), the open-source, self-hosted operating system for go-to-market, the same skills run on your accounts, definitions and approval rules.
 
 | | |
 |---|---|
 | **Methods, not prompts** | Each skill gives the agent a method: when to use it, the inputs to collect, the steps in order, the checks, and what to say when data is missing. |
 | **Every claim has a source** | Metrics, proof and customer quotes come from a source you can check. Small samples are called small, and a missing input becomes a marked placeholder, never a guess. |
-| **People approve what leaves** | With GTM OS connected, sends, publishes, CRM write-backs and budget changes are proposed by the agent and approved by a person. An agent never approves its own work. |
+| **People approve what leaves** | With GTM OS connected, sends, publishes, CRM write-backs and budget changes are proposed by the agent and approved by a person, unless an owner or admin gives an engine autonomy to act within caps. An agent never approves its own work. |
 | **Spend is quoted first** | Paid data and operations that spend are quoted, shown to you and run only after your yes for that exact run, inside your caps. |
 | **Open and attributed** | Many skills are adapted from open-source skills published by HubSpot, Salesforce, Semrush, SE Ranking, Instantly, Apollo, Clay, Zapier and Resend, and from community libraries. Every source, commit and licence is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). |
 
@@ -88,8 +88,7 @@ Codex reads skills from `.agents/skills` in your repository and from `~/.agents/
 ```bash
 git clone https://github.com/ay-automate/gtmos-skills.git
 mkdir -p .agents/skills
-cp -r gtmos-skills/skills/* .agents/skills/
-cp -r gtmos-skills/THIRD-PARTY-NOTICES.md gtmos-skills/licenses .agents/skills/
+cp -r gtmos-skills/skills/* gtmos-skills/THIRD-PARTY-NOTICES.md gtmos-skills/licenses .agents/skills/
 ```
 
 ### With GTM OS: the gtm CLI
@@ -339,9 +338,9 @@ The guardrails every skill follows when GTM OS is connected ([full rules](skills
 - **Dry Mode holds.** New organizations start with Dry Mode on. Every outward path then ends at a draft or a proposal, and the skill says so.
 - **Spend is real.** Paid data is quoted first (`capability.quote`), the price is shown, and the run starts only after a person says yes to that run, inside the org's caps.
 - **Numbers name their source.** Every figure names the operation that produced it. Proof, logos and customer quotes come only from the proof library.
-- **Human-only stays human.** Signing definitions, setting policies, connecting a model provider and reviewing signals are a person's: those operations refuse agent keys.
+- **Human-only stays human.** Signing definitions, setting guardrails and autonomy, connecting a model provider and reviewing signals are a person's: those operations refuse agent keys. An agent may turn Dry Mode on or set an engine dry; going live again is a person's decision.
 
-GTM OS links: [website](https://www.heyarnoux.com/gtmos/) · [documentation](https://ay-automate.github.io/gtmos-releases/) · [releases](https://github.com/ay-automate/gtmos-releases/releases) · [`@gtmos/cli` on npm](https://www.npmjs.com/package/@gtmos/cli)
+GTM OS links: [documentation](https://ay-automate.github.io/gtmos-releases/) · [releases](https://github.com/ay-automate/gtmos-releases/releases) · [`@gtmos/cli` on npm](https://www.npmjs.com/package/@gtmos/cli)
 
 ## FAQ
 
@@ -363,7 +362,7 @@ No. Every skill works on its own and has a *Without GTM OS* path. GTM OS adds yo
 
 ### Can an AI agent send emails on its own?
 
-Not through GTM OS. A send is a customer-facing effect: the agent drafts and proposes it, and a person approves it before anything goes out. New organizations start with Dry Mode on, so outward actions stop at a draft until an owner turns it off. Without GTM OS, the skills work through the tools you give your agent, so the approval step is whatever those tools enforce.
+Not by default. A send is a customer-facing effect: the agent drafts and proposes it, and a person approves it before anything goes out, unless an owner or admin has given that engine autonomy to act within caps. New organizations start with Dry Mode on, so outward actions stop at a draft until an owner or admin turns it off. Without GTM OS, the skills work through the tools you give your agent, so the approval step is whatever those tools enforce.
 
 ### What is GEO (generative engine optimization)?
 
@@ -411,5 +410,5 @@ If GTM OS Skills is useful to you, the simplest help is a star on [GitHub](https
 MIT for the content written for this repository ([LICENSE](LICENSE)). Adapted and vendored skills keep their upstream licences (MIT or Apache-2.0); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [`licenses/`](licenses/). The GTM OS name and logo in [`.github/assets/brand/`](.github/assets/brand/) identify the GTM OS project; please do not use them in a way that suggests endorsement.
 
 <div align="center">
-<sub>Built by <a href="https://www.ayautomate.com">AY Automate</a> for <a href="https://www.heyarnoux.com/gtmos/">GTM OS</a>.</sub>
+<sub>Part of <a href="https://ay-automate.github.io/gtmos-releases/">GTM OS</a>, the open-source, self-hosted operating system for go-to-market.</sub>
 </div>

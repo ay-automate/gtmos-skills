@@ -72,7 +72,7 @@ gtmos-marketing-plan {client-name-or-domain}
 ```
 
 Examples:
-- `gtmos-marketing-plan quietude.app`
+- `gtmos-marketing-plan example.com`
 - `gtmos-marketing-plan acme-saas`
 - `gtmos-marketing-plan` (will prompt for client name)
 

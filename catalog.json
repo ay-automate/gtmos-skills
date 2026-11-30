@@ -1,6 +1,6 @@
 {
   "version": "0.6.4",
-  "description": "Claude Code and Codex agent skills for marketing, SEO and GEO, cold outbound, lead generation, ICP scoring, paid ads, CRM and RevOps. They work on their own, and on GTM OS they run on your real data with a person approving every send.",
+  "description": "Claude Code and Codex agent skills for marketing, SEO and GEO, cold outbound, lead generation, ICP scoring, paid ads, CRM and RevOps. They work on their own, and on GTM OS they run on your real data with a person approving every send by default.",
   "categories": [
     { "id": "marketing", "label": "Marketing", "blurb": "Positioning, marketing plans, product launches, lead magnets, conversion rate optimization (CRO) and customer research.", "keywords": ["marketing", "positioning", "product-marketing", "launch", "lead-magnets", "cro", "customer-research"] },
     { "id": "seo", "label": "SEO and GEO", "blurb": "Technical SEO audits, keyword research and clusters, content briefs, schema, backlinks, Search Console and GEO: AI search visibility in ChatGPT, Perplexity, Gemini and Google AI Overviews, run on the SEO and GEO engine.", "keywords": ["seo", "geo", "generative-engine-optimization", "ai-search", "technical-seo", "keyword-research", "search-console", "schema", "backlinks"] },

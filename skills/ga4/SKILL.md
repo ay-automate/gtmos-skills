@@ -11,7 +11,7 @@ Use when querying Google Analytics 4 reports for GTM OS attribution and landing-
 
 ## What GTM OS uses it for
 
-Read GA4 landing-page metrics for the H3 pilot and map outcomes into the GTM OS reporting flow.
+Read GA4 landing-page metrics and map outcomes into the GTM OS reporting flow.
 
 Capabilities and operation names are listed below as they appear in the connector package and
 coverage map. Discover the live input and output schema with `gtm describe` before invocation;

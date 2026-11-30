@@ -14,8 +14,8 @@ Prereq: read `bulk-operations/SKILL.md` first. JSONL piping, pagination, dry-run
 Never hardcode IDs — they are portal-specific. Resolve, then cache:
 
 ```bash
-FROM_ID=$(hubspot owners list | jq -r 'select(.email=="sarah@company.com") | .id')
-TO_ID=$(hubspot owners list | jq -r 'select(.email=="mike@company.com")  | .id')
+FROM_ID=$(hubspot owners list | jq -r 'select(.email=="sarah@example.com") | .id')
+TO_ID=$(hubspot owners list | jq -r 'select(.email=="mike@example.com")  | .id')
 ```
 
 ## 2. Find records for an owner
@@ -66,8 +66,8 @@ hubspot objects update --type contacts 12345 --property hubspot_owner_id=$TO_ID 
 Loop over the four object types the rep touches:
 
 ```bash
-FROM_ID=$(hubspot owners list | jq -r 'select(.email=="leaving@company.com")    | .id')
-TO_ID=$(hubspot  owners list | jq -r 'select(.email=="taking-over@company.com") | .id')
+FROM_ID=$(hubspot owners list | jq -r 'select(.email=="leaving@example.com")    | .id')
+TO_ID=$(hubspot  owners list | jq -r 'select(.email=="taking-over@example.com") | .id')
 
 for type in contacts companies deals tickets; do
   echo "── $type ──"

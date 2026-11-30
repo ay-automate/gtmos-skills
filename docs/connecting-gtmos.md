@@ -15,7 +15,7 @@ How an agent reaches GTM OS over MCP or the CLI, the rules every skill follows, 
 
 ---
 
-Every skill in this repository works on its own. When [GTM OS](https://www.heyarnoux.com/gtmos/), the open-source, self-hosted operating system for go-to-market, is connected, the same skill runs on your organization's real data, definitions and approval rules instead of on whatever you paste into the chat. This page explains that connection. The operation names below were checked against the GTM OS operation reference for this release; the live registry (`gtm_describe`) is the authority.
+Every skill in this repository works on its own. When [GTM OS](https://ay-automate.github.io/gtmos-releases/), the open-source, self-hosted operating system for go-to-market, is connected, the same skill runs on your organization's real data, definitions and approval rules instead of on whatever you paste into the chat. This page explains that connection. The operation names below were checked against the GTM OS operation reference for this release; the live registry (`gtm_describe`) is the authority.
 
 ## Connecting
 

@@ -153,9 +153,9 @@ Some moves clearly belong to one stage. Others span. The rule:
 
 Examples:
 - "Rewrite App Store listing in voice" — spans Acquisition (organic discovery) and Activation (threshold to trial). Primary impact = Activation (trial conversion rate). Assign to Activation, mention crossover.
-- "Eye mask Shopify page rewrite" — spans Acquisition (organic search for sleep mask) and Revenue (sale conversion). Primary impact = Revenue (transaction). Assign to Revenue, mention crossover.
-- "Alex's LinkedIn cadence" — Acquisition (top of funnel for D2C subscribers).
-- "Customer.io Flow 6 (eye mask post-purchase)" — Retention (deepens hardware buyer engagement) with crossover to Activation (hardware → app premium activation path).
+- "Monitor product page rewrite on Shopify": spans Acquisition (organic search for "home air quality monitor") and Revenue (sale conversion). Primary impact = Revenue (transaction). Assign to Revenue, mention crossover.
+- "The founder's LinkedIn cadence": Acquisition (top of funnel for D2C subscribers).
+- "Customer.io post-purchase flow for monitor buyers": Retention (deepens hardware buyer engagement) with crossover to Activation (hardware to paid app activation path).
 
 When in doubt: where would removing this move hurt the most? Assign there.
 

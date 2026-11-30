@@ -1,6 +1,6 @@
 # Third-party notices
 
-GTM OS Skills is MIT-licensed (see [LICENSE](LICENSE)) for the content written by AY Automate. Many skills and every subagent are adapted from, or copy, skills and agents published by others. Their licences and copyright notices are kept here and in [licenses/](licenses/), and every adapted skill names its source, the pinned commit and its licence in its frontmatter (`metadata.upstream`, `metadata.upstream_sha`, `metadata.upstream_license`) and in its attribution line.
+GTM OS Skills is MIT-licensed (see [LICENSE](LICENSE)) for the content written by the GTM OS project. Many skills and every subagent are adapted from, or copy, skills and agents published by others. Their licences and copyright notices are kept here and in [licenses/](licenses/), and every adapted skill names its source, the pinned commit and its licence in its frontmatter (`metadata.upstream`, `metadata.upstream_sha`, `metadata.upstream_license`) and in its attribution line.
 
 - **MIT** sources: the copyright notice and permission notice are reproduced in `licenses/`. Adapted skills state what changed.
 - **Apache-2.0** sources: the licence text is in `licenses/`, any NOTICE file is carried (`licenses/NOTICE-*.txt`), and each adapted file states that it was modified. Files under a skill's `references/` that come from an Apache-2.0 source are unchanged apart from the removed frontmatter, which their header states.
