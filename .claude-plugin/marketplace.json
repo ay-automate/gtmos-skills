@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Claude Code and Codex agent skills for marketing, SEO and GEO, cold outbound, lead generation, ICP scoring, paid ads, CRM and RevOps. They work on their own, and on GTM OS they run on your real data with a person approving every send by default.",
-    "version": "0.6.4"
+    "version": "0.6.5"
   },
   "plugins": [
     {

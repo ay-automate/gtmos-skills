@@ -2,7 +2,7 @@
 
 > GTM OS Skills is an open-source (MIT) library of 107 agent skills and 11 subagents for go-to-market work: marketing, SEO and GEO (AI search visibility), cold outbound and lead generation, ICP scoring, paid ads, CRM and RevOps, analytics and content. Each skill is a folder with a SKILL.md file (the Agent Skills format) that works in Claude Code, Codex and other agents that read SKILL.md. Connected to GTM OS, an open-source, self-hosted go-to-market system, the skills run on the organization's own data, and by default every customer-facing effect is proposed by the agent and approved by a person.
 
-Version 0.6.4. Install in Claude Code: `/plugin marketplace add ay-automate/gtmos-skills`, then `/plugin install gtmos-all@gtmos-skills`. Codex and other agents: copy the folders in `skills/` into `.agents/skills/`. With GTM OS: `npm install -g @gtmos/cli`, then `gtm init`. Every adapted skill has a "With GTM OS connected" section (operations over MCP: `gtm_describe`, `gtm_query`, `gtm_act`) and a "Without GTM OS" section that works with any tools.
+Version 0.6.5. Install in Claude Code: `/plugin marketplace add ay-automate/gtmos-skills`, then `/plugin install gtmos-all@gtmos-skills`. Codex and other agents: copy the folders in `skills/` into `.agents/skills/`. With GTM OS: `npm install -g @gtmos/cli`, then `gtm init`. Every adapted skill has a "With GTM OS connected" section (operations over MCP: `gtm_describe`, `gtm_query`, `gtm_act`) and a "Without GTM OS" section that works with any tools.
 
 ## Docs
 

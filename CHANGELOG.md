@@ -2,6 +2,16 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/); each release is a git tag with `manifest.json` attached.
 
+## 0.6.5 (for GTM OS 0.3.3)
+
+Console locations, as GTM OS main names them:
+
+- `gtmos-onboarding` sends the user to the items of the console's Setup rail (Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch) instead of the old screen names, and maps its seven runbook screens to the eight rail items. `composio` names Setup's Connect your data step.
+
+Content fixes:
+
+- `gtmos-marketing-plan`: row #134 of `idea-cross-reference` drops a cross-cut note that had no Referral row.
+
 ## 0.6.4 (for GTM OS 0.3.1 and 0.3.2)
 
 Rebased on 0.6.3; the 0.6.3 change (rule 8 names `proof.draft_from_sources`, `seo_geo.accuracy_fix` and `seo_geo.suggest_tracked_prompts` in the spends-inline list) is kept as released.
