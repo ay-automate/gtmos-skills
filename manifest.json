@@ -27,8 +27,8 @@
     },
     {
       "path": "agents/customer-success-manager.md",
-      "sha256": "a32e0551250c1864095bc543ff59262f918833eeb82075e87ecc09c0293e697a",
-      "bytes": 12092
+      "sha256": "d8bb657643a418a3f7d52986e9f1e8101a92b63bbde77ebc36e162699f89676f",
+      "bytes": 12123
     },
     {
       "path": "agents/data-steward.md",
@@ -47,8 +47,8 @@
     },
     {
       "path": "agents/gtm-operator.md",
-      "sha256": "8ffd93ac72a041e62d0ecfa5f4eddfb48ef24770960bf3f586f5dfe3b6bc64e7",
-      "bytes": 10540
+      "sha256": "2f3886e8f410b34bc2c48e85983c6e65b9483957e8a278f28b6661e5818ec4e9",
+      "bytes": 10522
     },
     {
       "path": "agents/revops-analyst.md",
@@ -57,8 +57,8 @@
     },
     {
       "path": "agents/sales-researcher.md",
-      "sha256": "c77d5a487736bc1bc095cab4f91bd848521c157958886e057f116e17a86c54ab",
-      "bytes": 17095
+      "sha256": "851fafebb5b57dc975bb232ee942698165c6b89badd8de455a6f6b665423fc21",
+      "bytes": 17248
     },
     {
       "path": "agents/seo-refresher.md",
@@ -1962,8 +1962,8 @@
     },
     {
       "path": "skills/webform/SKILL.md",
-      "sha256": "c54e5e44e0b7dc83d77fe63a4d9fadb17dc49ed16091ea44c952f29a23ab3116",
-      "bytes": 4392
+      "sha256": "5b05d4267dcddf7bd0f48f8b9bf6709b1220bb2612568e928729c334208fa938",
+      "bytes": 4388
     }
   ]
 }

@@ -1,13 +1,13 @@
 ---
 name: webform
-description: Use when receiving and verifying GTM OS website form submissions or Horizon-Scan webhook events.
+description: Use when receiving and verifying GTM OS website form submissions or assessment webhook events.
 ---
 
 # webform with GTM OS
 
 ## When to use this skill
 
-Use when receiving and verifying GTM OS website form submissions or Horizon-Scan webhook events.
+Use when receiving and verifying GTM OS website form submissions or assessment webhook events.
 
 ## What GTM OS uses it for
 

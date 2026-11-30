@@ -21,6 +21,8 @@ Neutral examples and ownership (no client, company or person is named):
 
 - `gtmos-marketing-plan`: the reference example is now an invented company, Example Co (example.com), in `references/example-plan.md`, replacing the earlier example (`plan-template`, `client-types` and `ops-stack-mapping` point to it). The worked examples, metrics and page lists in `aarrr-framework`, `client-types`, `current-state-rubric`, `funding-stage-unlocks`, `idea-cross-reference` (143 entries, four cross-cut ideas), `measurement-framework`, `ops-stack-mapping`, `plan-template` and `SKILL.md` describe no real company, person or engagement.
 - `ga4`: the purpose line names no pilot. It is rendered by the CLI; GTM OS main already renders the same line, so the re-vendor needs no extra CLI change for it.
+- `webform`: the description names no product of another company; the skill is byte-equal to what the GTM OS CLI renders.
+- Subagents: the human-only lines name only operations GTM OS keeps for a person. `customer-success-manager` may edit its own held draft (`outreach.edit_draft`), `gtm-operator` lists flagged drafts (`outreach.lint_drafts`) and never discards them in bulk, and `sales-researcher` may record a signal (`signals.record`) only unverified, since verifying is a person's review in Signals > Review.
 - Sample email addresses on real domains use example.com (`gtmos-analytics-attribution`, `gtmos-marketing-cro`, `gtmos-routing-lead-ownership`, `gtmos-sales-enablement`); the generic Acme placeholder stays.
 - The README, `docs/connecting-gtmos.md` and `llms.txt` link GTM OS to its documentation and releases; the marketplace owner and the third-party notices name the GTM OS project.
 

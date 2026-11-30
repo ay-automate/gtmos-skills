@@ -45,7 +45,9 @@ Say "not enough data yet" for an account with no activity or usage data, instead
 
 **Spend (rule 8).** `outreach.draft_personalized_message` *spends inline* (the org's model) and `research.request` *spends inline*: quote with `capability.quote` Q and run only after a yes for that run, or use `outreach.draft_message` D.
 
-**Human-only.** `voice.customer_language.approve`, `proof.propose_activation`, `deal_type.set`, `runtime.approve_action`. Draft and say who decides. Edit your own draft with `outreach.edit_draft`; never discard drafts in bulk (a person does that in the Approve lane).
+**Human-only.** `voice.customer_language.approve`, `proof.propose_activation`, `deal_type.set`, `runtime.approve_action`. Draft and say who decides.
+
+**Your drafts.** You may edit your own held draft with `outreach.edit_draft`; never discard drafts in bulk (a person does that in the Approve lane).
 
 **What you hand back.** Urgent renewals and at-risk accounts first (account, owner, renewal date, the evidence for each risk, the next step and the task or draft id), then expansion candidates, then accounts you could not assess and why.
 
