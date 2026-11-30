@@ -27,8 +27,8 @@
     },
     {
       "path": "agents/customer-success-manager.md",
-      "sha256": "3ad4eb67a08311636a584bd3dad1b7f0196a7b53578a8e2c1606827cc3763d3a",
-      "bytes": 11973
+      "sha256": "a32e0551250c1864095bc543ff59262f918833eeb82075e87ecc09c0293e697a",
+      "bytes": 12092
     },
     {
       "path": "agents/data-steward.md",
@@ -47,8 +47,8 @@
     },
     {
       "path": "agents/gtm-operator.md",
-      "sha256": "25db51af273856b9da7a644150b6af37b65b5df99639627fcc31b4e7036276c0",
-      "bytes": 10353
+      "sha256": "8ffd93ac72a041e62d0ecfa5f4eddfb48ef24770960bf3f586f5dfe3b6bc64e7",
+      "bytes": 10540
     },
     {
       "path": "agents/revops-analyst.md",
@@ -57,8 +57,8 @@
     },
     {
       "path": "agents/sales-researcher.md",
-      "sha256": "b12ab10382d714eff8bd618d1061dce07478c29e1a146830bbec78956124fc61",
-      "bytes": 16986
+      "sha256": "c77d5a487736bc1bc095cab4f91bd848521c157958886e057f116e17a86c54ab",
+      "bytes": 17095
     },
     {
       "path": "agents/seo-refresher.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "skills/GTMOS-RULES.md",
-      "sha256": "4e68007242269aede8598cf5355453b4a3f6ae87915d6e05bcc176b403ca8bb4",
-      "bytes": 7133
+      "sha256": "5c24ad3bebbe513ee12018dfaf6b5c031179868b9466fbe33f10d09bb5cfeb38",
+      "bytes": 7415
     },
     {
       "path": "skills/ads/SKILL.md",
@@ -187,8 +187,8 @@
     },
     {
       "path": "skills/composio/SKILL.md",
-      "sha256": "e26e9c021f8ee5a1fff7c13ea789c4657e6659be01dbeb9790b3bdde0b9934f6",
-      "bytes": 16538
+      "sha256": "e7ddba61edc8370e18ff1fded009d3b1e668e6fcca0d02a962281df512038b0a",
+      "bytes": 17092
     },
     {
       "path": "skills/ga4/SKILL.md",
@@ -627,8 +627,8 @@
     },
     {
       "path": "skills/gtmos-engine-catalog/SKILL.md",
-      "sha256": "8b451c1cabfb7d5ca22026bbb130886c27612d3684caf507f03e5657ff630151",
-      "bytes": 25194
+      "sha256": "d2a39f545a1a3b00bb8f70b0ead7d7e31c7658461485d5eff5d8090411f62556",
+      "bytes": 27809
     },
     {
       "path": "skills/gtmos-leads-buying-committee/SKILL.md",
@@ -642,8 +642,8 @@
     },
     {
       "path": "skills/gtmos-leads-inbound-triage/SKILL.md",
-      "sha256": "eccb623f51fbd39289633ce08c7ddb1f0bc45b801bae08391c08f9ac797e04e4",
-      "bytes": 11496
+      "sha256": "611fa65869906bfa17440cd3aa5a97a2b114b90ace0b497f96edc88ce45a71e1",
+      "bytes": 11700
     },
     {
       "path": "skills/gtmos-leads-inbound-triage/references/looot-gtm-inbound-lead-enrichment.md",
@@ -1017,8 +1017,8 @@
     },
     {
       "path": "skills/gtmos-outreach-cold-email/SKILL.md",
-      "sha256": "fda572c40840c3bd52522847f806a7745c10aa8b109444335cc8a5fdcecc3a3f",
-      "bytes": 17707
+      "sha256": "c29ad4cd01d686433b531d7b793091499ea42b9291c6c6c58b6f9b40c2c40332",
+      "bytes": 18801
     },
     {
       "path": "skills/gtmos-outreach-cold-email/references/benchmarks.md",
@@ -1077,8 +1077,8 @@
     },
     {
       "path": "skills/gtmos-outreach-first-lines/SKILL.md",
-      "sha256": "18127c9f0f3c498c919ebde416ce7dbf1e27101391f7e6fa595c1a99d4f93387",
-      "bytes": 7214
+      "sha256": "319da01237c50475749d193f8d411b618202e9826cd95e69a443bcf3121741f7",
+      "bytes": 7386
     },
     {
       "path": "skills/gtmos-outreach-linkedin/SKILL.md",
@@ -1087,8 +1087,8 @@
     },
     {
       "path": "skills/gtmos-outreach-sequences/SKILL.md",
-      "sha256": "b97c5744aa9e4106c65cab2ae244d97ba9d8358b7a3f521165419de6af0e292e",
-      "bytes": 10656
+      "sha256": "b3930ca0549b12e668ca09501b21cbdfdd308bd442aca9290a9ec141aae69bb3",
+      "bytes": 10719
     },
     {
       "path": "skills/gtmos-research-account/SKILL.md",
@@ -1167,8 +1167,8 @@
     },
     {
       "path": "skills/gtmos-routing-lead-ownership/SKILL.md",
-      "sha256": "20b8557640953c3e4e755a7d2274bdab29d6006d4e6788aff2275567ec8d9e8b",
-      "bytes": 10266
+      "sha256": "88f8adbb40326fe71ec68941fd3cdc0439c297a1f989318a13bf483a457ec595",
+      "bytes": 10369
     },
     {
       "path": "skills/gtmos-routing-lead-ownership/references/hubspot-team-ownership.md",
@@ -1237,8 +1237,8 @@
     },
     {
       "path": "skills/gtmos-score-icp/SKILL.md",
-      "sha256": "fbf62a9b49094c264eb0c9053a79978185a0f38e667c58ee982702b9d07d181d",
-      "bytes": 25567
+      "sha256": "a6747af95d4a12d8fd6f41496075589744c24d45fb9b69e64576246e98c17d4f",
+      "bytes": 25885
     },
     {
       "path": "skills/gtmos-score-icp/references/clay-icp-matrix-builder.md",
@@ -1477,8 +1477,8 @@
     },
     {
       "path": "skills/gtmos-seo-geo/SKILL.md",
-      "sha256": "0d64bb94d197c122d61067032fc3cdb9ac237c560bb1a9c50b1e0a591e5867a7",
-      "bytes": 40544
+      "sha256": "22947c0272ef6921d3c9ae22ee7ebd8306d12be5cbe63c0061b14b81b97f8365",
+      "bytes": 41022
     },
     {
       "path": "skills/gtmos-seo-geo/references/agent-defaults.md",
@@ -1792,18 +1792,18 @@
     },
     {
       "path": "skills/gtmos-signals-funding/SKILL.md",
-      "sha256": "42ad305ef0579ece2b74708c948373a085d4f8ae18ee34bd95c97c629b3fb987",
-      "bytes": 7188
+      "sha256": "36204c3948fac1b16b47b60b5bbfb76f7c8b02e0c4df71644e81fa2a5cb2e1e4",
+      "bytes": 7351
     },
     {
       "path": "skills/gtmos-signals-hiring/SKILL.md",
-      "sha256": "9810f1e4d8f014a9005ec88cab9d3a8534297a6ed53734864f473545fbb3d31b",
-      "bytes": 7443
+      "sha256": "968464ba6b6687bb9eab67fb3aa98c928f6beb020b150b5438c964a2c1c2b1ea",
+      "bytes": 7582
     },
     {
       "path": "skills/gtmos-signals-job-changes/SKILL.md",
-      "sha256": "48f8c48ea12b45b94c12958393f3778e4a6e695ef25d99223124bd3b4df068c6",
-      "bytes": 8031
+      "sha256": "733d7b290cb489b9339e3bed31c4db85cd29ee35fe473ac729dec67888b3d09b",
+      "bytes": 8150
     },
     {
       "path": "skills/gtmos-source-mapping/SKILL.md",
@@ -1952,8 +1952,8 @@
     },
     {
       "path": "skills/slack/SKILL.md",
-      "sha256": "f441b8c7c707f7afc041612615a12c4ac8b7a2c78593275e73ca54ff6a682014",
-      "bytes": 4825
+      "sha256": "e15074e1fed00f1acd96ea09db0f151b7e673127cc554f71737bf3b76342683c",
+      "bytes": 4982
     },
     {
       "path": "skills/unipile/SKILL.md",

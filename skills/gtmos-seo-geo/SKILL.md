@@ -26,7 +26,7 @@ metadata:
 
 **3. Measure.** `seo_geo.run_visibility {tracked: "queue"}` (*spends inline*: quote it first) queues the paid AI-answer measurement; only use `queue` after the user agrees to the spend. Read results with `seo_geo.get_visibility` Q, changes with `seo_geo.list_visibility_alerts` Q, and the engine KPIs (`search_ai_share_of_voice`, `search_ai_citation_rate`, `search_ai_mention_rate`, `search_geo_readiness`) with `seo_geo.kpis` Q. One-off checks can use the looot capabilities `geo.answer_chatgpt`, `geo.answer_perplexity`, `geo.answer_gemini`, `geo.answer_copilot`, `geo.answer_google_ai_overview`. Small samples get "not enough data yet", never a percentage.
 
-**4. Fix pages.** `seo_geo.run_audit` reports GEO readiness per tracked page. Rewrites (answer-first passages, entity clarity, schema, statistics with sources) go through `seo_geo.publish_content_change` E for approval. Statistics and customer results come from active proof (`proof.list`) or a cited public source.
+**4. Fix pages.** `seo_geo.run_audit` reports GEO readiness per tracked page; the readiness score is GTM OS's own rough check, not a measure or prediction of citation. Never tell a user that structured data is needed for AI engines, that a page "is citable", or that any change guarantees an AI citation; a GEO row held by Dry Mode is reported as held, with the run date. Rewrites (answer-first passages, entity clarity, schema, statistics with sources) go through `seo_geo.publish_content_change` E for approval. Statistics and customer results come from active proof (`proof.list`) or a cited public source.
 
 ## Without GTM OS
 
@@ -373,7 +373,7 @@ Google [introduced OKF](https://cloud.google.com/blog/products/data-analytics/ho
 
 ### Schema Markup for AI
 
-Structured data helps AI systems understand your content. Key schemas:
+Structured data can give AI systems context for reading your content; it does not make a page citable and guarantees no citation. Key schemas:
 
 | Content Type | Schema | Why It Helps |
 |-------------|--------|-------------|
@@ -494,7 +494,7 @@ For tactical guidance on SaaS product pages, blog content, comparison/alternativ
 - **No freshness signals** — Undated content loses to dated content because AI systems weight recency heavily. Show when content was last updated
 - **Gating all content** — AI can't access gated content. Keep your most authoritative content open
 - **Ignoring third-party presence** — Shortlist recommendations lean on what reviews, forums, and press say about you, even where your own site earns most citations
-- **No structured data** — Schema markup gives AI systems structured context about your content
+- **Treating structured data as a citation lever** — Schema markup gives AI systems context about your content, but Google says it is not required for generative AI search and no change guarantees a citation
 - **Keyword stuffing** — Unlike traditional SEO where it's just ineffective, keyword stuffing actively reduces AI visibility by 10% (Princeton GEO study)
 - **Hiding pricing behind "contact sales" or JS-rendered pages** — AI agents evaluating your product on behalf of buyers can't parse what they can't read. Add a `/pricing.md` file
 - **Blocking discovery crawlers without checking their purpose** — Restricting `OAI-SearchBot`, `PerplexityBot`, or `Claude-SearchBot` may reduce search visibility; training controls are separate

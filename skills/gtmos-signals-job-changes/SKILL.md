@@ -25,7 +25,7 @@ metadata:
 
 **2. Quote, then look up.** `capability.quote {capability: "research.job_changes", args}` per contact (or `find.person_linkedin` for rows with no LinkedIn URL); show the total and on a yes run `capability.acquire` (*spends inline*) with an `idempotencyKey` per row. Classify moved, promoted, stayed or unknown with the method below; a private or missing profile is unknown, never a guess.
 
-**3. Record the move.** `signals.record` D with `kind: "job_change"` on the contact (summary: from and to company, title, start month; `dedupeKey` per person and new company; `evidence.sourceUrl` = the profile). Do not overwrite the old employment by hand: find the new company with `records.search` (or create it with `canon.edit`, proposed for a person when you are an agent), and let a person confirm the move.
+**3. Record the move.** `signals.record` D with `kind: "job_change"` on the contact (summary: from and to company, title, start month; `dedupeKey` per person and new company; `evidence.sourceUrl` = the profile; any date you pass must be real, not before 1990-01-01 and not more than 24 hours ahead, otherwise the call is refused). Do not overwrite the old employment by hand: find the new company with `records.search` (or create it with `canon.edit`, proposed for a person when you are an agent), and let a person confirm the move.
 
 **4. Movers only.** For each mover, `enrichment.enrich_contacts {ids, estimate: true}` previews the new email; run it on a yes (*spends inline*). Keep `catch_all` and `risky` emails flagged. A first touch to a mover goes through `gtmos-outreach-cold-email` and is approved by a person.
 

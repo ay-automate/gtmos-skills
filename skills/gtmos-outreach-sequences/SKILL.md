@@ -73,7 +73,7 @@ Put the sharpest hook in the first line. A per-lead first line comes from `gtmos
 
 ## Copy rules (deliverability and replies)
 
-- One idea and one ask per step. Short: step 1 under about 100 words.
+- One idea and one ask per step. Short: the drafting prompt asks for at most 90 words (the lint warns over 120 and blocks over 200).
 - Plain-text feel; no links or images in step 1.
 - Subjects: lowercase, specific, plain, not shouty. Under about 60 characters.
 - Write like a person to a person: no hype, no "hope this finds you well".

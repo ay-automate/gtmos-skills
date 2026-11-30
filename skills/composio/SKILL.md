@@ -44,8 +44,14 @@ tool and checking an account -- not a side door for production writes.
 4. **CRM of record** -- in the "CRM of record" section of the CRM settings pick the CRM (`crm.settings.set
    {crmOfRecord}`; one of hubspot, salesforce, pipedrive, attio, zoho; requires an active connected
    account for it, owner/admin). This seeds the scheduled sync (every 6 hours).
-5. **Sync** -- "Sync now" (`crm.sync`; one running sync per org), then `gtm_query crm.sync_status`
-   for the last result. Synced companies/contacts/deals land as `gtm.*` records with provenance.
+5. **Sync** -- before the first sync, `gtm_query crm.sync_preview` (read only, owner/admin) says which
+   companies and people would be created, merged into existing accounts or skipped; it writes
+   nothing. Then "Sync now" (`crm.sync`; one running sync per org) and `gtm_query crm.sync_status`
+   for the last result. Synced companies/contacts/deals land as `gtm.*` records with provenance. A new
+   company is a prospect only with evidence (a deal, a lifecycle stage past lead, a lead a person
+   created or an assigned owner), a customer for a customer lifecycle stage, otherwise other. Quote the
+   status line as it reads ("N read, M mirrored, K not mirrored"); records a person archived in GTM OS
+   are counted as archived, not as unchanged.
 6. **Write-back** -- updating a record in their CRM is `crm.update_record {recordType, recordId,
    fields}`: an **E-class effect**, proposed, approved by a different human, reversible with
    `crm.undo_update_record {approvalId}`. Never write to the CRM any other way.

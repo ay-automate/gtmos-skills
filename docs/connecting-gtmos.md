@@ -49,17 +49,17 @@ Read one with `gtm_query config.get {"kind":"definition.brand_voice","key":"defa
 
 The class follows each name. Treat this as a map; `gtm_describe` is the authority.
 
-**Records and CRM.** `records.search` Q, `records.get` Q, `records.list` Q, `records.aggregate` Q, `records.provenance` Q, `records.create` D, `records.update` D, `account.relationship` Q, `contact.relationship` Q, `crm.dashboard` Q, `crm.sync_status` Q, `crm.update_record` E, `deal.advance_stage` T, `deal.move_stage` D, `deal.close` D, `pipeline.list` Q, `task.create` D, `task.list` Q, `activity.list` Q, `activity.log` D, `meeting.get` Q, `transcripts.list` Q, `transcripts.get` Q, `journey.funnel` Q, `journey.position` Q, `buying_roles.list` Q.
+**Records and CRM.** `records.search` Q, `records.get` Q, `records.list` Q, `records.aggregate` Q, `records.provenance` Q, `records.create` D, `records.update` D, `account.relationship` Q, `contact.relationship` Q, `crm.dashboard` Q, `crm.sync_status` Q, `crm.sync_preview` Q (before the first sync, owner or admin, writes nothing), `crm.update_record` E, `deal.advance_stage` T, `deal.move_stage` D, `deal.close` D, `pipeline.list` Q, `task.create` D, `task.list` Q, `activity.list` Q, `activity.log` D, `meeting.get` Q, `transcripts.list` Q, `transcripts.get` Q, `journey.funnel` Q, `journey.position` Q, `buying_roles.list` Q.
 
 **Score.** `score.score_account` D, `score.score_contact` D, `score.list_ranked` Q, `score.account_tiers` Q, `score.explain_subject` Q, `score.explain_qualification` D, `score.rescan_organization` D, `score.kpis` Q. Learning loop: `score.learn` D, `score.learning_report` Q, `score.feedback` D.
 
-**Signals and research.** `signals.list` Q, `signals.feed` Q, `signals.score` Q, `signals.surge_report` Q, `signals.review_queue` Q, `signals.record` D, `signals.verify` D, `signals.scan_now` D, `research.request` D, `research.queue` Q, `research.subject.get` Q, `research.fact.decide` D.
+**Signals and research.** `signals.list` Q, `signals.feed` Q, `signals.score` Q, `signals.surge_report` Q, `signals.review_queue` Q, `signals.record` D (unverified for an agent; a status from a person is a review), `signals.verify` D (a person only), `signals.retract_signals` D, `signals.scan_now` D, `research.request` D, `research.queue` Q, `research.subject.get` Q, `research.fact.decide` D.
 
 **Enrichment and data quality.** `capability.quote` Q, `enrichment.enrich_accounts` D, `enrichment.enrich_contacts` D, `enrichment.coverage_report` Q, `identity_dq.scan_duplicates` Q, `identity_dq.validate_records` Q, `identity_dq.quality_report` Q, `identity_dq.flag_invalid_records` D, `identity_dq.normalize_records` D, `identity_dq.undo_normalization` D, `identity_dq.merge_records` E, `identity_dq.unmerge_records` E.
 
 **Routing.** `routing.assign` D, `routing.reconcile` D, `territory.match` Q, `territory.upsert` D.
 
-**Outreach.** `outreach.draft_message` D, `outreach.draft_personalized_message` D, `outreach.send_message` E, `outreach.undo_send_message` D, `outreach.sending_mailboxes` Q, `outreach.kpis` Q, `sequence.create` D, `sequence.enroll` D, `sequence.list` Q, `sequence.messages` Q, `sequence.replies` Q, `replies.list` Q, `replies.classify` D, `reply_labels.get` Q, `brand.get` Q, `brand.check_text` Q, `consent.get` Q. `outreach.learning_report` Q (what is working).
+**Outreach.** `outreach.draft_message` D, `outreach.draft_personalized_message` D, `outreach.edit_draft` D, `outreach.lint_drafts` Q (`quality` input, default false), `outreach.send_message` E, `outreach.undo_send_message` D, `outreach.sending_mailboxes` Q, `outreach.kpis` Q, `sequence.create` D, `sequence.enroll` D, `sequence.list` Q, `sequence.messages` Q, `sequence.replies` Q, `replies.list` Q, `replies.classify` D, `reply_labels.get` Q, `brand.get` Q, `brand.check_text` Q, `consent.get` Q. `outreach.learning_report` Q (what is working).
 
 **Proof and customer language.** `proof.list` Q, `proof.get` Q, `proof.create` D, `proof.extract_from_document` D, `proof.propose_activation` M, `voice.customer_language.list` Q, `voice.customer_language.mine` D. Only *active* proof may back a claim.
 

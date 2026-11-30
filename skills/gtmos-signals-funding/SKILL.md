@@ -25,7 +25,7 @@ metadata:
 
 **2. Discover a segment.** Quote `capability.quote {capability: "research.news", args: {query}}` per query and `enrich.company` per company found; show the total and run `capability.acquire` on a yes (*spends inline*). Dedupe companies across queries before enriching, and check `records.search` by domain: an existing account gets a signal, not a new record.
 
-**3. Record each round.** `signals.record` D with `kind: "funding"`, the account, a summary (round, amount, lead investor), `occurredAt` = the announcement date, `dedupeKey` = the article URL, and `evidence {sourceUrl, matchedText, provider}`. A round seen only in the news stays marked as news-only. A person verifies signals (`signals.verify`); agents record them unverified.
+**3. Record each round.** `signals.record` D with `kind: "funding"`, the account, a summary (round, amount, lead investor), `occurredAt` = the announcement date (a real date, not before 1990-01-01 and not more than 24 hours ahead, otherwise the call is refused: leave it out when you do not know it), `dedupeKey` = the article URL, and `evidence {sourceUrl, matchedText, provider}`. A round seen only in the news stays marked as news-only. A person verifies signals (`signals.verify`); agents record them unverified and cannot set a status.
 
 **4. Act.** The signal-led first touch is the `sdr-agent` in `stdlib/pack.core-agents` (it runs on verified funding signals) or `gtmos-outreach-first-lines`. Every send is approved by a person.
 

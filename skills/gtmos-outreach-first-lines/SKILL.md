@@ -27,7 +27,7 @@ metadata:
 
 **3. Draft through the engine.** `outreach.draft_personalized_message {contactId, channel, goal}` D (*spends inline*: it calls the org's model) retrieves the indexed context, approved proof and customer phrases and drafts toward the goal; put your sourced line first. Without a model it returns a plain draft and says so. A hand-written line goes into `outreach.draft_message`.
 
-**4. Gate it.** The opener cites a fact about them; it never claims a result for the user's product. Any claim about results goes through `gtmos-content-claims-gate`, and `brand.check_text` checks the voice. A lead with no usable fact gets NO_FACT and no line. Sends are proposed and approved by a person.
+**4. Gate it.** The opener cites a fact about them; it never claims a result for the user's product. Any claim about results goes through `gtmos-content-claims-gate`, and `brand.check_text` checks the voice. A lead with no usable fact gets NO_FACT and no line (the draft then carries no personal opener: the send-ready rubric blocks a generic hook and warns on "recent" wording about an old signal, see `gtmos-outreach-cold-email`). Sends are proposed and approved by a person.
 
 ## Without GTM OS
 

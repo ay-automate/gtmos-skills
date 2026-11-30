@@ -20,6 +20,7 @@ the registry for the current organization is authoritative if it differs from th
 - The Slack workspace connection is managed by GTM OS sign-in (console Slack settings).
 - The native Slack channel surface and Composio `comms.chat.post` are distinct; check the selected operation before acting.
 - The GTM OS console Slack settings page manages status, channels, and people matching.
+- Slack connected only as an app (Integrations > Apps) posts alerts only. An agent's Slack step and its channels need the Slack install in Settings > Slack.
 
 ## Connect it
 

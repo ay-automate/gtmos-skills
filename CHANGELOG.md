@@ -2,9 +2,19 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/); each release is a git tag with `manifest.json` attached.
 
-## 0.6.4 (for GTM OS 0.3.1)
+## 0.6.4 (for GTM OS 0.3.1 and 0.3.2)
 
 Rebased on 0.6.3; the 0.6.3 change (rule 8 names `proof.draft_from_sources`, `seo_geo.accuracy_fix` and `seo_geo.suggest_tracked_prompts` in the spends-inline list) is kept as released.
+
+GTM OS 0.3.2 content (refresh, nothing new is documented that is not merged on GTM OS main):
+
+- Outreach draft quality: `gtmos-outreach-cold-email` (new step 3b), `gtmos-outreach-sequences`, `gtmos-outreach-first-lines` and `gtmos-engine-catalog` state the send-ready rubric (at most 90 words, one low-friction ask, one verified fact or no personal opener, no outcome promise, subject of at most 6 words, one language), the best-effort send-gate lint (blocks and warnings, brand safety checked before hygiene) and `outreach.lint_drafts` with its `quality` input (default false).
+- Bulk discard is a person's: `GTMOS-RULES` rule 9, `gtmos-engine-catalog`, `gtmos-outreach-cold-email`, `gtm-operator` and `customer-success-manager` say an agent never discards held drafts in bulk (Approve lane, `actions.undo`); `sales-researcher` and rule 9 say a status on `signals.record` is a review a person makes.
+- Signals: `gtmos-engine-catalog` and `docs/connecting-gtmos.md` describe `signals.record` (unverified for agents; a person's `supported` or `disputed` runs the audited review, `disputed` needs a `reviewNote`, `retracted` is refused in favour of `signals.retract_signals`), the console Record a signal form and its gate sentence, and the signal date rule (real date, not before 1990-01-01, not more than 24 hours ahead; also in `gtmos-signals-funding`, `-hiring`, `-job-changes`).
+- Score: only prospect and customer accounts are scored (`gtmos-engine-catalog`, `gtmos-score-icp`, `gtmos-leads-inbound-triage`); the console shows the engine as Qualification.
+- CRM sync: `composio` and `docs/connecting-gtmos.md` name `crm.sync_preview`, the prospect-only-with-evidence rule and the "archived in GTM OS" wording.
+- UI truths: `slack` (app connection posts alerts only), `gtmos-routing-lead-ownership` (one member), `gtmos-seo-geo` (no claim that structured data makes a page citable or any change guarantees a citation; readiness is a rough check).
+- `gtmos-engine-catalog`, `composio` and `slack` are rendered by the CLI: re-vendor with the matching CLI text (`cli-source-0.6.4-refresh.patch`).
 
 - `GTMOS-RULES` rule 8 (decision, 2026-11-29): an operation that spends inside its own call runs from an agent working with a person (a Claude Code or Codex session, or one of the role subagents) only after that person approved a quote for that exact run (quote, show the price, wait for the yes, pass the quoted amount as the cap); without that yes the agent hands the run to the person. The runtime pack agents (`packages.agents`) stay never granted these operations: the registry refuses the grant. This matches what the eight role subagents already did and what the ten skills with a Spend note, `gtmos-leads-prospecting`, `gtmos-looot` and `gtmos-engine-catalog` now say; it replaces "never granted to pack agents", which was wrong for a session working with a person.
 - `GTMOS-RULES` rule 1 and `gtmos-engine-catalog`, `model-providers`: the AI hold. AI calls (`model.call`, AI field fill, Studio drafting, the journey stage-map suggestion, the adapter AI mapping) are held only while Dry Mode is on, unless an owner or admin released the hold (`policy.dry_mode.ai_hold.set`, human only; read as `aiHold`). Embeddings and search indexing are outside the hold. Rule 2 covers the solo workspace, rule 9 `model.connect` and the AI-hold switch, rule 11 the real default: the justification and risk-tier flags are off at 0.3.1.

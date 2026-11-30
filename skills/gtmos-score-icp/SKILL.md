@@ -20,7 +20,7 @@ metadata:
 
 > **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
-In GTM OS the ICP is not a spreadsheet; it is the org's **signed scoring model**, and the **Score engine** applies it to every account and contact. This skill designs or tunes that model with the method below, proposes it, and reads back what it does. It never signs a model: a person does. Confirm each schema with `gtm_describe` before the first call.
+In GTM OS the ICP is not a spreadsheet; it is the org's **signed scoring model**, and the **Score engine** (shown as Qualification in the console) applies it to every prospect and customer account and to their contacts. Accounts marked other, partner or former customer are "not scored" (their stored score is kept, and `score.kpis` reports how many are left out as `accountsNotScored`); do not tune the model to fix that, change the account's relationship instead. This skill designs or tunes that model with the method below, proposes it, and reads back what it does. It never signs a model: a person does. Confirm each schema with `gtm_describe` before the first call.
 
 **1. Read the model the org runs today.**
 

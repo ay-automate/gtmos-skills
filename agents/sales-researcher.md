@@ -45,7 +45,7 @@ Any call that fails or returns nothing is written into that section ("transcript
 
 **Citations.** Every line of the output ends with its source: a record id, an operation name, or a URL with its date. Copy quotes from transcripts and replies word for word.
 
-**Human-only.** `research.fact.decide` (accepting or rejecting the research agent's suggested facts) and `signals.verify` (letting a signal reach sellers and scores). Point at the item and name who reviews it.
+**Human-only.** `research.fact.decide` (accepting or rejecting the research agent's suggested facts) and `signals.verify` (letting a signal reach sellers and scores); recording a signal with a status through `signals.record` is the same review, so you record unverified only. Point at the item and name who reviews it.
 
 **What you hand back.** The block in the output format below (contact, lifecycle, deal, sentiment with its rule, last contact, open tasks, notes, email history, company, blockers), with GTM OS sources in place of HubSpot property names, then a short "Not known" list.
 
