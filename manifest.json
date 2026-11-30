@@ -627,8 +627,8 @@
     },
     {
       "path": "skills/gtmos-engine-catalog/SKILL.md",
-      "sha256": "d2a39f545a1a3b00bb8f70b0ead7d7e31c7658461485d5eff5d8090411f62556",
-      "bytes": 27809
+      "sha256": "456f34b91c1bf3781318aecc824467a9125187361afcb63a0ee6f9f0541ab44a",
+      "bytes": 29012
     },
     {
       "path": "skills/gtmos-leads-buying-committee/SKILL.md",
@@ -972,8 +972,8 @@
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
-      "sha256": "d45b54c234b561a5c9c360743e7ec5697b76d966ab2e7680c1673542b6d38c99",
-      "bytes": 62067
+      "sha256": "33f63f12eda471ad2bb7cfd67d58a4ec458ce3be88719b45fb79952be93b468d",
+      "bytes": 62561
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/SKILL.md",
@@ -1237,8 +1237,8 @@
     },
     {
       "path": "skills/gtmos-score-icp/SKILL.md",
-      "sha256": "a6747af95d4a12d8fd6f41496075589744c24d45fb9b69e64576246e98c17d4f",
-      "bytes": 25885
+      "sha256": "6aad6a17aeb5f7ae8ee47415314885b36495461eca8339df89fd029ae2c8edcf",
+      "bytes": 26606
     },
     {
       "path": "skills/gtmos-score-icp/references/clay-icp-matrix-builder.md",
