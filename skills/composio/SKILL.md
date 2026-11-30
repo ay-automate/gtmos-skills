@@ -105,8 +105,8 @@ Lead with these, matched to what the engineer runs -- recommend, with the reason
 
 ## Data sources and outbound rails
 
-Every connector below feeds data INTO GTM OS (never a status badge only). The setup wizard's
-Connect screen lists them per category (`onboarding.signal_coverage` -> categories[].catalog: where
+Every connector below feeds data INTO GTM OS (never a status badge only). Setup's Connect your data
+step lists them per category (`onboarding.signal_coverage` -> categories[].catalog: where
 the data lands, the op that pulls it, what it still needs). Connect the app in Integrations > Apps, check it
 with `integrations.status`, then run the op:
 

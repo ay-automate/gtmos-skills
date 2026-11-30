@@ -159,7 +159,7 @@ These ideas primarily serve top-of-funnel awareness, traffic, and lead generatio
 | 53 | Trial Reactivation | Email | Q2+ (when paywall is firing) |
 | 94 | Offboarding Flows | Product-Led | Q2+ |
 | 135 | Support as Marketing | Developer/etc | Q2+ |
-| 134 | Certifications | Developer/etc | Q3+ (cross-cuts Referral) |
+| 134 | Certifications | Developer/etc | Q3+ |
 
 ### Referral (5 entries)
 

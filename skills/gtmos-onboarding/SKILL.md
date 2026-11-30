@@ -1,6 +1,6 @@
 ---
 name: gtmos-onboarding
-description: Guide a user through the per-organization GTM OS setup wizard over MCP (gtm_describe / gtm_query / gtm_act) -- Welcome, Connect your data, Your definitions, Rules and who approves what, The build, First motion and 90 days -- citing the evidence behind every draft, never inventing a value, and stopping for the human-only steps and the four-eyes approvals. Use when the user wants to set up (or finish setting up) an organization in a running GTM OS instance; run gtmos-setup first if no instance is connected.
+description: Guide a user through the per-organization GTM OS setup wizard over MCP (gtm_describe / gtm_query / gtm_act) -- Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch -- citing the evidence behind every draft, never inventing a value, and stopping for the human-only steps and the four-eyes approvals. Use when the user wants to set up (or finish setting up) an organization in a running GTM OS instance; run gtmos-setup first if no instance is connected.
 ---
 
 # GTM OS per-org setup runbook (the agent executes this)
@@ -46,7 +46,7 @@ Before the first screen, and again at the start of a new session:
    ask the human to finish it in the console and tell them where to click.
 6. **The ARR band is private.** `profile.arrBand` is set and read by human owners / admins only;
    agents get FORBIDDEN ("the ARR band is private: only a human owner or admin can set it") and see it
-   redacted. Never ask the user to paste it to you: tell them to set it themselves in Setup > Welcome
+   redacted. Never ask the user to paste it to you: tell them to set it themselves in Setup > Your company
    (or leave it empty, which keeps it private). Never write it to a file or the memory.
 7. **Four-eyes.** An operation that proposes (`blueprint.apply`, `env.promote`, `stage_map.set`, the
    ICP / pilot / customer-type / suppression ChangeSets, the journeys, what a build step proposes) is
@@ -72,6 +72,11 @@ Before the first screen, and again at the start of a new session:
 5. **Rules and who approves what** (screen `rules`; steps `rules`, `team`)
 6. **The build** (screen `build`; steps `build`)
 7. **First motion and 90 days** (screen `first_motion`; steps `plan`, `launch`)
+
+The console shows the same steps as the eight items of its Setup rail, and that is what the user sees: Welcome (no
+step of its own), Connect your AI (`model`), Your company (`company`), Starting point (`motion`), Connect your data
+(`connections`), Your definitions (`definitions`), Rules and people (`rules`, `team`), Build and launch (`build`, `plan`, `launch`).
+When you send the user somewhere, name the rail item (Setup > Connect your AI), not a screen number below.
 
 Start every session with `gtm_query {"name":"onboarding.get"}`: it starts the session on first read
 and returns `session.currentStep`, `completedSteps`, `version`, the cards and the progress. Resume
@@ -105,7 +110,7 @@ Every recommender, monitor and classifier is an AI agent, so the model key is st
 1. Call `model.status`. `configured` true: say which provider and model, and go on. `aiAvailable` true with
    reason `agent_only`: you (the user's own agent) are the AI; the user may still add a key so GTM OS generates
    recommendations itself.
-2. Otherwise tell the user to open the AI model step in the console (`/org/<id>/onboarding?step=model`), pick
+2. Otherwise tell the user to open Setup > Connect your AI in the console (`/org/<id>/onboarding?step=model`), pick
    OpenRouter or Anthropic (or another provider), paste the key and press Test and save. You never see or handle the key.
 3. Ask for the monthly spend cap (a sensible default is 50 dollars) or an explicit "no cap". The user sets it there.
 4. `completeStep` `model` once `model.status` says `configured`.
@@ -466,7 +471,7 @@ The build steps, in run order:
    why (role, scopes); a summary sentence without evidence is never shown.
 3. Going live: `onboarding.launch.preview` says per definition what Launch would sign / promote and
    per engine what the approved autonomy card allows. Launch (`onboarding.launch`) is human-only: show
-   the preview and ask the user to click Launch in Setup > First motion (signing is four-eyes: the
+   the preview and ask the user to click Launch in Setup > Build and launch (signing is four-eyes: the
    signer is never the proposer; each promotion is approved by a teammate). Outside Launch you may
    propose `env.promote` (rule 7). The preview's `warnings` never block launch: say them ("No approved
    proof: drafts will make no claims.").
@@ -521,23 +526,23 @@ screen and the button, and record it as an Open item.
 
 | Refused for agents | What you do instead |
 |---|---|
-| `model.connect` | Never ask for the model key in chat or write it to a file. Send the user to Setup > AI model (paste, Test and save); read model.status afterwards. |
-| `profile.arrBand` | Never ask for it, never store it. Tell the user to set it in Setup > Welcome themselves (or leave it empty: it stays private). |
+| `model.connect` | Never ask for the model key in chat or write it to a file. Send the user to Setup > Connect your AI (paste, Test and save); read model.status afterwards. |
+| `profile.arrBand` | Never ask for it, never store it. Tell the user to set it in Setup > Your company themselves (or leave it empty: it stays private). |
 | `composio.connect` | Connecting a new app is an OAuth sign-in: give the user the console link (Connections > Composio > Connect), then run composio.sync_connections when they say done. |
 | `money.settings.set` | Prepare the money card (edit it to what the user confirmed); the user approves it in Setup > Your definitions. |
 | `deal_type.set` | Prepare the deal_words card; the user approves it in Setup > Your definitions. |
 | `territory.upsert` | Prepare the owners card; the user approves it in Setup > Your definitions. |
 | `brand.set` | Prepare the brand_voice card from their words and their brand documents; the user approves it in Setup > Your definitions. |
-| `buying_roles.set` | Prepare the buying_roles card; the user approves it in Setup > Rules. |
-| `privacy.settings.set` | Prepare the consent card; the user approves it in Setup > Rules. |
-| `policy.guardrails.set` | Prepare the trust card (caps, quiet hours, timezone, channels); the user approves it in Setup > Rules. |
-| `policy.set_autonomy_scope` | Prepare the autonomy card; the user approves it in Setup > Rules. |
+| `buying_roles.set` | Prepare the buying_roles card; the user approves it in Setup > Rules and people. |
+| `privacy.settings.set` | Prepare the consent card; the user approves it in Setup > Rules and people. |
+| `policy.guardrails.set` | Prepare the trust card (caps, quiet hours, timezone, channels); the user approves it in Setup > Rules and people. |
+| `policy.set_autonomy_scope` | Prepare the autonomy card; the user approves it in Setup > Rules and people. |
 | `roles.upsert` | Describe the profile the user wants (base role, denied operations, KPIs, actions: it only narrows); an owner / admin creates it in Settings > Members. |
-| `roles.assign` | Save the seats with onboarding.seats.set (its roles.errors is expected); an owner / admin saves them again in Setup > Rules, or assigns the profile in Settings > Members (never the sole owner as Operator or Exec: LAST_OWNER_NARROWING). |
+| `roles.assign` | Save the seats with onboarding.seats.set (its roles.errors is expected); an owner / admin saves them again in Setup > Rules and people, or assigns the profile in Settings > Members (never the sole owner as Operator or Exec: LAST_OWNER_NARROWING). |
 | `definition.sign_many` | List what waits to be signed (config.promotion_status, onboarding.launch.preview); a human other than the proposer signs it. |
 | `proof.propose_activation` | Prepare the draft proof (proof.extract_from_document / proof.update) and tell the user to propose activation in Settings > Proof library; a different person approves it. |
 | `voice.customer_language.approve` | Mine the phrases (voice.customer_language.mine) and tell the user to review them in Settings > Proof library > Customer language. |
-| `onboarding.launch` | Read onboarding.launch.preview and tell the user exactly what Launch will sign, promote and turn live; they click Launch in Setup > First motion. |
+| `onboarding.launch` | Read onboarding.launch.preview and tell the user exactly what Launch will sign, promote and turn live; they click Launch in Setup > Build and launch. |
 | `motion.decide` | Run motion.assess and show the ranking with its gaps; the person decides in the console and gives the reason. Never record a motion for them. |
 | `motion.checkpoint` | Read motion.get for the checkpoint dates and bring the real numbers (funnel.evaluate, board.evaluate); the person records what they expected against what they observed in the console. |
 | `motion.stakeholders.add` | Save the stakeholders the user names with onboarding.update (a member by user id, someone outside the org by name and email); the user adds them to the motion in the console, or the build does when a person runs it. |

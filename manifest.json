@@ -187,8 +187,8 @@
     },
     {
       "path": "skills/composio/SKILL.md",
-      "sha256": "e7ddba61edc8370e18ff1fded009d3b1e668e6fcca0d02a962281df512038b0a",
-      "bytes": 17092
+      "sha256": "6349442be5f86927ac5ee2922cbe27360c9d62b0441cfc79ab83e1aa274e0acd",
+      "bytes": 17089
     },
     {
       "path": "skills/ga4/SKILL.md",
@@ -922,8 +922,8 @@
     },
     {
       "path": "skills/gtmos-marketing-plan/references/idea-cross-reference.md",
-      "sha256": "b8a969c448bf86da1952701716dfe8d402742b31405d5b1e62773a8af3e8e5ef",
-      "bytes": 13475
+      "sha256": "85ef33b124d1d3b21790969fb6325f28546b21dafb65725b04c8b5de8c510fbb",
+      "bytes": 13453
     },
     {
       "path": "skills/gtmos-marketing-plan/references/market-sizing.md",
@@ -972,8 +972,8 @@
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
-      "sha256": "33f63f12eda471ad2bb7cfd67d58a4ec458ce3be88719b45fb79952be93b468d",
-      "bytes": 62561
+      "sha256": "8532c6effecc2c4baff5450440836c8e3eadc4672237c0ffa05d0eb5801521fa",
+      "bytes": 63136
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/SKILL.md",
