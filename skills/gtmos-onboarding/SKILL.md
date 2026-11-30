@@ -229,7 +229,12 @@ overridden at all.
    `approved`, `pending_approval` (a different human approves: rule 7) or `failed` (say why; the card
    stays editable). A card whose draft is not complete yet is refused with VALIDATION_FAILED and its
    `issues` (e.g. an `icp` card with no rules on an org without closed-won deals): fill it with the
-   user's own criteria (`onboarding.card.edit`), or the person skips it (press Later). The `icp` card also holds
+   user's own criteria (`onboarding.card.edit`), or the person skips it (press Later). Traits of the `icp` card
+   that exclude each other (the tiers of one industry or size) share an optional `group` name: only the highest
+   matching trait counts, and a group needs at least two traits that add points. The `scoring` card edits
+   `signals` (`id`, `points` from -500 to 500, optional `group`) and `halfLifeDays` per signal family (1 to 730);
+   a model with segments of its own is locked (the card says why), and approving only proposes a scoring
+   version that a person signs. The `icp` card also holds
    `disqualifiers` (who never fits, whatever the traits: a relationship status, an account field in /
    not in a list, a signal kind within N days, or a signed suppression reason such as `competitor`; each
    caps the fit score at `cap`): ask the user for them, never guess. The `consent` card carries
