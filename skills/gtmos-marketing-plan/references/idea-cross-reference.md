@@ -6,7 +6,7 @@ The plan's Section 12 ("Tactical idea bank") uses this mapping as the base, then
 
 ## How to read this doc
 
-- **139 unique ideas, 143 entries.** Four ideas cross-cut multiple AARRR stages and appear under each stage they serve (#79 Early-Access Referrals, #91 In-App Upsells, #114 Moneyball Marketing, #117 Product Competitions). Each duplicate row carries a cross-cut note.
+- **139 unique ideas, 143 entries.** Four ideas cross-cut multiple AARRR stages and appear under each stage they serve (#79 Early-Access Referrals, #91 In-App Upsells, #114 Moneyball Marketing, #117 Product Competitions).
 - **"Entries" counts rows; idea IDs are unique.** Section header counts reflect rows in this doc, not unique ideas from `marketing-ideas` (upstream marketingskills).
 - **Numbers correspond exactly to the `marketing-ideas` (upstream marketingskills) skill ordering.** If `marketing-ideas` (upstream marketingskills) reorders or expands, update this doc.
 

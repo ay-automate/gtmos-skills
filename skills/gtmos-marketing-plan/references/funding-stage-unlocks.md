@@ -167,7 +167,7 @@ The standard tiers assume a typical software / SaaS / consumer app. Adjust for c
 - Often add a sales hire before a content hire
 
 ### Hybrid hardware + software
-- Hardware revenue can self-fund some marketing (the eye-mask wedge pattern)
+- Hardware revenue can self-fund some marketing (the hardware-as-wedge pattern)
 - Paid budget should track blended CAC across hardware sales + app subs
 - Shopify-side optimization is a Tier 1 priority (cheap leverage)
 

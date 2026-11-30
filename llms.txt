@@ -55,7 +55,7 @@ Technical SEO audits, keyword research and clusters, content briefs, schema, bac
 
 Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead lists, buying signals, inbound lead triage, ICP scoring, lead routing, account research and the data layer.
 
-- [gtmos-outreach-cold-email](skills/gtmos-outreach-cold-email/SKILL.md): Cold email and multichannel outbound drafted on the Outreach engine; every send approved by a person.
+- [gtmos-outreach-cold-email](skills/gtmos-outreach-cold-email/SKILL.md): Cold email and multichannel outbound drafted on the Outreach engine; every send approved by a person by default.
 - [gtmos-leads-prospecting](skills/gtmos-leads-prospecting/SKILL.md): Build and qualify prospect lists with quoted, verified data and ICP scoring.
 - [gtmos-leads-inbound-triage](skills/gtmos-leads-inbound-triage/SKILL.md): Score, route and answer inbound leads inside the SLA.
 - [gtmos-score-icp](skills/gtmos-score-icp/SKILL.md): Define the ICP and account tiers as a signed scoring model, explained per account.
@@ -70,7 +70,7 @@ Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead 
 - [gtmos-signals-account-digest](skills/gtmos-signals-account-digest/SKILL.md): A weekly digest of what changed at target accounts: news, hiring and page changes, only what is new.
 - [gtmos-outreach-first-lines](skills/gtmos-outreach-first-lines/SKILL.md): One opener per lead that cites a real, recent, sourced fact, or no line at all.
 - [gtmos-outreach-sequences](skills/gtmos-outreach-sequences/SKILL.md): Design multi-step sequences as a signed step plan: steps, waits, send windows, A/B variants, exits, measured per step.
-- [gtmos-outreach-linkedin](skills/gtmos-outreach-linkedin/SKILL.md): LinkedIn connection notes, first messages and follow-ups on the org's LinkedIn seats, every send approved by a person.
+- [gtmos-outreach-linkedin](skills/gtmos-outreach-linkedin/SKILL.md): LinkedIn connection notes, first messages and follow-ups on the org's LinkedIn seats, every send approved by a person by default.
 - [gmail](skills/gmail/SKILL.md): Gmail sending and reply ingestion in GTM OS.
 - [resend](skills/resend/SKILL.md): Resend as a GTM OS sender.
 - [unipile](skills/unipile/SKILL.md): Messaging add-on (Unipile): LinkedIn invites and messages today, more channels planned (human-only sends).

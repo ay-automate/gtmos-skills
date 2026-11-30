@@ -57,7 +57,7 @@ Either way, the output is the same: a 17-row scored table, a total out of 85, an
 **Maps to AARRR:** Acquisition + Revenue.
 
 ### 5. Conversion pages
-**What's scored:** Landing pages for specific campaigns, channels, or use cases. `/partner`, `/science`, `/ambassadors`, `/eye-mask` types of pages.
+**What's scored:** Landing pages for specific campaigns, channels, or use cases. `/pricing`, `/compare`, `/partners`, `/use-cases` types of pages.
 
 **Score guide:**
 - 0 = No conversion pages

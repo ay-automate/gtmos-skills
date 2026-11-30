@@ -125,11 +125,11 @@ For every client, one or two AARRR stages will be the binding constraint. The pl
 - Ambassador / affiliate program (start with inbound interest, not cold recruitment)
 - Share-after-value moments built into the product (reflection prompts, milestone celebrations)
 - Founder amplification (founder as referrer-zero)
-- Long-game expert / Guides / certified-host networks (for category-creating businesses)
+- Long-game expert, partner or certified-provider networks (for category-creating businesses)
 - Gifting flows (consumer / hardware)
 - Two-sided referrals (reward both referrer and referred)
 
-**Sequencing principle:** Lead with whoever is already raising their hand. If there are 5 inbound ambassadors, launch with those 5 — don't wait for a "complete program." Iterate based on what they tell you.
+**Sequencing principle:** Lead with whoever is already raising their hand. If a handful of customers already ask to promote you, launch with them; don't wait for a "complete program." Iterate based on what they tell you.
 
 ### Revenue
 

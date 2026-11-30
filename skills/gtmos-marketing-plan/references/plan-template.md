@@ -227,7 +227,7 @@ Quarter-by-quarter outcome state (Q1 / Q2 / Q3 / Q4).
 - Ambassador / affiliate program launch (if inbound interest exists, lead with it)
 - Share-after-value moments built into product
 - Founder amplification (founder as referrer-zero)
-- Long-game expert / Guides / certified-host network
+- Long-game expert, partner or certified-provider network
 - Gifting flows (for consumer / hardware)
 
 ### Skills + tools
@@ -353,7 +353,7 @@ State explicitly:
 |---|---|---|
 
 ### A concrete example
-Pick one operational moment that proves the stack works (e.g., "Customer.io MCP let the non-technical founder draft a flow live on the kickoff call"). Anchor the abstract claim in a specific event.
+Pick one operational moment that proves the stack works (e.g., "the growth marketer joined the Stripe and app-store subscriber exports in one working session and found subscribers counted twice"). Anchor the abstract claim in a specific event.
 
 ### Capability unlocks by funding stage
 

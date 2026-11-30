@@ -62,7 +62,7 @@ After the north star, every plan needs leading indicators per AARRR stage. These
 - Paid CAC by channel (when paid is firing)
 
 ### Activation leading indicators
-- Day 1 / Day 7 / Day 35 → paid conversion rate
+- Day 1 / Day 7 / Day 30 → paid conversion rate
 - Onboarding session-completion rate
 - First key-action completion (post-signup activation event)
 - App Store conversion rate (install → trial → paid)
@@ -79,7 +79,7 @@ After the north star, every plan needs leading indicators per AARRR stage. These
 - Ambassador-attributed new subs (via Dub or similar)
 - Share-after-value moment rate (% of users sharing)
 - Two-sided referral completion rate
-- Guides program referrals (when live)
+- Expert or partner program referrals (when live)
 - NPS score (if surveyed)
 
 ### Revenue leading indicators
@@ -87,7 +87,7 @@ After the north star, every plan needs leading indicators per AARRR stage. These
 - Annual plan adoption %
 - Cohort LTV by source
 - Plan mix shifts
-- Eye-mask / hardware attach rate (for hybrid)
+- Hardware attach rate (for hybrid)
 - Expansion revenue (B2B)
 
 ## Review cadence
@@ -123,20 +123,20 @@ For each quarter in Section 10, the plan must include 3–5 specific KPI targets
 ### KPI target patterns by quarter
 
 **Q1 (foundation quarter):**
-- Mostly *bedrock* metrics — fixing leaks. "Headphones-gate conversion drop reverses." "Day 1 → paid +25–50%."
-- Some *foundation* metrics — laying tracks. "4 SEO pillars staked." "App Store rewrite shipped."
+- Mostly *bedrock* metrics — fixing leaks. "The first-session drop-off is fixed and the drop reverses." "Day 7 → paid up 20%."
+- Some *foundation* metrics — laying tracks. "3 SEO topic clusters published." "App store listing rewrite shipped."
 - Avoid bold growth targets — the foundations aren't in yet
 
 **Q2 (validation quarter):**
-- Mostly *validation* metrics — does what we built work? "Paid CAC < $X blended." "Organic traffic 1,500–3,500/mo."
+- Mostly *validation* metrics — does what we built work? "Paid CAC < $X blended." "Organic traffic doubles from the Q1 baseline."
 - Some *cohort* metrics — do new cohorts behave better? "Day 7 retention for Q2 cohort vs. Q1."
 
 **Q3 (scaling quarter):**
-- Mostly *scaling* metrics — how far does it go? "Paid scaling to $20–30K/mo with CAC steady." "First B2B install reference case live."
-- Some *capability* metrics — what new things are live? "First Guides pilot launched."
+- Mostly *scaling* metrics — how far does it go? "Paid spend doubles with CAC steady." "First reference customer case published."
+- Some *capability* metrics — what new things are live? "First partner program pilot launched."
 
 **Q4 (compound quarter):**
-- Mostly *compound* metrics — is the flywheel turning? "50%+ of new subs from non-paid channels." "Ambassador-driven 15–25% of new subs."
+- Mostly *compound* metrics — is the flywheel turning? "Half of new subs from non-paid channels." "Referrals bring 10% of new subs."
 - Some *narrative* metrics — does the Series A story write itself? "Blended LTV/CAC > 3."
 
 ## Anchoring against the VC growth path
@@ -167,8 +167,8 @@ For every channel or initiative, the plan should specify when to stop. Often mis
 
 Examples:
 - "If a paid channel has CAC > 2× target after 30 days at meaningful spend, pause."
-- "If onboarding Variant 3 doesn't show statistically meaningful lift (or directional lift + congruent qualitative signal) after 4 weeks, move to Variant 1."
-- "If lifecycle Flow 4 has open rate < 12% after 6 weeks, redo subject lines + audience segmentation."
+- "If the new onboarding variant doesn't show statistically meaningful lift (or directional lift + congruent qualitative signal) after 4 weeks, test the next variant."
+- "If a lifecycle flow has open rate < 15% after 6 weeks, redo subject lines + audience segmentation."
 
 ## Guardrail metrics
 

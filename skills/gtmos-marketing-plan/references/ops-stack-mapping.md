@@ -181,7 +181,7 @@ Section 11 of the plan must include at least one concrete operational example th
 - Tied to a non-technical person executing via the stack (proves it works without dedicated engineering)
 
 Examples of the shape (invented, for an invented company):
-- *"On the kickoff call, the founder drafted a working Customer.io abandoned-cart flow live, using Customer.io's MCP server. That showed a non-technical founder can ship lifecycle work with the skill pattern on their own."*
+- *"In the week before the plan, Example Co's growth marketer and fCMO joined the Stripe and app-store subscriber exports into one table in a single working session. The join found subscribers counted twice, and churn was lower than reported once they were removed. That showed the team can do its own data work through the stack, without an analyst."* (See `references/example-plan.md`, Section 11.)
 - *"In three weeks, a five-person SaaS team went from 0 to 9 ranking keywords using `gtmos-seo-programmatic` against the Ahrefs API + GitHub MCP, with no dedicated SEO hire."*
 - *"A subscription app's first win-back email reached a 17% reply rate after `gtmos-outreach-cold-email` skill + GA4 MCP + Stripe MCP gave the team a verified target list of users with high LTV but no recent activity."*
 

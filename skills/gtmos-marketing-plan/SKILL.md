@@ -116,7 +116,7 @@ Full template lives in `references/plan-template.md`. The structure:
 4. **Acquisition** — How strangers become aware. Channels current + planned + skipped, 90-day and 12-month moves, skills + tools.
 5. **Activation** — How a new user has an experience that converts. Onboarding, first session, App Store / signup, paywall, lifecycle setup.
 6. **Retention** — How a converted user stays and deepens. Lifecycle flows, churn prevention, win-back, support-as-marketing.
-7. **Referral** — How retained users bring more users. Ambassador / affiliate / Guides / WOM mechanics.
+7. **Referral** — How retained users bring more users. Ambassador / affiliate / partner / WOM mechanics.
 8. **Revenue** — Pricing, packaging, upsells, bundles, hardware-to-software, B2B ACV.
 9. **90-day roadmap** — Weeks 1–2 (Unblock), 3–4 (Foundation), 5–8 (Velocity), 9–12 (Compound). AARRR-tagged, owner-assigned.
 10. **12-month outlook** — Quarterly milestones tied to funding-stage capability unlocks.

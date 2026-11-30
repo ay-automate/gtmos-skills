@@ -35,7 +35,7 @@ If these skills save you time, please star the repo: it helps other GTM and mark
 |---|---|
 | **Methods, not prompts** | Each skill gives the agent a method: when to use it, the inputs to collect, the steps in order, the checks, and what to say when data is missing. |
 | **Every claim has a source** | Metrics, proof and customer quotes come from a source you can check. Small samples are called small, and a missing input becomes a marked placeholder, never a guess. |
-| **People approve what leaves** | With GTM OS connected, sends, publishes, CRM write-backs and budget changes are proposed by the agent and approved by a person, unless an owner or admin gives an engine autonomy to act within caps. An agent never approves its own work. |
+| **People approve what leaves** | With GTM OS connected, sends, publishes, CRM write-backs and budget changes are proposed by the agent and approved by a person, unless an owner or admin gives an engine autonomy to act within caps. An agent never approves a send. |
 | **Spend is quoted first** | Paid data and operations that spend are quoted, shown to you and run only after your yes for that exact run, inside your caps. |
 | **Open and attributed** | Many skills are adapted from open-source skills published by HubSpot, Salesforce, Semrush, SE Ranking, Instantly, Apollo, Clay, Zapier and Resend, and from community libraries. Every source, commit and licence is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). |
 
@@ -172,7 +172,7 @@ Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead 
 
 | Skill | What it does | Source |
 |---|---|---|
-| [`gtmos-outreach-cold-email`](skills/gtmos-outreach-cold-email/SKILL.md) | Cold email and multichannel outbound drafted on the Outreach engine; every send approved by a person. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [Instantly-ai/instantly-skills](https://github.com/Instantly-ai/instantly-skills) |
+| [`gtmos-outreach-cold-email`](skills/gtmos-outreach-cold-email/SKILL.md) | Cold email and multichannel outbound drafted on the Outreach engine; every send approved by a person by default. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [Instantly-ai/instantly-skills](https://github.com/Instantly-ai/instantly-skills) |
 | [`gtmos-leads-prospecting`](skills/gtmos-leads-prospecting/SKILL.md) | Build and qualify prospect lists with quoted, verified data and ICP scoring. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [apolloio/apollo-mcp-plugin](https://github.com/apolloio/apollo-mcp-plugin) |
 | [`gtmos-leads-inbound-triage`](skills/gtmos-leads-inbound-triage/SKILL.md) | Score, route and answer inbound leads inside the SLA. | [salesforce/salesforce-skills](https://github.com/salesforce/salesforce-skills), [loootai/gtm-skills](https://github.com/loootai/gtm-skills) |
 | [`gtmos-score-icp`](skills/gtmos-score-icp/SKILL.md) | Define the ICP and account tiers as a signed scoring model, explained per account. | [clay-run/clay-skill-creator](https://github.com/clay-run/clay-skill-creator) |
@@ -187,7 +187,7 @@ Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead 
 | [`gtmos-signals-account-digest`](skills/gtmos-signals-account-digest/SKILL.md) | A weekly digest of what changed at target accounts: news, hiring and page changes, only what is new. | [loootai/gtm-skills](https://github.com/loootai/gtm-skills) |
 | [`gtmos-outreach-first-lines`](skills/gtmos-outreach-first-lines/SKILL.md) | One opener per lead that cites a real, recent, sourced fact, or no line at all. | [loootai/gtm-skills](https://github.com/loootai/gtm-skills) |
 | [`gtmos-outreach-sequences`](skills/gtmos-outreach-sequences/SKILL.md) | Design multi-step sequences as a signed step plan: steps, waits, send windows, A/B variants, exits, measured per step. | [Instantly-ai/instantly-skills](https://github.com/Instantly-ai/instantly-skills) |
-| [`gtmos-outreach-linkedin`](skills/gtmos-outreach-linkedin/SKILL.md) | LinkedIn connection notes, first messages and follow-ups on the org's LinkedIn seats, every send approved by a person. | [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) |
+| [`gtmos-outreach-linkedin`](skills/gtmos-outreach-linkedin/SKILL.md) | LinkedIn connection notes, first messages and follow-ups on the org's LinkedIn seats, every send approved by a person by default. | [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) |
 | [`gmail`](skills/gmail/SKILL.md) | Gmail sending and reply ingestion in GTM OS. | GTM OS |
 | [`resend`](skills/resend/SKILL.md) | Resend as a GTM OS sender. | GTM OS |
 | [`unipile`](skills/unipile/SKILL.md) | Messaging add-on (Unipile): LinkedIn invites and messages today, more channels planned (human-only sends). | GTM OS |
@@ -334,11 +334,11 @@ Every adapted skill has two operating sections. *With GTM OS connected* names th
 
 The guardrails every skill follows when GTM OS is connected ([full rules](skills/GTMOS-RULES.md)):
 
-- **Agents propose, people approve.** A send, a publish, a campaign or budget change, a CRM write-back or a merge is proposed by the agent and approved by a person. An agent never approves its own proposal and never retries a rejected one unchanged.
+- **Agents propose, people approve.** By default, a send, a publish, a campaign or budget change, a CRM write-back or a merge is proposed by the agent and approved by a person; an owner or admin can give an engine autonomy to act within caps. An agent never approves a send and never retries a rejected proposal unchanged. A sole owner can let one agent approve some setup work in solo mode; sends stay with a person.
 - **Dry Mode holds.** New organizations start with Dry Mode on. Every outward path then ends at a draft or a proposal, and the skill says so.
 - **Spend is real.** Paid data is quoted first (`capability.quote`), the price is shown, and the run starts only after a person says yes to that run, inside the org's caps.
 - **Numbers name their source.** Every figure names the operation that produced it. Proof, logos and customer quotes come only from the proof library.
-- **Human-only stays human.** Signing definitions, setting guardrails and autonomy, connecting a model provider and reviewing signals are a person's: those operations refuse agent keys. An agent may turn Dry Mode on or set an engine dry; going live again is a person's decision.
+- **Human-only stays human.** Signing definitions, setting guardrails and autonomy, connecting a model provider and reviewing signals are a person's: those operations refuse agent keys, except the reviewed definition kinds a sole owner lets one agent sign in solo mode. An agent may turn Dry Mode on or set an engine dry; going live again is a person's decision.
 
 GTM OS links: [documentation](https://ay-automate.github.io/gtmos-releases/) · [releases](https://github.com/ay-automate/gtmos-releases/releases) · [`@gtmos/cli` on npm](https://www.npmjs.com/package/@gtmos/cli)
 
@@ -362,7 +362,7 @@ No. Every skill works on its own and has a *Without GTM OS* path. GTM OS adds yo
 
 ### Can an AI agent send emails on its own?
 
-Not by default. A send is a customer-facing effect: the agent drafts and proposes it, and a person approves it before anything goes out, unless an owner or admin has given that engine autonomy to act within caps. New organizations start with Dry Mode on, so outward actions stop at a draft until an owner or admin turns it off. Without GTM OS, the skills work through the tools you give your agent, so the approval step is whatever those tools enforce.
+Not by default. A send is a customer-facing effect: the agent drafts and proposes it, and a person approves it before anything goes out, unless an owner or admin has given that engine autonomy to act within caps. New organizations start with Dry Mode on, so outward actions stop at a draft until an owner or admin turns it off and sets each engine live. Without GTM OS, the skills work through the tools you give your agent, so the approval step is whatever those tools enforce.
 
 ### What is GEO (generative engine optimization)?
 
