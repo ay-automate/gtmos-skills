@@ -5,15 +5,31 @@
     "url": "https://github.com/ay-automate"
   },
   "metadata": {
-    "description": "Agent skills for marketing, SEO and GEO, outbound, leads, ads, CRM and RevOps. They work on their own and run on GTM OS when it is connected.",
+    "description": "Claude Code and Codex agent skills for marketing, SEO and GEO, cold outbound, lead generation, ICP scoring, paid ads, CRM and RevOps. They work on their own, and on GTM OS they run on your real data with a person approving every send.",
     "version": "0.6.4"
   },
   "plugins": [
     {
       "name": "gtmos-all",
-      "description": "Every GTM OS skill and subagent: marketing, SEO and GEO, outbound and leads, ads, CRM and RevOps, analytics, content, agents and ops.",
+      "description": "Every GTM OS skill and subagent: marketing, SEO and GEO (AI search visibility), cold outbound and lead generation, ICP scoring, paid ads, CRM and RevOps, analytics, content, agents and ops.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "codex",
+        "go-to-market",
+        "gtm",
+        "marketing",
+        "seo",
+        "geo",
+        "cold-email",
+        "lead-generation",
+        "icp-scoring",
+        "paid-ads",
+        "crm",
+        "revops"
+      ],
       "skills": [
         "./skills/gtmos-marketing-positioning",
         "./skills/gtmos-marketing-plan",
@@ -139,9 +155,18 @@
     },
     {
       "name": "gtmos-marketing",
-      "description": "GTM OS Skills: Marketing. Positioning, plans, launches, lead magnets, conversion and customer research.",
+      "description": "GTM OS Skills: Marketing. Positioning, marketing plans, product launches, lead magnets, conversion rate optimization (CRO) and customer research.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "marketing",
+        "positioning",
+        "product-marketing",
+        "launch",
+        "lead-magnets",
+        "cro",
+        "customer-research"
+      ],
       "skills": [
         "./skills/gtmos-marketing-positioning",
         "./skills/gtmos-marketing-plan",
@@ -153,9 +178,20 @@
     },
     {
       "name": "gtmos-seo",
-      "description": "GTM OS Skills: SEO and GEO. Audits, keywords, content briefs, schema, links and AI-search visibility, run on the SEO and GEO engine.",
+      "description": "GTM OS Skills: SEO and GEO. Technical SEO audits, keyword research and clusters, content briefs, schema, backlinks, Search Console and GEO: AI search visibility in ChatGPT, Perplexity, Gemini and Google AI Overviews, run on the SEO and GEO engine.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "seo",
+        "geo",
+        "generative-engine-optimization",
+        "ai-search",
+        "technical-seo",
+        "keyword-research",
+        "search-console",
+        "schema",
+        "backlinks"
+      ],
       "skills": [
         "./skills/gtmos-seo-engine",
         "./skills/gtmos-seo-audit",
@@ -183,9 +219,21 @@
     },
     {
       "name": "gtmos-outbound",
-      "description": "GTM OS Skills: Outbound and leads. Cold outreach, sequences, LinkedIn, prospecting, buying signals, inbound triage, ICP scoring, routing, account research and the data layer.",
+      "description": "GTM OS Skills: Outbound and lead generation. Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead lists, buying signals, inbound lead triage, ICP scoring, lead routing, account research and the data layer.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "cold-email",
+        "outbound",
+        "sales-outreach",
+        "linkedin",
+        "prospecting",
+        "lead-generation",
+        "icp-scoring",
+        "buying-signals",
+        "lead-routing",
+        "enrichment"
+      ],
       "skills": [
         "./skills/gtmos-outreach-cold-email",
         "./skills/gtmos-leads-prospecting",
@@ -229,9 +277,17 @@
     },
     {
       "name": "gtmos-ads",
-      "description": "GTM OS Skills: Ads. Paid campaigns and creative, with spend changes that a person approves.",
+      "description": "GTM OS Skills: Paid ads. Google, Meta and LinkedIn campaigns, pacing against unit economics and ad creative, with spend changes that a person approves.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "paid-ads",
+        "google-ads",
+        "meta-ads",
+        "linkedin-ads",
+        "ad-creative",
+        "ppc"
+      ],
       "skills": [
         "./skills/gtmos-ads-campaigns",
         "./skills/gtmos-ads-creative",
@@ -241,9 +297,20 @@
     },
     {
       "name": "gtmos-crm",
-      "description": "GTM OS Skills: CRM and RevOps. Lifecycle, data quality, pipeline, forecast, call prep, follow-up, win-loss, renewals and churn.",
+      "description": "GTM OS Skills: CRM and RevOps. Lifecycle stages, CRM data quality, pipeline review, sales forecasts, call prep, follow-up, enablement, win-loss, battle cards, renewals, churn and lifecycle email.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "crm",
+        "revops",
+        "hubspot",
+        "salesforce",
+        "pipeline",
+        "forecast",
+        "lifecycle-email",
+        "churn",
+        "sales"
+      ],
       "skills": [
         "./skills/gtmos-revops-lifecycle",
         "./skills/gtmos-crm-data-quality",
@@ -266,9 +333,17 @@
     },
     {
       "name": "gtmos-analytics",
-      "description": "GTM OS Skills: Analytics. Tracking, attribution, experiments and GTM reporting where every number names its source.",
+      "description": "GTM OS Skills: Analytics. Tracking and UTMs, marketing attribution, A/B tests and growth experiments, and GTM reports where every number names its source.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "analytics",
+        "attribution",
+        "ab-testing",
+        "experiments",
+        "ga4",
+        "reporting"
+      ],
       "skills": [
         "./skills/gtmos-analytics-tracking",
         "./skills/gtmos-analytics-attribution",
@@ -279,9 +354,15 @@
     },
     {
       "name": "gtmos-content",
-      "description": "GTM OS Skills: Content. Content strategy, copywriting, social and the brand voice gate.",
+      "description": "GTM OS Skills: Content. Content strategy, copywriting, social media, the brand voice and the claims gate that checks copy against approved proof.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "content-marketing",
+        "copywriting",
+        "social-media",
+        "brand-voice"
+      ],
       "skills": [
         "./skills/gtmos-content-strategy",
         "./skills/gtmos-content-copywriting",
@@ -292,9 +373,18 @@
     },
     {
       "name": "gtmos-agents",
-      "description": "GTM OS Skills: Agents and ops. Setup, onboarding, the engine catalog, plays and loops, and the connectors agents run on.",
+      "description": "GTM OS Skills: Agents and ops. GTM OS setup and onboarding, the engine catalog, plays and recurring loops, MCP servers and the connectors agents run on.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "gtm-os",
+        "mcp",
+        "setup",
+        "plays",
+        "connectors",
+        "composio",
+        "slack"
+      ],
       "skills": [
         "./skills/gtmos-ops-marketing-loops",
         "./skills/gtmos-setup",
@@ -310,9 +400,19 @@
     },
     {
       "name": "gtmos-subagents",
-      "description": "GTM OS subagents: GTM operator, RevOps analyst, deal reviewer, sales researcher, content strategist, SEO refresher, customer success manager, competitive analyst, ads analyst, data steward and eval reviewer.",
+      "description": "GTM OS Skills: subagents for Claude Code, one GTM role each: GTM operator, RevOps analyst, deal reviewer, sales researcher, content strategist, SEO refresher, customer success manager, competitive analyst, ads analyst, data steward and eval reviewer.",
       "source": "./",
       "strict": false,
+      "keywords": [
+        "subagents",
+        "claude-code",
+        "codex",
+        "revops",
+        "sales",
+        "seo",
+        "customer-success",
+        "go-to-market"
+      ],
       "agents": [
         "./agents/gtm-operator.md",
         "./agents/revops-analyst.md",

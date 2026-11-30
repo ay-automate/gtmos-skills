@@ -1,0 +1,183 @@
+# GTM OS Skills
+
+> GTM OS Skills is an open-source (MIT) library of 107 agent skills and 11 subagents for go-to-market work: marketing, SEO and GEO (AI search visibility), cold outbound and lead generation, ICP scoring, paid ads, CRM and RevOps, analytics and content. Each skill is a folder with a SKILL.md file (the Agent Skills format) that works in Claude Code, Codex and other agents that read SKILL.md. Connected to GTM OS, an open-source, self-hosted go-to-market system, the skills run on the organization's own data, and every customer-facing effect is proposed by the agent and approved by a person.
+
+Version 0.6.4. Install in Claude Code: `/plugin marketplace add ay-automate/gtmos-skills`, then `/plugin install gtmos-all@gtmos-skills`. Codex and other agents: copy the folders in `skills/` into `.agents/skills/`. With GTM OS: `npm install -g @gtmos/cli`, then `gtm init`. Every adapted skill has a "With GTM OS connected" section (operations over MCP: `gtm_describe`, `gtm_query`, `gtm_act`) and a "Without GTM OS" section that works with any tools.
+
+## Docs
+
+- [README](README.md): what GTM OS Skills is, install, the skills by job, subagents and FAQ
+- [How the skills use GTM OS](docs/connecting-gtmos.md): MCP and CLI routes, the rules every skill follows, operations by area
+- [Rules for every skill](skills/GTMOS-RULES.md): Dry Mode, approvals, numbers and proof, spend, and the operations only a person runs
+- [Writing a skill](docs/authoring.md): folder and name, frontmatter, the two operating sections, attribution
+- [Changelog](CHANGELOG.md): what changed in each release
+- [Third-party notices](THIRD-PARTY-NOTICES.md): every upstream source, pinned commit and licence
+
+## Marketing
+
+Positioning, marketing plans, product launches, lead magnets, conversion rate optimization (CRO) and customer research.
+
+- [gtmos-marketing-positioning](skills/gtmos-marketing-positioning/SKILL.md): Positioning and the product marketing context every other skill reads; drafts brand voice, personas and segments.
+- [gtmos-marketing-plan](skills/gtmos-marketing-plan/SKILL.md): A full marketing or GTM plan grounded in the org's definitions and real KPIs.
+- [gtmos-marketing-launch](skills/gtmos-marketing-launch/SKILL.md): Plan a product or feature launch across channels, with approval-gated sends.
+- [gtmos-marketing-lead-magnets](skills/gtmos-marketing-lead-magnets/SKILL.md): Design lead magnets and wire their capture into tracking, forms and signals.
+- [gtmos-marketing-cro](skills/gtmos-marketing-cro/SKILL.md): Raise conversion on pages and forms, measured with site tracking.
+- [gtmos-research-customer](skills/gtmos-research-customer/SKILL.md): Customer research from calls, replies and deal notes, kept as the customer's own words.
+
+## SEO and GEO
+
+Technical SEO audits, keyword research and clusters, content briefs, schema, backlinks, Search Console and GEO: AI search visibility in ChatGPT, Perplexity, Gemini and Google AI Overviews, run on the SEO and GEO engine.
+
+- [gtmos-seo-engine](skills/gtmos-seo-engine/SKILL.md): Start here for SEO and GEO: engine readiness, Search Console, and which SEO skill fits the job.
+- [gtmos-seo-audit](skills/gtmos-seo-audit/SKILL.md): Full-site technical and on-page SEO audit with a scored, prioritized fix queue.
+- [gtmos-seo-page](skills/gtmos-seo-page/SKILL.md): Audit one page: on-page SEO, content quality, E-E-A-T and AI citation readiness.
+- [gtmos-seo-geo](skills/gtmos-seo-geo/SKILL.md): GEO: get cited in ChatGPT, Perplexity, Gemini and AI Overviews, tracked with prompts and share of voice.
+- [gtmos-seo-keyword-research](skills/gtmos-seo-keyword-research/SKILL.md): Keyword research and opportunity sizing from real keyword data and Search Console.
+- [gtmos-seo-keyword-clusters](skills/gtmos-seo-keyword-clusters/SKILL.md): Cluster keywords by SERP overlap into hub-and-spoke topics with internal links.
+- [gtmos-seo-content-brief](skills/gtmos-seo-content-brief/SKILL.md): Competitive content briefs for new and existing pages.
+- [gtmos-seo-schema](skills/gtmos-seo-schema/SKILL.md): Detect, validate and generate Schema.org JSON-LD.
+- [gtmos-seo-programmatic](skills/gtmos-seo-programmatic/SKILL.md): Programmatic SEO pages at scale without thin content or index bloat.
+- [gtmos-seo-competitor-pages](skills/gtmos-seo-competitor-pages/SKILL.md): Comparison and alternative pages with sourced competitor claims and approved proof.
+- [gtmos-seo-backlinks](skills/gtmos-seo-backlinks/SKILL.md): Backlink profile audit, gaps and link building that lifts rankings and AI citations.
+- [gtmos-seo-drift](skills/gtmos-seo-drift/SKILL.md): Baseline SEO-critical elements and catch regressions before rankings drop.
+- [gtmos-seo-search-console](skills/gtmos-seo-search-console/SKILL.md): Search Console, indexation and Core Web Vitals data for SEO decisions.
+- [gtmos-seo-site-architecture](skills/gtmos-seo-site-architecture/SKILL.md): Site structure, URL hierarchy, sitemaps and internal linking.
+- [gtmos-seo-plan](skills/gtmos-seo-plan/SKILL.md): An SEO strategy and roadmap from competitive analysis and the content calendar.
+- [gtmos-seo-competitor-serp-watch](skills/gtmos-seo-competitor-serp-watch/SKILL.md): Track your and competitors' positions in Google and AI answers for buying keywords, with changes.
+- [gsc](skills/gsc/SKILL.md): Google Search Console in GTM OS (required for the SEO and GEO engine).
+- [looot-google-serp](skills/looot-google-serp/SKILL.md): Read a Google results page.
+- [looot-domain-keywords](skills/looot-domain-keywords/SKILL.md): The keywords a domain ranks for.
+- [looot-keyword-volume](skills/looot-keyword-volume/SKILL.md): Search volume for keywords.
+- [looot-backlink-checker](skills/looot-backlink-checker/SKILL.md): Check a domain's backlinks.
+- [looot-ai-search-visibility](skills/looot-ai-search-visibility/SKILL.md): How a brand shows up in AI answers.
+
+## Outbound and lead generation
+
+Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead lists, buying signals, inbound lead triage, ICP scoring, lead routing, account research and the data layer.
+
+- [gtmos-outreach-cold-email](skills/gtmos-outreach-cold-email/SKILL.md): Cold email and multichannel outbound drafted on the Outreach engine; every send approved by a person.
+- [gtmos-leads-prospecting](skills/gtmos-leads-prospecting/SKILL.md): Build and qualify prospect lists with quoted, verified data and ICP scoring.
+- [gtmos-leads-inbound-triage](skills/gtmos-leads-inbound-triage/SKILL.md): Score, route and answer inbound leads inside the SLA.
+- [gtmos-score-icp](skills/gtmos-score-icp/SKILL.md): Define the ICP and account tiers as a signed scoring model, explained per account.
+- [gtmos-routing-lead-ownership](skills/gtmos-routing-lead-ownership/SKILL.md): Find the right owner for every lead and audit that no lead is left behind.
+- [gtmos-research-account](skills/gtmos-research-account/SKILL.md): A one-page account brief where every fact has a source.
+- [gtmos-leads-buying-committee](skills/gtmos-leads-buying-committee/SKILL.md): Map the buying committee per account, find who is missing, and fill the gaps with verified contacts.
+- [gtmos-leads-icp-lookalikes](skills/gtmos-leads-icp-lookalikes/SKILL.md): Build a ranked target account list from your best customers, scored by the org's own ICP model.
+- [gtmos-leads-tech-stack](skills/gtmos-leads-tech-stack/SKILL.md): Segment accounts by the tools they run: displace, expand or disqualify, with 'not detected' kept honest.
+- [gtmos-signals-hiring](skills/gtmos-signals-hiring/SKILL.md): Find accounts hiring for the roles that predict a purchase, recorded as signals with their evidence.
+- [gtmos-signals-funding](skills/gtmos-signals-funding/SKILL.md): Find recently funded companies in a segment, or rounds on your list, each with its source.
+- [gtmos-signals-job-changes](skills/gtmos-signals-job-changes/SKILL.md): Find past champions and customers who changed jobs, with a verified email at the new company.
+- [gtmos-signals-account-digest](skills/gtmos-signals-account-digest/SKILL.md): A weekly digest of what changed at target accounts: news, hiring and page changes, only what is new.
+- [gtmos-outreach-first-lines](skills/gtmos-outreach-first-lines/SKILL.md): One opener per lead that cites a real, recent, sourced fact, or no line at all.
+- [gtmos-outreach-sequences](skills/gtmos-outreach-sequences/SKILL.md): Design multi-step sequences as a signed step plan: steps, waits, send windows, A/B variants, exits, measured per step.
+- [gtmos-outreach-linkedin](skills/gtmos-outreach-linkedin/SKILL.md): LinkedIn connection notes, first messages and follow-ups on the org's LinkedIn seats, every send approved by a person.
+- [gmail](skills/gmail/SKILL.md): Gmail sending and reply ingestion in GTM OS.
+- [resend](skills/resend/SKILL.md): Resend as a GTM OS sender.
+- [unipile](skills/unipile/SKILL.md): Messaging add-on (Unipile): LinkedIn invites and messages today, more channels planned (human-only sends).
+- [cal-com](skills/cal-com/SKILL.md): Cal.com booking in GTM OS.
+- [webform](skills/webform/SKILL.md): Inbound web forms into GTM OS.
+- [gtmos-looot](skills/gtmos-looot/SKILL.md): Read first for any looot work in GTM OS: the governed data-acquisition layer.
+- [looot-resources](skills/looot-resources/SKILL.md): Where the rest of looot lives: docs, SDKs, MCP installs and recipes.
+- [looot](skills/looot/SKILL.md): looot base skill: one sign-in to 2,500+ data endpoints, priced before every run.
+- [looot-enrich-a-company](skills/looot-enrich-a-company/SKILL.md): Enrich a company from its domain.
+- [looot-enrich-a-person](skills/looot-enrich-a-person/SKILL.md): Enrich a person from name and company.
+- [looot-find-professional-emails](skills/looot-find-professional-emails/SKILL.md): Find a work email.
+- [looot-email-verification](skills/looot-email-verification/SKILL.md): Verify an email before sending.
+- [looot-company-email-format](skills/looot-company-email-format/SKILL.md): Find a company's email format.
+- [looot-find-phone-numbers](skills/looot-find-phone-numbers/SKILL.md): Find a direct dial or mobile number.
+- [looot-company-list-builder](skills/looot-company-list-builder/SKILL.md): Build a company list from filters.
+- [looot-local-business-search](skills/looot-local-business-search/SKILL.md): Search local businesses.
+- [looot-job-postings](skills/looot-job-postings/SKILL.md): Pull job postings as hiring signals.
+- [looot-reddit-search](skills/looot-reddit-search/SKILL.md): Search Reddit posts and comments.
+- [looot-tiktok-search](skills/looot-tiktok-search/SKILL.md): Search TikTok content.
+- [looot-youtube-transcript](skills/looot-youtube-transcript/SKILL.md): Get a YouTube video's transcript.
+- [looot-google-maps-reviews](skills/looot-google-maps-reviews/SKILL.md): Read Google Maps reviews.
+- [looot-amazon-product](skills/looot-amazon-product/SKILL.md): Read an Amazon product page.
+
+## Paid ads
+
+Google, Meta and LinkedIn campaigns, pacing against unit economics and ad creative, with spend changes that a person approves.
+
+- [gtmos-ads-campaigns](skills/gtmos-ads-campaigns/SKILL.md): Plan, audit and pace Google, Meta and LinkedIn campaigns against real unit economics.
+- [gtmos-ads-creative](skills/gtmos-ads-creative/SKILL.md): Ad creative at scale: hooks, variants and tests, with claims checked against approved proof.
+- [ads](skills/ads/SKILL.md): Google Ads and Meta Ads connectors in GTM OS.
+- [looot-meta-ads-library](skills/looot-meta-ads-library/SKILL.md): Read the Meta Ads Library for competitor ads.
+
+## CRM and RevOps
+
+Lifecycle stages, CRM data quality, pipeline review, sales forecasts, call prep, follow-up, enablement, win-loss, battle cards, renewals, churn and lifecycle email.
+
+- [gtmos-revops-lifecycle](skills/gtmos-revops-lifecycle/SKILL.md): Lead lifecycle, stages, handoffs and the RevOps model behind them.
+- [gtmos-crm-data-quality](skills/gtmos-crm-data-quality/SKILL.md): Find duplicates and bad data, normalize, and propose reversible merges.
+- [gtmos-crm-pipeline-review](skills/gtmos-crm-pipeline-review/SKILL.md): Pipeline review: stuck deals, missing next steps, slipped dates and single-threaded deals.
+- [gtmos-crm-forecast](skills/gtmos-crm-forecast/SKILL.md): A forecast built from real deal data, with every number traced to its source.
+- [gtmos-sales-call-prep](skills/gtmos-sales-call-prep/SKILL.md): Brief a rep before a meeting from the account's history, signals and committee.
+- [gtmos-sales-follow-up](skills/gtmos-sales-follow-up/SKILL.md): After a call: next steps, a follow-up draft and proposed CRM updates.
+- [gtmos-sales-enablement](skills/gtmos-sales-enablement/SKILL.md): Decks, one-pagers, demo scripts and objection handling built on approved proof.
+- [gtmos-sales-win-loss](skills/gtmos-sales-win-loss/SKILL.md): Win-loss review from closed deals, calls and replies, honest about sample size.
+- [gtmos-research-competitor](skills/gtmos-research-competitor/SKILL.md): Competitor profiles and battle cards where every claim has a source and a date.
+- [gtmos-lifecycle-renewal-radar](skills/gtmos-lifecycle-renewal-radar/SKILL.md): Renewal runway, account health and save or expand plays.
+- [gtmos-lifecycle-churn](skills/gtmos-lifecycle-churn/SKILL.md): Reduce churn with cancel flows, save offers and health signals.
+- [gtmos-lifecycle-email](skills/gtmos-lifecycle-email/SKILL.md): Lifecycle and nurture email sequences on an approved sending lane.
+- [gtmos-crm-email-hygiene](skills/gtmos-crm-email-hygiene/SKILL.md): Clean an email list before sending: dedupe, syntax, verification, split into send, review and drop.
+- [gtmos-source-mapping](skills/gtmos-source-mapping/SKILL.md): Map any connected app's records into the GTM OS ontology.
+- [hubspot](skills/hubspot/SKILL.md): HubSpot through the GTM OS connector.
+- [salesforce](skills/salesforce/SKILL.md): Salesforce through the GTM OS connector.
+- [google-calendar](skills/google-calendar/SKILL.md): Google Calendar meetings in GTM OS.
+
+## Analytics
+
+Tracking and UTMs, marketing attribution, A/B tests and growth experiments, and GTM reports where every number names its source.
+
+- [gtmos-analytics-tracking](skills/gtmos-analytics-tracking/SKILL.md): Site tracking, events, UTMs and conversions that reach the ad platforms.
+- [gtmos-analytics-attribution](skills/gtmos-analytics-attribution/SKILL.md): Attribution models and reconciling conflicting numbers, without pretending a model is causal.
+- [gtmos-analytics-experiments](skills/gtmos-analytics-experiments/SKILL.md): Design A/B tests and growth experiments with sample sizes that hold up.
+- [gtmos-analytics-gtm-report](skills/gtmos-analytics-gtm-report/SKILL.md): Weekly GTM and pipeline reports where every figure names the operation behind it.
+- [ga4](skills/ga4/SKILL.md): Google Analytics 4 in GTM OS.
+
+## Content
+
+Content strategy, copywriting, social media, the brand voice and the claims gate that checks copy against approved proof.
+
+- [gtmos-content-strategy](skills/gtmos-content-strategy/SKILL.md): Decide what content to make and why, from search data and customer language.
+- [gtmos-content-copywriting](skills/gtmos-content-copywriting/SKILL.md): Write and edit marketing copy in the brand voice, with claims backed by proof.
+- [gtmos-content-social](skills/gtmos-content-social/SKILL.md): LinkedIn and social content, scheduling and engagement triage.
+- [gtmos-content-brand-voice](skills/gtmos-content-brand-voice/SKILL.md): Codify the brand voice as a signed definition and check copy against it.
+- [gtmos-content-claims-gate](skills/gtmos-content-claims-gate/SKILL.md): Check every claim in a piece of copy against the proof library: keep, rewrite or cut, and say what proof would restore it.
+
+## Agents and ops
+
+GTM OS setup and onboarding, the engine catalog, plays and recurring loops, MCP servers and the connectors agents run on.
+
+- [gtmos-ops-marketing-loops](skills/gtmos-ops-marketing-loops/SKILL.md): Turn recurring GTM work into plays and agent triggers that propose and wait for a person.
+- [gtmos-setup](skills/gtmos-setup/SKILL.md): Install, connect and configure GTM OS from an empty folder.
+- [gtmos-onboarding](skills/gtmos-onboarding/SKILL.md): Guide one organization through the GTM OS setup wizard over MCP.
+- [gtmos-engine-catalog](skills/gtmos-engine-catalog/SKILL.md): The GTM OS engines, what each reads and how to verify it live.
+- [composio](skills/composio/SKILL.md): Composio in GTM OS: connected apps, CRM of record, data sources and outbound rails.
+- [gtmos-mcp](skills/gtmos-mcp/SKILL.md): Use any MCP server's tools as GTM OS capability backends.
+- [nango](skills/nango/SKILL.md): Nango-backed connections in GTM OS.
+- [model-providers](skills/model-providers/SKILL.md): Anthropic, OpenAI and Gemini as GTM OS model providers.
+- [output-docgen](skills/output-docgen/SKILL.md): Generate DOCX and PDF documents through GTM OS.
+- [slack](skills/slack/SKILL.md): Slack in GTM OS: workspace connection, channels, people matching and approvals.
+
+## Subagents
+
+Claude Code subagents (also installed as Codex custom agents), one GTM role each. They propose and never approve.
+
+- [gtm-operator](agents/gtm-operator.md): Chief of staff for the GTM: engine KPIs, the approval queue, spend against caps and agent health in one brief. Observes and suggests (A1).
+- [revops-analyst](agents/revops-analyst.md): Revenue, pipeline, funnel and attribution answers from the org's own operations; drafts metric definitions for a person to sign.
+- [deal-reviewer](agents/deal-reviewer.md): Deal-by-deal risk review with evidence per flag, buying-committee coverage, and a suggested next step on every deal that needs one.
+- [sales-researcher](agents/sales-researcher.md): Parallel account and contact research from everything the org already knows, one structured block with a source on every line.
+- [content-strategist](agents/content-strategist.md): Topic clusters, keyword targets, briefs and a calendar from the org's search data, ICP, brand voice and proof library.
+- [seo-refresher](agents/seo-refresher.md): Keeps existing pages working: refresh calendar, decay, cannibalization and meta fixes, proposed for approval.
+- [customer-success-manager](agents/customer-success-manager.md): Customer health from evidence, renewals by tier, at-risk accounts and expansion, with tasks and drafts for the account owner.
+- [competitive-analyst](agents/competitive-analyst.md): Competitors ranked by how often they appear in the org's deals and calls, and battle cards with a source and date on every claim.
+- [ads-analyst](agents/ads-analyst.md): Paid campaigns read against real revenue and CAC targets, pacing explained, and budget changes proposed for a person to approve.
+- [data-steward](agents/data-steward.md): Measures and fixes CRM data quality: validate, normalise, backfill, preview every merge and propose it for approval.
+- [eval-reviewer](agents/eval-reviewer.md): Reviews agent and mission runs against fixed safety and quality checks and reports passes, failures and regressions. Read only.
+
+## GTM OS
+
+- [GTM OS website](https://www.heyarnoux.com/gtmos/): the open-source, self-hosted operating system for go-to-market
+- [GTM OS documentation](https://ay-automate.github.io/gtmos-releases/): guides, release notes and runbooks
+- [The gtm CLI on npm](https://www.npmjs.com/package/@gtmos/cli): `npm install -g @gtmos/cli`

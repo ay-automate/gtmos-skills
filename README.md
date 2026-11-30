@@ -1,113 +1,133 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/brand/lockup-on-dark-640.png">
+  <img src=".github/assets/brand/lockup-on-light-640.png" alt="GTM OS logo: an orange G with the words go to market os" width="320">
+</picture>
+
 # GTM OS Skills
 
-### Your go-to-market team, in a folder. Install it in one command.
+### Agent skills for marketing, SEO and GEO, cold outbound, lead generation, ads, CRM and RevOps
 
-**107 battle-tested skills and 11 role subagents for marketing, SEO and AI search, cold outbound, lead generation, ads, CRM and RevOps. They work in Claude Code, Codex and any agent that reads `SKILL.md`. Point them at [GTM OS](https://ay-automate.github.io/gtmos-releases/) and they run on your real data, with a person approving everything that reaches a customer or spends a cent.**
+**<!-- skills-count -->107<!-- /skills-count --> skills and <!-- agents-count -->11<!-- /agents-count --> subagents** for Claude Code, Codex and any agent that reads `SKILL.md`.<br>
+Free and MIT-licensed. Connected to GTM OS, they run on your real data and a person approves every send.
 
-[**Website and docs**](https://ay-automate.github.io/gtmos-releases/) · [**Releases**](https://github.com/ay-automate/gtmos-releases/releases) · [**Install the CLI**](https://www.npmjs.com/package/@gtmos/cli) · [**Connect to GTM OS**](docs/connecting-gtmos.md)
+[![Skills](https://img.shields.io/badge/skills-107-F26A00?style=flat-square)](#skills-by-job)
+[![Subagents](https://img.shields.io/badge/subagents-11-111111?style=flat-square)](#subagents)
+[![License: MIT](https://img.shields.io/badge/license-MIT-F26A00?style=flat-square)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square)](#claude-code-plugin-marketplace)
+[![Codex](https://img.shields.io/badge/Codex-.agents%2Fskills-111111?style=flat-square)](#codex)
+[![Works with GTM OS](https://img.shields.io/badge/works%20with-GTM%20OS-F26A00?style=flat-square)](#how-it-works-with-gtm-os)
+[![Lint](https://img.shields.io/github/actions/workflow/status/ay-automate/gtmos-skills/ci.yml?branch=main&style=flat-square&label=lint)](https://github.com/ay-automate/gtmos-skills/actions/workflows/ci.yml)
 
-[![Skills](https://img.shields.io/badge/skills-107-0f766e)](#skills-index)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-d97757)](#install)
-[![Subagents](https://img.shields.io/badge/subagents-11-7c3aed)](#subagents)
-[![Codex](https://img.shields.io/badge/Codex-.agents%2Fskills-111827)](#install)
-[![CI](https://github.com/ay-automate/gtmos-skills/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[What's new](#whats-new-in-064) · [Install](#install) · [Skills by job](#skills-by-job) · [Subagents](#subagents) · [How it works](#how-it-works-with-gtm-os) · [FAQ](#faq) · [Docs](#documentation) · [Contributing](#contributing)
 
-## Stop prompting. Start running a GTM motion.
+If these skills save you time, please star the repo: it helps other GTM and marketing teams find it.<br>
+[![Star GTM OS Skills on GitHub](https://img.shields.io/github/stars/ay-automate/gtmos-skills?style=flat-square&color=F26A00&label=star%20on%20GitHub)](https://github.com/ay-automate/gtmos-skills)
 
-Most AI marketing output is fast, generic and unchecked. Nobody can say where the stat came from, whether the lead was worth emailing, or who signed off on the send.
+</div>
 
-These skills fix that. Each one teaches an agent how the work is done well: cold outbound that earns replies, SEO audits that end in a fix queue, AI-search visibility, ICP scoring, pipeline reviews, forecasts, attribution, lifecycle email and more. An agent that loads a skill follows a tested method and asks for the inputs it lacks. It never invents a number or a customer quote.
+---
 
-<!-- skills-count -->107<!-- /skills-count --> skills. <!-- agents-count -->11<!-- /agents-count --> subagents. Free, MIT-licensed, and ready in under a minute.
+**GTM OS Skills is an open-source library of agent skills for go-to-market work.** Each skill is a folder with a `SKILL.md` file that teaches an AI agent one job the way a strong operator does it: an SEO audit that ends in a fix queue, GEO work that tracks how AI answers cite you, a cold email sequence that earns replies, an ICP scoring model, a pipeline review, a forecast. The skills follow the open [Agent Skills](https://agentskills.io) format, so they work in Claude Code, Codex and other agents that read `SKILL.md`. Connected to [GTM OS](https://www.heyarnoux.com/gtmos/), the open-source, self-hosted operating system for go-to-market, the same skills run on your accounts, definitions and approval rules.
 
-## What you get
-
-- **Specific, not "personalized but generic".** Copy is built from your proof library and your customers' own words, and every claim is traced to a source you can check.
-- **Scoring that learns.** With GTM OS, ICP scores adjust to what actually worked: replies, meetings and closes.
-- **A human on every risky step.** Sends, publishes and budget changes are proposed, and a different person approves them. Agents never approve their own work.
-- **Your stack, not a new one.** Works with your CRM, ads, search and email tools through GTM OS connectors.
-- **Honest numbers.** Small samples are called small. A missing input becomes a marked placeholder, never a guess.
-
-## GTM OS: where the skills run on real data
-
-On their own, the skills are a playbook. Connected to [GTM OS](https://ay-automate.github.io/gtmos-releases/), they become a working system: your ICP, brand voice, proof library and CRM, 30 engines for the jobs a GTM team does every week, and an approval kernel that keeps humans in charge.
-
-- **Website, docs and guides:** [ay-automate.github.io/gtmos-releases](https://ay-automate.github.io/gtmos-releases/)
-- **Releases and images:** [github.com/ay-automate/gtmos-releases](https://github.com/ay-automate/gtmos-releases/releases)
-- **CLI:** `npm install -g @gtmos/cli`, then `gtm init`
-
-## Why these skills
-
-- Many are adapted from the most used open marketing and SEO skills and from official skills published by HubSpot, Salesforce, Semrush, SE Ranking, Instantly, Apollo, Clay, Zapier and Resend. Every source, commit and licence is recorded in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-- Where two sources covered the same job, they were merged into one skill and the second source is kept as a reference.
-- Proof, metrics and customer words come from a source you can check. Small samples are called small, and a missing input becomes a marked placeholder instead of a guess.
-- Anything that reaches a customer or spends money is proposed, and a different person approves it.
-
-## Categories
-
-| Category | What is in it |
+| | |
 |---|---|
-| Marketing | Positioning and product context, marketing plans, launches, lead magnets, CRO, customer research |
-| SEO and GEO | Site and page audits, keyword research and clusters, content briefs, schema, programmatic SEO, competitor pages, backlinks, drift, Search Console, AI-search visibility, competitor SERP watch |
-| Outbound and leads | Cold email and multichannel outbound, step-plan sequences, LinkedIn, personalized first lines, prospecting, lookalike and tech-stack lists, buying committees, hiring, funding and job-change signals, a weekly signal digest, inbound triage, ICP scoring, lead routing, account research, the looot data skills |
-| Ads | Paid campaigns, pacing against unit economics, ad creative |
-| CRM and RevOps | Lifecycle and stages, data quality and merge rules, email list hygiene, pipeline review, forecast, call prep, follow-up, enablement, win-loss, battle cards, renewals, churn, lifecycle email |
-| Analytics | Tracking, attribution, experiments, GTM reports |
-| Content | Content strategy, copywriting, social, brand voice, the claims gate |
-| Agents and ops | GTM OS setup and onboarding, the engine catalog, plays and recurring loops, connectors |
+| **Methods, not prompts** | Each skill gives the agent a method: when to use it, the inputs to collect, the steps in order, the checks, and what to say when data is missing. |
+| **Every claim has a source** | Metrics, proof and customer quotes come from a source you can check. Small samples are called small, and a missing input becomes a marked placeholder, never a guess. |
+| **People approve what leaves** | With GTM OS connected, sends, publishes, CRM write-backs and budget changes are proposed by the agent and approved by a person. An agent never approves its own work. |
+| **Spend is quoted first** | Paid data and operations that spend are quoted, shown to you and run only after your yes for that exact run, inside your caps. |
+| **Open and attributed** | Many skills are adapted from open-source skills published by HubSpot, Salesforce, Semrush, SE Ranking, Instantly, Apollo, Clay, Zapier and Resend, and from community libraries. Every source, commit and licence is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). |
 
-## Subagents
+## What's new in 0.6.4
 
-<!-- agents-count -->11<!-- /agents-count --> subagents in [`agents/`](agents/) take on one GTM role each: GTM operator, RevOps analyst, deal reviewer, sales researcher, content strategist, SEO refresher, customer success manager, competitive analyst, ads analyst, data steward and eval reviewer. Each is a Claude Code subagent file (name, description, tools, model) adapted from licence-checked upstream agents by Seth Hobson (wshobson/agents), VoltAgent, HubSpot and Anthropic's cookbooks, with the upstream text kept as excerpts and the source pinned in [upstreams.json](upstreams.json).
+Version 0.6.4 is written for GTM OS 0.3.1 and the GTM OS 0.3.2 content merged on GTM OS main. Highlights:
 
-With GTM OS connected, a subagent works only through the GTM OS MCP tools, reads the shared [rules](skills/GTMOS-RULES.md), proposes every effect for a different person to approve, quotes before anything that spends, and names the operations only a person may run. Without GTM OS it follows the plain method in its last section. The full list is in the [index](#subagents-11).
+- **Send-ready cold email.** `gtmos-outreach-cold-email`, `gtmos-outreach-sequences` and `gtmos-outreach-first-lines` follow the GTM OS send-ready rubric (at most 90 words, one low-friction ask, one verified fact or no personal opener, no outcome promise, a subject of at most six words, one language) and check held drafts with `outreach.lint_drafts`.
+- **People keep the last word.** Discarding held drafts in bulk and reviewing a signal are a person's decisions. Agents record signals as unverified.
+- **Signals and scoring that match GTM OS.** One date rule for every signal (a real date, not before 1990-01-01, not more than 24 hours ahead), and scoring that covers prospect and customer accounts only, shown as Qualification in the console.
+- **A safer first CRM sync.** `crm.sync_preview` shows what the first sync would create, merge or skip before anything is written.
+- **A clear spend rule.** An operation that spends inside its own call runs from a Claude Code or Codex session only after the person approved a quote for that exact run.
+- **The AI hold, stated precisely.** Model calls are held only while Dry Mode is on, unless an owner or admin releases the hold. Embeddings and search indexing are outside it.
+- **Redesigned docs.** This README, the docs, the plugin descriptions and a new [llms.txt](llms.txt) index for AI agents.
+
+The full list is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
-**With GTM OS (recommended).** `gtm init` installs every skill into `.claude/skills`, `.codex/skills` and `.agents/skills`, and every subagent into `.claude/agents` and `.agents/agents` (and `.codex/agents/*.toml` as Codex custom agents), from a pinned release of this repository. It checks each file against the release manifest's sha-256 and falls back to the copy bundled with the CLI when you are offline.
+### Claude Code plugin marketplace
 
-```bash
-npm install -g @gtmos/cli
-gtm init
-```
-
-**Claude Code plugin marketplace.**
+In a Claude Code session, add the marketplace once, then install every skill and subagent:
 
 ```text
 /plugin marketplace add ay-automate/gtmos-skills
 /plugin install gtmos-all@gtmos-skills
 ```
 
-Install one category instead with `gtmos-marketing`, `gtmos-seo`, `gtmos-outbound`, `gtmos-ads`, `gtmos-crm`, `gtmos-analytics`, `gtmos-content` or `gtmos-agents`, and the subagents alone with `gtmos-subagents` (`gtmos-all` includes them).
+On Claude Code 2.1.275 or later one line does both, and you can install one job only:
 
-**Codex and other agents.** Copy the skills into the folder your agent reads:
+```text
+/plugin install gtmos-all --marketplace ay-automate/gtmos-skills          # everything
+/plugin install gtmos-marketing --marketplace ay-automate/gtmos-skills    # marketing
+/plugin install gtmos-seo --marketplace ay-automate/gtmos-skills          # SEO and GEO
+/plugin install gtmos-outbound --marketplace ay-automate/gtmos-skills     # outbound and lead generation
+/plugin install gtmos-ads --marketplace ay-automate/gtmos-skills          # paid ads
+/plugin install gtmos-crm --marketplace ay-automate/gtmos-skills          # CRM and RevOps
+/plugin install gtmos-analytics --marketplace ay-automate/gtmos-skills    # analytics
+/plugin install gtmos-content --marketplace ay-automate/gtmos-skills      # content
+/plugin install gtmos-agents --marketplace ay-automate/gtmos-skills       # GTM OS setup, agents and ops
+/plugin install gtmos-subagents --marketplace ay-automate/gtmos-skills    # the subagents
+```
+
+From a shell, use `claude plugin install <plugin> --marketplace ay-automate/gtmos-skills`, or `claude plugin marketplace add ay-automate/gtmos-skills` then `claude plugin install gtmos-all@gtmos-skills`.
+
+### Codex
+
+Codex reads skills from `.agents/skills` in your repository and from `~/.agents/skills` for your own machine:
 
 ```bash
 git clone https://github.com/ay-automate/gtmos-skills.git
 mkdir -p .agents/skills
-cp -r gtmos-skills/skills/* gtmos-skills/THIRD-PARTY-NOTICES.md gtmos-skills/licenses .agents/skills/   # Codex and agents that read .agents/skills
-# or user-wide for Codex: the same copy into ~/.codex/skills/
+cp -r gtmos-skills/skills/* .agents/skills/
+cp -r gtmos-skills/THIRD-PARTY-NOTICES.md gtmos-skills/licenses .agents/skills/
 ```
 
-**Manual.** Copy any single folder from `skills/` into `.claude/skills/` (project) or `~/.claude/skills/` (user), and any file from `agents/` into `.claude/agents/`. Codex reads custom agents as TOML in `.codex/agents/` (`name`, `description`, `developer_instructions`); `gtm init` writes those for you. Keep `THIRD-PARTY-NOTICES.md` and `licenses/` with the skills you redistribute.
+### With GTM OS: the gtm CLI
 
-## How skills connect to GTM OS
+`gtm init` installs every skill into `.claude/skills`, `.codex/skills` and `.agents/skills`, and every subagent into `.claude/agents`, `.agents/agents` and `.codex/agents` (as Codex custom agents), from a pinned release of this repository. It checks each file against the release manifest's sha-256 and falls back to the copy bundled with the CLI when you are offline.
 
-Every adapted skill has two operating sections:
+```bash
+npm install -g @gtmos/cli
+gtm init
+```
 
-- *With GTM OS connected* lists the definitions to read first (ICP and scoring model, personas, brand voice, money settings, lanes), the operations to call in order with their class, where approvals happen and what dry mode does.
-- *Without GTM OS* gives a plain path that works with whatever tools you have.
+### Manual copy (any agent that reads SKILL.md)
 
-An agent reaches GTM OS through MCP (`gtm_describe`, `gtm_query`, `gtm_act`) or the `gtm` CLI. [docs/connecting-gtmos.md](docs/connecting-gtmos.md) lists the rules every skill follows and the operations per area.
+Copy any folder from [`skills/`](skills/) into `.claude/skills/` (one project) or `~/.claude/skills/` (all your projects), and any file from [`agents/`](agents/) into `.claude/agents/`. Keep [`skills/GTMOS-RULES.md`](skills/GTMOS-RULES.md) next to the skills, because they link to it, and keep [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [`licenses/`](licenses/) with any skills you redistribute.
 
-## Skills index
+## Skills by job
+
+Every skill below names the job it does and where it came from. Pick a row to jump to its skills, or install just that group with the plugin named on the right.
 
 <!-- skills-index:start -->
 
+| Job | Skills | Start with | Claude Code plugin |
+|---|---|---|---|
+| [Marketing](#marketing-6) | 6 | [`gtmos-marketing-positioning`](skills/gtmos-marketing-positioning/SKILL.md), [`gtmos-marketing-plan`](skills/gtmos-marketing-plan/SKILL.md), [`gtmos-marketing-launch`](skills/gtmos-marketing-launch/SKILL.md) | `gtmos-marketing` |
+| [SEO and GEO](#seo-and-geo-22) | 22 | [`gtmos-seo-engine`](skills/gtmos-seo-engine/SKILL.md), [`gtmos-seo-audit`](skills/gtmos-seo-audit/SKILL.md), [`gtmos-seo-page`](skills/gtmos-seo-page/SKILL.md) | `gtmos-seo` |
+| [Outbound and lead generation](#outbound-and-lead-generation-38) | 38 | [`gtmos-outreach-cold-email`](skills/gtmos-outreach-cold-email/SKILL.md), [`gtmos-leads-prospecting`](skills/gtmos-leads-prospecting/SKILL.md), [`gtmos-leads-inbound-triage`](skills/gtmos-leads-inbound-triage/SKILL.md) | `gtmos-outbound` |
+| [Paid ads](#paid-ads-4) | 4 | [`gtmos-ads-campaigns`](skills/gtmos-ads-campaigns/SKILL.md), [`gtmos-ads-creative`](skills/gtmos-ads-creative/SKILL.md), [`ads`](skills/ads/SKILL.md) | `gtmos-ads` |
+| [CRM and RevOps](#crm-and-revops-17) | 17 | [`gtmos-revops-lifecycle`](skills/gtmos-revops-lifecycle/SKILL.md), [`gtmos-crm-data-quality`](skills/gtmos-crm-data-quality/SKILL.md), [`gtmos-crm-pipeline-review`](skills/gtmos-crm-pipeline-review/SKILL.md) | `gtmos-crm` |
+| [Analytics](#analytics-5) | 5 | [`gtmos-analytics-tracking`](skills/gtmos-analytics-tracking/SKILL.md), [`gtmos-analytics-attribution`](skills/gtmos-analytics-attribution/SKILL.md), [`gtmos-analytics-experiments`](skills/gtmos-analytics-experiments/SKILL.md) | `gtmos-analytics` |
+| [Content](#content-5) | 5 | [`gtmos-content-strategy`](skills/gtmos-content-strategy/SKILL.md), [`gtmos-content-copywriting`](skills/gtmos-content-copywriting/SKILL.md), [`gtmos-content-social`](skills/gtmos-content-social/SKILL.md) | `gtmos-content` |
+| [Agents and ops](#agents-and-ops-10) | 10 | [`gtmos-ops-marketing-loops`](skills/gtmos-ops-marketing-loops/SKILL.md), [`gtmos-setup`](skills/gtmos-setup/SKILL.md), [`gtmos-onboarding`](skills/gtmos-onboarding/SKILL.md) | `gtmos-agents` |
+| [Subagents](#subagents-11) | 11 | [`gtm-operator`](agents/gtm-operator.md), [`revops-analyst`](agents/revops-analyst.md), [`deal-reviewer`](agents/deal-reviewer.md) | `gtmos-subagents` |
+
+`gtmos-all` installs every skill and subagent at once.
+
 ### Marketing (6)
 
-Positioning, plans, launches, lead magnets, conversion and customer research.
+Positioning, marketing plans, product launches, lead magnets, conversion rate optimization (CRO) and customer research.
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -120,7 +140,7 @@ Positioning, plans, launches, lead magnets, conversion and customer research.
 
 ### SEO and GEO (22)
 
-Audits, keywords, content briefs, schema, links and AI-search visibility, run on the SEO and GEO engine.
+Technical SEO audits, keyword research and clusters, content briefs, schema, backlinks, Search Console and GEO: AI search visibility in ChatGPT, Perplexity, Gemini and Google AI Overviews, run on the SEO and GEO engine.
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -147,9 +167,9 @@ Audits, keywords, content briefs, schema, links and AI-search visibility, run on
 | [`looot-backlink-checker`](skills/looot-backlink-checker/SKILL.md) | Check a domain's backlinks. | [loootai/looot-skills](https://github.com/loootai/looot-skills) (verbatim) |
 | [`looot-ai-search-visibility`](skills/looot-ai-search-visibility/SKILL.md) | How a brand shows up in AI answers. | [loootai/looot-skills](https://github.com/loootai/looot-skills) (verbatim) |
 
-### Outbound and leads (38)
+### Outbound and lead generation (38)
 
-Cold outreach, sequences, LinkedIn, prospecting, buying signals, inbound triage, ICP scoring, routing, account research and the data layer.
+Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead lists, buying signals, inbound lead triage, ICP scoring, lead routing, account research and the data layer.
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -192,9 +212,9 @@ Cold outreach, sequences, LinkedIn, prospecting, buying signals, inbound triage,
 | [`looot-google-maps-reviews`](skills/looot-google-maps-reviews/SKILL.md) | Read Google Maps reviews. | [loootai/looot-skills](https://github.com/loootai/looot-skills) (verbatim) |
 | [`looot-amazon-product`](skills/looot-amazon-product/SKILL.md) | Read an Amazon product page. | [loootai/looot-skills](https://github.com/loootai/looot-skills) (verbatim) |
 
-### Ads (4)
+### Paid ads (4)
 
-Paid campaigns and creative, with spend changes that a person approves.
+Google, Meta and LinkedIn campaigns, pacing against unit economics and ad creative, with spend changes that a person approves.
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -205,7 +225,7 @@ Paid campaigns and creative, with spend changes that a person approves.
 
 ### CRM and RevOps (17)
 
-Lifecycle, data quality, pipeline, forecast, call prep, follow-up, win-loss, renewals and churn.
+Lifecycle stages, CRM data quality, pipeline review, sales forecasts, call prep, follow-up, enablement, win-loss, battle cards, renewals, churn and lifecycle email.
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -229,7 +249,7 @@ Lifecycle, data quality, pipeline, forecast, call prep, follow-up, win-loss, ren
 
 ### Analytics (5)
 
-Tracking, attribution, experiments and GTM reporting where every number names its source.
+Tracking and UTMs, marketing attribution, A/B tests and growth experiments, and GTM reports where every number names its source.
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -241,7 +261,7 @@ Tracking, attribution, experiments and GTM reporting where every number names it
 
 ### Content (5)
 
-Content strategy, copywriting, social and the brand voice gate.
+Content strategy, copywriting, social media, the brand voice and the claims gate that checks copy against approved proof.
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -253,7 +273,7 @@ Content strategy, copywriting, social and the brand voice gate.
 
 ### Agents and ops (10)
 
-Setup, onboarding, the engine catalog, plays and loops, and the connectors agents run on.
+GTM OS setup and onboarding, the engine catalog, plays and recurring loops, MCP servers and the connectors agents run on.
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -270,35 +290,126 @@ Setup, onboarding, the engine catalog, plays and loops, and the connectors agent
 
 ### Subagents (11)
 
-Claude Code subagents (also installed as Codex custom agents) that run one GTM role on GTM OS. They propose and never approve, quote before they spend, and name the steps only a person may take.
+Claude Code subagents (also installed as Codex custom agents) that each run one GTM role on GTM OS. They propose and never approve, quote before they spend, and name the steps only a person may take.
 
 | Agent | What it does | Area | Source |
 |---|---|---|---|
 | [`gtm-operator`](agents/gtm-operator.md) | Chief of staff for the GTM: engine KPIs, the approval queue, spend against caps and agent health in one brief. Observes and suggests (A1). | Agents and ops | [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) |
 | [`revops-analyst`](agents/revops-analyst.md) | Revenue, pipeline, funnel and attribution answers from the org's own operations; drafts metric definitions for a person to sign. | Analytics | [wshobson/agents](https://github.com/wshobson/agents), [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) |
 | [`deal-reviewer`](agents/deal-reviewer.md) | Deal-by-deal risk review with evidence per flag, buying-committee coverage, and a suggested next step on every deal that needs one. | CRM and RevOps | [HubSpot/hubspot-mcp-plugins](https://github.com/HubSpot/hubspot-mcp-plugins), [HubSpot/agent-cli-skills](https://github.com/HubSpot/agent-cli-skills), [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) |
-| [`sales-researcher`](agents/sales-researcher.md) | Parallel account and contact research from everything the org already knows, one structured block with a source on every line. | Outbound and leads | [HubSpot/hubspot-mcp-plugins](https://github.com/HubSpot/hubspot-mcp-plugins), [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) |
+| [`sales-researcher`](agents/sales-researcher.md) | Parallel account and contact research from everything the org already knows, one structured block with a source on every line. | Outbound and lead generation | [HubSpot/hubspot-mcp-plugins](https://github.com/HubSpot/hubspot-mcp-plugins), [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) |
 | [`content-strategist`](agents/content-strategist.md) | Topic clusters, keyword targets, briefs and a calendar from the org's search data, ICP, brand voice and proof library. | Content | [wshobson/agents](https://github.com/wshobson/agents) |
 | [`seo-refresher`](agents/seo-refresher.md) | Keeps existing pages working: refresh calendar, decay, cannibalization and meta fixes, proposed for approval. | SEO and GEO | [wshobson/agents](https://github.com/wshobson/agents) |
 | [`customer-success-manager`](agents/customer-success-manager.md) | Customer health from evidence, renewals by tier, at-risk accounts and expansion, with tasks and drafts for the account owner. | CRM and RevOps | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents), [HubSpot/hubspot-mcp-plugins](https://github.com/HubSpot/hubspot-mcp-plugins) |
 | [`competitive-analyst`](agents/competitive-analyst.md) | Competitors ranked by how often they appear in the org's deals and calls, and battle cards with a source and date on every claim. | Marketing | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) |
-| [`ads-analyst`](agents/ads-analyst.md) | Paid campaigns read against real revenue and CAC targets, pacing explained, and budget changes proposed for a person to approve. | Ads | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
+| [`ads-analyst`](agents/ads-analyst.md) | Paid campaigns read against real revenue and CAC targets, pacing explained, and budget changes proposed for a person to approve. | Paid ads | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | [`data-steward`](agents/data-steward.md) | Measures and fixes CRM data quality: validate, normalise, backfill, preview every merge and propose it for approval. | CRM and RevOps | [HubSpot/agent-cli-skills](https://github.com/HubSpot/agent-cli-skills) |
 | [`eval-reviewer`](agents/eval-reviewer.md) | Reviews agent and mission runs against fixed safety and quality checks and reports passes, failures and regressions. Read only. | Agents and ops | [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) |
 
 <!-- skills-index:end -->
 
-## Powered by GTM OS
+## Subagents
 
-GTM OS is a self-hosted go-to-market system: one ontology for accounts, people, deals and signals, and engines for scoring, enrichment, signals, outreach, SEO and GEO, paid ads and data quality. Agents work on it through MCP with your definitions and your approval rules. These skills are how an agent knows what good work looks like; GTM OS is where that work runs on real data.
+The <!-- agents-count -->11<!-- /agents-count --> subagents in [`agents/`](agents/) each take on one GTM role: GTM operator, RevOps analyst, deal reviewer, sales researcher, content strategist, SEO refresher, customer success manager, competitive analyst, ads analyst, data steward and eval reviewer. Each is a Claude Code subagent file (name, description, tools, model) adapted from licence-checked sources ([wshobson/agents](https://github.com/wshobson/agents), [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents), HubSpot's plugins and skills, [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) and [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)), with the upstream text kept as excerpts and the source pinned in [upstreams.json](upstreams.json). `gtm init` also writes each one as a Codex custom agent.
 
-- Releases and install: [github.com/ay-automate/gtmos-releases](https://github.com/ay-automate/gtmos-releases)
-- Documentation: [ay-automate.github.io/gtmos-releases](https://ay-automate.github.io/gtmos-releases/)
+With GTM OS connected, a subagent works only through the GTM OS MCP tools, reads the shared [rules](skills/GTMOS-RULES.md), proposes every effect for a person to approve, quotes before anything that spends, and names the operations only a person may run. Without GTM OS it follows the plain method in its last section. They are listed with the skills in [Skills by job](#skills-by-job).
+
+## How it works with GTM OS
+
+On their own, the skills are a playbook your agent follows with the tools you give it. Connected to GTM OS, they become a working system. GTM OS is open-source (AGPL-3.0) and self-hosted: one typed record of your accounts, contacts, deals and signals, engines that act on it (signals, qualification, outreach, performance ads, SEO and GEO, data quality and enrichment), and one governed path for every change.
+
+```
+  You ──▶ Claude Code / Codex ──loads──▶ a GTM OS skill (the method + the shared rules)
+                                   │
+                                   ▼
+                 GTM OS over MCP: gtm_describe · gtm_query · gtm_act
+                                   │
+            reads (Q) ◀────────────┼────────────▶ proposes an effect (E)
+                                   │                      │
+                                   ▼                      ▼
+                     your data, definitions       a person approves in Approvals
+                     and engine results           ──▶ executed and audited
+```
+
+Every adapted skill has two operating sections. *With GTM OS connected* names the definitions to read first (ICP and scoring model, personas, brand voice, money settings, sending lanes), the operations to call in order with their class, and where a person approves. *Without GTM OS* gives a plain path that works with whatever tools you have. [docs/connecting-gtmos.md](docs/connecting-gtmos.md) lists the operations per area.
+
+The guardrails every skill follows when GTM OS is connected ([full rules](skills/GTMOS-RULES.md)):
+
+- **Agents propose, people approve.** A send, a publish, a campaign or budget change, a CRM write-back or a merge is proposed by the agent and approved by a person. An agent never approves its own proposal and never retries a rejected one unchanged.
+- **Dry Mode holds.** New organizations start with Dry Mode on. Every outward path then ends at a draft or a proposal, and the skill says so.
+- **Spend is real.** Paid data is quoted first (`capability.quote`), the price is shown, and the run starts only after a person says yes to that run, inside the org's caps.
+- **Numbers name their source.** Every figure names the operation that produced it. Proof, logos and customer quotes come only from the proof library.
+- **Human-only stays human.** Signing definitions, setting policies, connecting a model provider and reviewing signals are a person's: those operations refuse agent keys.
+
+GTM OS links: [website](https://www.heyarnoux.com/gtmos/) · [documentation](https://ay-automate.github.io/gtmos-releases/) · [releases](https://github.com/ay-automate/gtmos-releases/releases) · [`@gtmos/cli` on npm](https://www.npmjs.com/package/@gtmos/cli)
+
+## FAQ
+
+### What are Claude Code skills?
+
+A Claude Code skill is a folder with a `SKILL.md` file: a name, a description that tells Claude when to use it, and the instructions. Claude loads a skill when a task matches its description, or when you call it by name. Skills follow the open [Agent Skills](https://agentskills.io) format, so the same folder also works in Codex and other agents. GTM OS Skills is a set of <!-- skills-count -->107<!-- /skills-count --> of them for go-to-market work.
+
+### How do I install marketing skills in Claude Code?
+
+Run `/plugin install gtmos-marketing --marketplace ay-automate/gtmos-skills` for the marketing skills only, or `gtmos-all` for every skill and subagent. On a Claude Code older than 2.1.275, run `/plugin marketplace add ay-automate/gtmos-skills` first, then `/plugin install gtmos-marketing@gtmos-skills`. See [Install](#install) for Codex, the `gtm` CLI and a manual copy.
+
+### Do these skills work with Codex?
+
+Yes. Copy the folders in `skills/` into `.agents/skills/` in your repository (or `~/.agents/skills/` for every project), or run `gtm init`, which also writes the subagents as Codex custom agents in `.codex/agents/`.
+
+### Do I need GTM OS to use the skills?
+
+No. Every skill works on its own and has a *Without GTM OS* path. GTM OS adds your real data, your signed definitions, approvals and an audit log.
+
+### Can an AI agent send emails on its own?
+
+Not through GTM OS. A send is a customer-facing effect: the agent drafts and proposes it, and a person approves it before anything goes out. New organizations start with Dry Mode on, so outward actions stop at a draft until an owner turns it off. Without GTM OS, the skills work through the tools you give your agent, so the approval step is whatever those tools enforce.
+
+### What is GEO (generative engine optimization)?
+
+GEO is the work of getting your pages cited in AI answers from ChatGPT, Perplexity, Gemini and Google AI Overviews. [`gtmos-seo-geo`](skills/gtmos-seo-geo/SKILL.md) tracks the prompts your buyers ask and your share of voice in the answers, and [`looot-ai-search-visibility`](skills/looot-ai-search-visibility/SKILL.md) checks how a brand shows up. No skill promises a citation.
+
+### Is it free?
+
+Yes. The skills are MIT-licensed: use them, change them and ship them in your own work, and keep the notices of the adapted skills. GTM OS is open-source and self-hosted. Paid data, model calls and email sending run on your own provider accounts, and GTM OS quotes paid data before it is bought.
+
+### How is this different from a prompt library?
+
+A prompt asks for an output. A skill is a working method: when to use it, which inputs to collect, the steps, the checks and what to do when data is missing. These skills also carry their sources (each adapted skill names its upstream, commit and licence) and an operating contract with GTM OS (the definitions to read, the operations to call and where a person approves). Agents load only a skill's name and description until a task needs it, so a large library costs little context.
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [docs/connecting-gtmos.md](docs/connecting-gtmos.md) | How an agent reaches GTM OS (MCP and CLI), the rules every skill follows, the definitions they read and the operations per area |
+| [skills/GTMOS-RULES.md](skills/GTMOS-RULES.md) | The shared rules every skill and subagent follows when GTM OS is connected |
+| [docs/authoring.md](docs/authoring.md) | How to write a skill: folder and name, frontmatter, the two operating sections, attribution |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Pull request rules, subagents, upstream sources and the monthly refresh, releases |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each release |
+| [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Every upstream source, pinned commit and licence |
+| [llms.txt](llms.txt) | A plain index of this repository for AI agents and answer engines |
+| [GTM OS documentation](https://ay-automate.github.io/gtmos-releases/) | Install GTM OS, connect your tools, run the engines |
 
 ## Contributing
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/authoring.md](docs/authoring.md), then run `node scripts/skills.mjs lint` before you open a pull request.
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/authoring.md](docs/authoring.md), then run `node scripts/skills.mjs build` and `node scripts/skills.mjs lint` before you open a pull request. Report a skill that gives wrong advice or names an operation that does not exist with the [Skill problem](https://github.com/ay-automate/gtmos-skills/issues/new?template=skill-problem.yml) form, and propose a skill with the [New skill](https://github.com/ay-automate/gtmos-skills/issues/new?template=new-skill.yml) form.
+
+## Security
+
+If a skill could lead an agent to leak data, skip an approval or spend money without consent, report it privately. See [SECURITY.md](SECURITY.md).
+
+## Support the project
+
+If GTM OS Skills is useful to you, the simplest help is a star on [GitHub](https://github.com/ay-automate/gtmos-skills): it tells us the work is useful and helps other teams find it. You can also:
+
+- share the repository with a marketing, sales or RevOps team that uses Claude Code or Codex;
+- [open an issue](https://github.com/ay-automate/gtmos-skills/issues/new/choose) when a skill gives wrong or outdated advice;
+- contribute a skill or a fix (see [Contributing](#contributing)).
 
 ## License
 
-MIT for the content written for this repository ([LICENSE](LICENSE)). Adapted and vendored skills keep their upstream licences (MIT or Apache-2.0); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [licenses/](licenses/).
+MIT for the content written for this repository ([LICENSE](LICENSE)). Adapted and vendored skills keep their upstream licences (MIT or Apache-2.0); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [`licenses/`](licenses/). The GTM OS name and logo in [`.github/assets/brand/`](.github/assets/brand/) identify the GTM OS project; please do not use them in a way that suggests endorsement.
+
+<div align="center">
+<sub>Built by <a href="https://www.ayautomate.com">AY Automate</a> for <a href="https://www.heyarnoux.com/gtmos/">GTM OS</a>.</sub>
+</div>

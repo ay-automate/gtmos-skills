@@ -3,7 +3,8 @@
 //
 //   node scripts/skills.mjs lint     check frontmatter, names, catalog, links, notices, content rules (skills and
 //                                    agents), and that the generated files are current
-//   node scripts/skills.mjs build    regenerate the README index, .claude-plugin/marketplace.json and manifest.json
+//   node scripts/skills.mjs build    regenerate the README index and counts, llms.txt, .claude-plugin/marketplace.json
+//                                    and manifest.json
 //   node scripts/skills.mjs upstream <list|check|diff|import|refresh|scan> ...
 //                                    pinned upstream sources (upstreams.json): see scripts/upstream.mjs and CONTRIBUTING.md
 //
@@ -105,11 +106,56 @@ function repoOf(url) {
 
 // ---------- generated files ----------
 
-function renderIndex(catalog) {
-  const out = [];
+/** The anchor GitHub gives a heading: lowercase, punctuation removed (hyphens and underscores kept), each space a hyphen. */
+export function anchorOf(heading) {
+  return heading
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+    .replace(/\s/g, "-");
+}
+
+/** Every heading anchor in a markdown text (fenced code skipped; inline code, emphasis and link targets reduced to their text; repeats get -1, -2). */
+export function headingAnchors(md) {
+  const seen = new Map();
+  const out = new Set();
+  for (const line of md.replace(/```[\s\S]*?```/g, "").split("\n")) {
+    const h = /^#{1,6} +(.+?) *#*$/.exec(line);
+    if (!h) continue;
+    const text = h[1].replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "").replace(/<[^>]+>/g, "");
+    const base = anchorOf(text);
+    const n = seen.get(base) ?? 0;
+    seen.set(base, n + 1);
+    out.add(n ? `${base}-${n}` : base);
+  }
+  return out;
+}
+
+const categoryHeading = (cat, n) => `${cat.label} (${n})`;
+const agentsHeading = (n) => `Subagents (${n})`;
+
+/** One row per category (and the subagents): count, the first skills in catalog order, the plugin that installs it. */
+function renderJumpTable(catalog) {
+  const out = ["| Job | Skills | Start with | Claude Code plugin |", "|---|---|---|---|"];
   for (const cat of catalog.categories) {
     const skills = catalog.skills.filter((s) => s.category === cat.id);
-    out.push(`### ${cat.label} (${skills.length})`, "", `${cat.blurb}`, "", "| Skill | What it does | Source |", "|---|---|---|");
+    const first = skills.slice(0, 3).map((s) => `[\`${s.name}\`](skills/${s.name}/SKILL.md)`);
+    out.push(`| [${cat.label}](#${anchorOf(categoryHeading(cat, skills.length))}) | ${skills.length} | ${first.join(", ")} | \`gtmos-${cat.id}\` |`);
+  }
+  const agents = catalog.agents ?? [];
+  if (agents.length) {
+    const first = agents.slice(0, 3).map((a) => `[\`${a.name}\`](agents/${a.name}.md)`);
+    out.push(`| [Subagents](#${anchorOf(agentsHeading(agents.length))}) | ${agents.length} | ${first.join(", ")} | \`gtmos-subagents\` |`);
+  }
+  out.push("", "`gtmos-all` installs every skill and subagent at once.", "");
+  return out;
+}
+
+function renderIndex(catalog) {
+  const out = renderJumpTable(catalog);
+  for (const cat of catalog.categories) {
+    const skills = catalog.skills.filter((s) => s.category === cat.id);
+    out.push(`### ${categoryHeading(cat, skills.length)}`, "", `${cat.blurb}`, "", "| Skill | What it does | Source |", "|---|---|---|");
     for (const s of skills) {
       const fm = parseFrontmatter(read(join(ROOT, "skills", s.name, "SKILL.md")));
       out.push(`| [\`${s.name}\`](skills/${s.name}/SKILL.md) | ${s.summary} | ${sourceLabel(s, fm)} |`);
@@ -120,9 +166,9 @@ function renderIndex(catalog) {
   if (agents.length) {
     const label = new Map(catalog.categories.map((c) => [c.id, c.label]));
     out.push(
-      `### Subagents (${agents.length})`,
+      `### ${agentsHeading(agents.length)}`,
       "",
-      "Claude Code subagents (also installed as Codex custom agents) that run one GTM role on GTM OS. They propose and never approve, quote before they spend, and name the steps only a person may take.",
+      "Claude Code subagents (also installed as Codex custom agents) that each run one GTM role on GTM OS. They propose and never approve, quote before they spend, and name the steps only a person may take.",
       "",
       "| Agent | What it does | Area | Source |",
       "|---|---|---|---|",
@@ -143,28 +189,35 @@ function sourceLabel(s, fm) {
   return [...new Set(repos)].map((r) => `[${r}](https://github.com/${r})`).join(", ");
 }
 
+// Marketplace `keywords` (a plugin display field) for the two plugins that are not one category.
+const ALL_KEYWORDS = ["agent-skills", "claude-code", "codex", "go-to-market", "gtm", "marketing", "seo", "geo", "cold-email", "lead-generation", "icp-scoring", "paid-ads", "crm", "revops"];
+const SUBAGENT_KEYWORDS = ["subagents", "claude-code", "codex", "revops", "sales", "seo", "customer-success", "go-to-market"];
+
 function renderMarketplace(catalog) {
   const plugins = catalog.categories.map((cat) => ({
     name: `gtmos-${cat.id}`,
     description: `GTM OS Skills: ${cat.label}. ${cat.blurb}`,
     source: "./",
     strict: false,
+    ...(cat.keywords?.length ? { keywords: cat.keywords } : {}),
     skills: catalog.skills.filter((s) => s.category === cat.id).map((s) => `./skills/${s.name}`),
   }));
   const agents = (catalog.agents ?? []).map((a) => `./agents/${a.name}.md`);
   if (agents.length)
     plugins.push({
       name: "gtmos-subagents",
-      description: "GTM OS subagents: GTM operator, RevOps analyst, deal reviewer, sales researcher, content strategist, SEO refresher, customer success manager, competitive analyst, ads analyst, data steward and eval reviewer.",
+      description: "GTM OS Skills: subagents for Claude Code, one GTM role each: GTM operator, RevOps analyst, deal reviewer, sales researcher, content strategist, SEO refresher, customer success manager, competitive analyst, ads analyst, data steward and eval reviewer.",
       source: "./",
       strict: false,
+      keywords: SUBAGENT_KEYWORDS,
       agents,
     });
   plugins.unshift({
     name: "gtmos-all",
-    description: "Every GTM OS skill and subagent: marketing, SEO and GEO, outbound and leads, ads, CRM and RevOps, analytics, content, agents and ops.",
+    description: "Every GTM OS skill and subagent: marketing, SEO and GEO (AI search visibility), cold outbound and lead generation, ICP scoring, paid ads, CRM and RevOps, analytics, content, agents and ops.",
     source: "./",
     strict: false,
+    keywords: ALL_KEYWORDS,
     skills: catalog.skills.map((s) => `./skills/${s.name}`),
     ...(agents.length ? { agents } : {}),
   });
@@ -200,12 +253,60 @@ function renderReadme(catalog, readme) {
   let out = readme.slice(0, a + INDEX_START.length) + "\n\n" + renderIndex(catalog) + "\n\n" + readme.slice(b);
   out = out.replace(/<!-- skills-count -->\d*<!-- \/skills-count -->/g, `<!-- skills-count -->${catalog.skills.length}<!-- /skills-count -->`);
   out = out.replace(/<!-- agents-count -->\d*<!-- \/agents-count -->/g, `<!-- agents-count -->${(catalog.agents ?? []).length}<!-- /agents-count -->`);
+  // The static count badges (shields.io "badge/<label>-<count>-<color>").
+  out = out.replace(/(img\.shields\.io\/badge\/skills-)\d+-/g, `$1${catalog.skills.length}-`);
+  out = out.replace(/(img\.shields\.io\/badge\/subagents-)\d+-/g, `$1${(catalog.agents ?? []).length}-`);
   return out;
+}
+
+const WEBSITE = "https://www.heyarnoux.com/gtmos/";
+const DOCS_SITE = "https://ay-automate.github.io/gtmos-releases/";
+
+/** llms.txt (https://llmstxt.org): what the repository is, how to install it, and one link per doc, skill and subagent. */
+function renderLlms(catalog) {
+  const agents = catalog.agents ?? [];
+  const out = [
+    "# GTM OS Skills",
+    "",
+    `> GTM OS Skills is an open-source (MIT) library of ${catalog.skills.length} agent skills and ${agents.length} subagents for go-to-market work: marketing, SEO and GEO (AI search visibility), cold outbound and lead generation, ICP scoring, paid ads, CRM and RevOps, analytics and content. Each skill is a folder with a SKILL.md file (the Agent Skills format) that works in Claude Code, Codex and other agents that read SKILL.md. Connected to GTM OS, an open-source, self-hosted go-to-market system, the skills run on the organization's own data, and every customer-facing effect is proposed by the agent and approved by a person.`,
+    "",
+    `Version ${catalog.version}. Install in Claude Code: \`/plugin marketplace add ay-automate/gtmos-skills\`, then \`/plugin install gtmos-all@gtmos-skills\`. Codex and other agents: copy the folders in \`skills/\` into \`.agents/skills/\`. With GTM OS: \`npm install -g @gtmos/cli\`, then \`gtm init\`. Every adapted skill has a "With GTM OS connected" section (operations over MCP: \`gtm_describe\`, \`gtm_query\`, \`gtm_act\`) and a "Without GTM OS" section that works with any tools.`,
+    "",
+    "## Docs",
+    "",
+    "- [README](README.md): what GTM OS Skills is, install, the skills by job, subagents and FAQ",
+    "- [How the skills use GTM OS](docs/connecting-gtmos.md): MCP and CLI routes, the rules every skill follows, operations by area",
+    "- [Rules for every skill](skills/GTMOS-RULES.md): Dry Mode, approvals, numbers and proof, spend, and the operations only a person runs",
+    "- [Writing a skill](docs/authoring.md): folder and name, frontmatter, the two operating sections, attribution",
+    "- [Changelog](CHANGELOG.md): what changed in each release",
+    "- [Third-party notices](THIRD-PARTY-NOTICES.md): every upstream source, pinned commit and licence",
+    "",
+  ];
+  for (const cat of catalog.categories) {
+    out.push(`## ${cat.label}`, "", cat.blurb, "");
+    for (const s of catalog.skills.filter((x) => x.category === cat.id)) out.push(`- [${s.name}](skills/${s.name}/SKILL.md): ${s.summary}`);
+    out.push("");
+  }
+  if (agents.length) {
+    out.push("## Subagents", "", "Claude Code subagents (also installed as Codex custom agents), one GTM role each. They propose and never approve.", "");
+    for (const a of agents) out.push(`- [${a.name}](agents/${a.name}.md): ${a.summary}`);
+    out.push("");
+  }
+  out.push(
+    "## GTM OS",
+    "",
+    `- [GTM OS website](${WEBSITE}): the open-source, self-hosted operating system for go-to-market`,
+    `- [GTM OS documentation](${DOCS_SITE}): guides, release notes and runbooks`,
+    "- [The gtm CLI on npm](https://www.npmjs.com/package/@gtmos/cli): `npm install -g @gtmos/cli`",
+    "",
+  );
+  return out.join("\n");
 }
 
 function generated(catalog) {
   return {
     "README.md": renderReadme(catalog, read(join(ROOT, "README.md"))),
+    "llms.txt": renderLlms(catalog),
     ".claude-plugin/marketplace.json": renderMarketplace(catalog),
   };
 }
@@ -345,15 +446,21 @@ function lint() {
     if (!/never approve/i.test(md)) err(where, "say that the agent never approves (propose, never self-approve)");
   }
 
-  // Every markdown file: relative links resolve, and nothing forbidden.
+  // Every markdown file (and llms.txt): relative links and image paths (`src`, `srcset`) resolve, and nothing forbidden.
   const mdFiles = walk(ROOT).filter((p) => p.endsWith(".md") && !rel(p).startsWith(".git/") && !rel(p).startsWith("node_modules/"));
-  for (const p of mdFiles) {
+  const linkFiles = [...mdFiles, join(ROOT, "llms.txt")].filter((p) => existsSync(p));
+  for (const p of linkFiles) {
     const text = read(p);
     const where = rel(p);
     for (const [re, what] of FORBIDDEN) if (re.test(text)) err(where, `contains ${what}`);
     const noCode = text.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
-    for (const m of noCode.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
-      const target = m[1];
+    const targets = [...noCode.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g), ...noCode.matchAll(/\b(?:src|srcset)="([^"\s]+)"/g)].map((m) => m[1]);
+    // In the repository's own docs (not skills or agents, which keep their upstream text), `#anchor` links name a heading.
+    if (!/^(skills|agents)\//.test(where)) {
+      const anchors = headingAnchors(text);
+      for (const target of targets) if (target.startsWith("#") && !anchors.has(decodeURI(target.slice(1)))) err(where, `no heading for the link ${target}`);
+    }
+    for (const target of targets) {
       if (/^(https?:|mailto:|#)/.test(target) || target.startsWith("<")) continue;
       const clean = decodeURI(target.split("#")[0]);
       if (!clean) continue;
@@ -410,6 +517,13 @@ function lint() {
 
   // Notices: every licence file named in a notice exists.
   for (const m of notices.matchAll(/\(licenses\/([^)]+)\)/g)) if (!existsSync(join(ROOT, "licenses", m[1]))) err(NOTICES, `licenses/${m[1]} does not exist`);
+
+  // A line that starts with an HTML comment is an HTML block for GitHub: the rest of the line is shown raw.
+  read(join(ROOT, "README.md"))
+    .split("\n")
+    .forEach((line, i) => {
+      if (/^<!-- (skills|agents)-count -->/.test(line)) err("README.md", `line ${i + 1} starts with a count marker, so GitHub shows the line as raw text: start the line with a word`);
+    });
 
   // Generated files are current.
   const gen = generated(catalog);

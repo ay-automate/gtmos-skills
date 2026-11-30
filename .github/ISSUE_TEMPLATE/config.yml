@@ -3,3 +3,6 @@ contact_links:
   - name: GTM OS documentation
     url: https://ay-automate.github.io/gtmos-releases/
     about: Questions about GTM OS itself (install, engines, operations).
+  - name: Report a security problem
+    url: https://github.com/ay-automate/gtmos-skills/security/advisories/new
+    about: A skill that could make an agent leak data, skip an approval or spend without consent. Report it privately, not in a public issue.

@@ -1,15 +1,15 @@
 {
   "version": "0.6.4",
-  "description": "Agent skills for marketing, SEO and GEO, outbound, leads, ads, CRM and RevOps. They work on their own and run on GTM OS when it is connected.",
+  "description": "Claude Code and Codex agent skills for marketing, SEO and GEO, cold outbound, lead generation, ICP scoring, paid ads, CRM and RevOps. They work on their own, and on GTM OS they run on your real data with a person approving every send.",
   "categories": [
-    { "id": "marketing", "label": "Marketing", "blurb": "Positioning, plans, launches, lead magnets, conversion and customer research." },
-    { "id": "seo", "label": "SEO and GEO", "blurb": "Audits, keywords, content briefs, schema, links and AI-search visibility, run on the SEO and GEO engine." },
-    { "id": "outbound", "label": "Outbound and leads", "blurb": "Cold outreach, sequences, LinkedIn, prospecting, buying signals, inbound triage, ICP scoring, routing, account research and the data layer." },
-    { "id": "ads", "label": "Ads", "blurb": "Paid campaigns and creative, with spend changes that a person approves." },
-    { "id": "crm", "label": "CRM and RevOps", "blurb": "Lifecycle, data quality, pipeline, forecast, call prep, follow-up, win-loss, renewals and churn." },
-    { "id": "analytics", "label": "Analytics", "blurb": "Tracking, attribution, experiments and GTM reporting where every number names its source." },
-    { "id": "content", "label": "Content", "blurb": "Content strategy, copywriting, social and the brand voice gate." },
-    { "id": "agents", "label": "Agents and ops", "blurb": "Setup, onboarding, the engine catalog, plays and loops, and the connectors agents run on." }
+    { "id": "marketing", "label": "Marketing", "blurb": "Positioning, marketing plans, product launches, lead magnets, conversion rate optimization (CRO) and customer research.", "keywords": ["marketing", "positioning", "product-marketing", "launch", "lead-magnets", "cro", "customer-research"] },
+    { "id": "seo", "label": "SEO and GEO", "blurb": "Technical SEO audits, keyword research and clusters, content briefs, schema, backlinks, Search Console and GEO: AI search visibility in ChatGPT, Perplexity, Gemini and Google AI Overviews, run on the SEO and GEO engine.", "keywords": ["seo", "geo", "generative-engine-optimization", "ai-search", "technical-seo", "keyword-research", "search-console", "schema", "backlinks"] },
+    { "id": "outbound", "label": "Outbound and lead generation", "blurb": "Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead lists, buying signals, inbound lead triage, ICP scoring, lead routing, account research and the data layer.", "keywords": ["cold-email", "outbound", "sales-outreach", "linkedin", "prospecting", "lead-generation", "icp-scoring", "buying-signals", "lead-routing", "enrichment"] },
+    { "id": "ads", "label": "Paid ads", "blurb": "Google, Meta and LinkedIn campaigns, pacing against unit economics and ad creative, with spend changes that a person approves.", "keywords": ["paid-ads", "google-ads", "meta-ads", "linkedin-ads", "ad-creative", "ppc"] },
+    { "id": "crm", "label": "CRM and RevOps", "blurb": "Lifecycle stages, CRM data quality, pipeline review, sales forecasts, call prep, follow-up, enablement, win-loss, battle cards, renewals, churn and lifecycle email.", "keywords": ["crm", "revops", "hubspot", "salesforce", "pipeline", "forecast", "lifecycle-email", "churn", "sales"] },
+    { "id": "analytics", "label": "Analytics", "blurb": "Tracking and UTMs, marketing attribution, A/B tests and growth experiments, and GTM reports where every number names its source.", "keywords": ["analytics", "attribution", "ab-testing", "experiments", "ga4", "reporting"] },
+    { "id": "content", "label": "Content", "blurb": "Content strategy, copywriting, social media, the brand voice and the claims gate that checks copy against approved proof.", "keywords": ["content-marketing", "copywriting", "social-media", "brand-voice"] },
+    { "id": "agents", "label": "Agents and ops", "blurb": "GTM OS setup and onboarding, the engine catalog, plays and recurring loops, MCP servers and the connectors agents run on.", "keywords": ["gtm-os", "mcp", "setup", "plays", "connectors", "composio", "slack"] }
   ],
   "skills": [
     { "name": "gtmos-marketing-positioning", "category": "marketing", "origin": "adapted", "summary": "Positioning and the product marketing context every other skill reads; drafts brand voice, personas and segments." },

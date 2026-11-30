@@ -1,6 +1,21 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../.github/assets/brand/lockup-on-dark-640.png">
+  <img src="../.github/assets/brand/lockup-on-light-640.png" alt="GTM OS logo" width="180">
+</picture>
+
 # How the skills use GTM OS
 
-Every skill in this repository works on its own. When [GTM OS](https://ay-automate.github.io/gtmos-releases/) is connected, the same skill runs on your organization's real data, definitions and approval rules instead of on whatever you paste into the chat. This page explains that connection: how an agent reaches GTM OS, the rules every skill follows, and the operations each area uses.
+How an agent reaches GTM OS over MCP or the CLI, the rules every skill follows, and the operations each area uses.
+
+[README](../README.md) · [Rules for every skill](../skills/GTMOS-RULES.md) · [Writing a skill](authoring.md) · [GTM OS documentation](https://ay-automate.github.io/gtmos-releases/)
+
+</div>
+
+---
+
+Every skill in this repository works on its own. When [GTM OS](https://www.heyarnoux.com/gtmos/), the open-source, self-hosted operating system for go-to-market, is connected, the same skill runs on your organization's real data, definitions and approval rules instead of on whatever you paste into the chat. This page explains that connection. The operation names below were checked against the GTM OS operation reference for this release; the live registry (`gtm_describe`) is the authority.
 
 ## Connecting
 
@@ -20,10 +35,10 @@ A skill decides it is connected when `gtm_describe` answers (or `gtm describe` r
 1. **Read the schema before the call.** Run `gtm_describe` on an operation before the first call in a session. Operation names in these skills are checked against the current GTM OS release, but the live registry wins if it differs.
 2. **Definitions before questions.** The org's signed definitions already hold the ICP, personas, brand voice, money settings and more. A skill reads them first and asks the user only for what is missing.
 3. **Classes tell you what happens.** Q reads. D writes data. T moves a stage. E is a customer-facing effect (a send, a publish, a campaign change, a CRM write-back, a merge): the call **proposes**, and a different human approves it under *Needs a human*. M changes configuration and is usually human-only. An agent never approves its own proposal.
-4. **Dry mode holds.** Read `policy.get_dry_mode` and `policy.engine_modes.get` first. In dry mode every E path ends at a draft or a proposal; the skill says so and stops there. AI calls (the org's model) are held too while Dry Mode is on, unless an owner or admin released the AI hold; embeddings and search indexing are outside the hold.
+4. **Dry Mode holds.** Read `policy.get_dry_mode` and `policy.engine_modes.get` first. New organizations start with Dry Mode on. In Dry Mode every E path ends at a draft or a proposal; the skill says so and stops there. AI calls (the org's model) are held too while Dry Mode is on, unless an owner or admin released the AI hold; embeddings and search indexing are outside the hold.
 5. **No invented data.** Numbers come from an operation result, quoted with the operation that produced it. When a KPI has too little data, say "not enough data yet" and why. Proof, logos, metrics and customer quotes come from the proof library only (`proof.list`). Customer words come from `voice.customer_language.list`. Anything else is labelled as a hypothesis.
 6. **Brand gate before anything leaves.** Run copy through `brand.check_text` before proposing a send or a publish. A violating draft is blocked at send time anyway.
-7. **Spend is real.** Quote before buying data (`capability.quote`, or `estimate: true` on enrichment) and stay inside the org's caps (`policy.guardrails.get`).
+7. **Spend is real.** Quote before buying data (`capability.quote`, or `estimate: true` on enrichment), show the price, run only after the person's yes for that exact run and pass the quoted amount as the cap; stay inside the org's caps (`policy.guardrails.get`). Operations that spend inside their own call are listed in rule 8 of [GTMOS-RULES.md](../skills/GTMOS-RULES.md), and skills mark each use *spends inline*.
 8. **Say why.** A `gtm_act` that proposes takes an optional `justification` (why now, in your own words, at least 10 characters that are not spaces). Where the instance enforces it (`GTMOS_JUSTIFICATION_ENFORCE` on; off by default as of 0.3.1) it is required for agent proposals at tier T2 and above, and a proposal without it is refused; otherwise it is recorded and the approver sees that no reason was given. Send one every time. Name the evidence and the effect; never write a reason you cannot back.
 9. **Probe first.** Start a session with `harness.status`. If the instance does not know an operation a skill names, skip that part, say why and never invent a replacement.
 
