@@ -27,7 +27,7 @@ No supported end-user Nango connect flow is established by the current coverage 
 
 Nango provider scopes are configured per integration in Nango, but this GTM OS package does not currently register a live backend. No GTM OS scope set is declared; do not fabricate one or request credentials for this path.
 
-Use the console Connections/settings page for the provider when present. For CLI setup, inspect
+Use the provider's place in the console when present: Integrations > Apps for apps, Integrations > Agents for model keys, Integrations > Other for key cards and MCP servers, or Settings > Connected accounts for a Google or Microsoft sign-in. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess
 flags or paste credentials into command history. Restart/reload the configured instance only
 through its documented operator workflow.

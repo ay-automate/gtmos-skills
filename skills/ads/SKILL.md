@@ -23,11 +23,11 @@ the registry for the current organization is authoritative if it differs from th
 
 ## Connect it
 
-For Google Ads configure `GOOGLE_ADS_ACCESS_TOKEN`, `GOOGLE_ADS_CUSTOMER_ID`, and `GOOGLE_ADS_DEVELOPER_TOKEN` as shown in `.env.example`, or use an org connection. For Meta configure `META_ADS_ACCESS_TOKEN`. Bind the correct ad account in console Connections.
+For Google Ads configure `GOOGLE_ADS_ACCESS_TOKEN`, `GOOGLE_ADS_CUSTOMER_ID`, and `GOOGLE_ADS_DEVELOPER_TOKEN` as shown in `.env.example`, or use an org connection. For Meta configure `META_ADS_ACCESS_TOKEN`. Bind the correct ad account: Google Ads through a Google sign-in on Settings > Connected accounts (Google Ads) or the `googleads` app on Integrations > Apps, with the customer id set by `connections.set_provider_setting` (`google_ads` `customer_id`); Meta Ads through its key or the `metaads` app on Integrations > Apps.
 
 Grant the provider's account-level ads read/manage permission only as needed. Google Ads requires its developer token plus OAuth access; Meta uses an access token. The connection flow is authoritative for the exact grant; do not broaden account access.
 
-Use the console Connections/settings page for the provider when present. For CLI setup, inspect
+Use the provider's place in the console when present: Integrations > Apps for apps, Integrations > Agents for model keys, Integrations > Other for key cards and MCP servers, or Settings > Connected accounts for a Google or Microsoft sign-in. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess
 flags or paste credentials into command history. Restart/reload the configured instance only
 through its documented operator workflow.

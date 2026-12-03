@@ -23,11 +23,11 @@ the registry for the current organization is authoritative if it differs from th
 
 ## Connect it
 
-Connect an org-scoped Salesforce credential and instance URL through console Connections or the CLI's documented connect flow. The adapter targets `*.salesforce.com`. No Salesforce platform key is defined in `.env.example`; keep the bearer credential sealed.
+Connect Salesforce as the `salesforce` app on Integrations > Apps, or an org-scoped Salesforce credential and instance URL through the CLI's documented connect flow. The adapter targets `*.salesforce.com`. No Salesforce platform key is defined in `.env.example`; keep the bearer credential sealed.
 
 Use the OAuth scopes required by the configured Salesforce connected app and shown in its connection flow. The connector manifest does not publish an exact scope list; do not assume a broad `full` grant is required.
 
-Use the console Connections/settings page for the provider when present. For CLI setup, inspect
+Use the provider's place in the console when present: Integrations > Apps for apps, Integrations > Agents for model keys, Integrations > Other for key cards and MCP servers, or Settings > Connected accounts for a Google or Microsoft sign-in. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess
 flags or paste credentials into command history. Restart/reload the configured instance only
 through its documented operator workflow.

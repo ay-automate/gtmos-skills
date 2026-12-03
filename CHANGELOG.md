@@ -7,6 +7,12 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 Console locations, as GTM OS main names them:
 
 - `gtmos-onboarding` sends the user to the items of the console's Setup rail (Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch) instead of the old screen names, and maps its seven runbook screens to the eight rail items. `composio` names Setup's Connect your data step.
+- `gtmos-setup` sends the model key to Setup > Connect your AI or Integrations > Agents and names the eight-step Setup rail.
+- The connector skills say where each provider connects now that the Connections page only redirects: Integrations > Apps, Agents or Other, or a Google or Microsoft sign-in on Settings > Connected accounts (`hubspot`, `salesforce`, `cal-com`, `gmail`, `google-calendar`, `ga4`, `gsc`, `ads`, `resend`, `webform`, `nango`, `output-docgen`, `slack`, `model-providers`, `unipile`); `gtmos-mcp` places MCP servers under Integrations > Other. All are rendered by the CLI.
+
+Unipile v1 and v2 (GTM OS 0.3.3, PR #225):
+
+- `unipile` says how to connect each version on the Unipile card (Integrations > Other): v2 takes an Account API key only (no DSN, an optional `acc_` account id), v1 the API key and the DSN, and a key from one does not work on the other. A connection saved before v2 support is v1. An organization may keep a v1 and a v2 connection while it moves; reply capture reads each seat through the connection of its newest send, never through the other version. Its errors cover a key from the other version, a DSN given to v2, a v1 account id on v2, the v2 rate limit and LinkedIn post reads, which are not on v2 yet. The docs link is Unipile's developer documentation. `gtmos-setup` step 6 names both versions. Both are rendered by the CLI.
 
 Who approves, and who runs an approved change (GTM OS 0.3.3):
 

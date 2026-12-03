@@ -11,7 +11,7 @@ Use when a GTM workflow needs LinkedIn profile, inbox, connection, or outreach c
 
 ## What GTM OS uses it for
 
-Messaging add-on (Unipile): LinkedIn invites and messages today; more channels are planned. A LinkedIn app connection cannot send invites or messages. LinkedIn channel adapter for profile/inbox/first-degree reads, connection requests, messages, and weekly connection refresh.
+Messaging add-on (Unipile): LinkedIn invites and messages today; more channels are planned. A LinkedIn app connection cannot send invites or messages. LinkedIn channel adapter for profile/inbox/first-degree reads, connection requests, messages, and weekly connection refresh. Unipile v1 and v2 are both supported.
 
 Capabilities and operation names are listed below as they appear in the connector package and
 coverage map. Discover the live input and output schema with `gtm describe` before invocation;
@@ -23,11 +23,11 @@ the registry for the current organization is authoritative if it differs from th
 
 ## Connect it
 
-Configure the per-org Unipile connection with API key, DSN/base host, and connected LinkedIn account ID. `.env.example` names `UNIPILE_API_KEY` and `UNIPILE_DSN` for platform configuration; both unset means fixtures. Use the console Connections flow to bind a customer account.
+Connect it on the Unipile card (Integrations > Other) and choose the version first. Unipile v2 (API key only): an Account API key from the v2 dashboard, a scoped one is best, never a Service Key; there is no DSN; the optional LinkedIn account id starts with `acc_`. Unipile v1 (API key and DSN): the API key, the DSN and the optional LinkedIn account id. The two versions are separate environments with separate sign-ups, logins and keys: a key from one does not work on the other. A connection saved before v2 support has no version and is v1. An organization may keep a v1 and a v2 connection while it moves: each LinkedIn send records the connection it went through, and reply capture reads each seat through the connection of its newest send (the default one if that connection was removed), never through the other version. On the instance, `.env.example` names `UNIPILE_API_KEY` and `UNIPILE_DSN`: the key alone means v2, the key with a DSN means v1, both unset means fixtures.
 
 Unipile connection authorization is account-based; use the exact permissions shown by the Unipile account connection flow. The GTM OS connector declares the required API host and account binding, not an OAuth scope string. Do not request unrelated account access.
 
-Use the console Connections/settings page for the provider when present. For CLI setup, inspect
+Use the provider's place in the console when present: Integrations > Apps for apps, Integrations > Agents for model keys, Integrations > Other for key cards and MCP servers, or Settings > Connected accounts for a Google or Microsoft sign-in. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess
 flags or paste credentials into command history. Restart/reload the configured instance only
 through its documented operator workflow.
@@ -54,7 +54,11 @@ LinkedIn sends are high-risk and OFF by default: every LinkedIn send is refused 
 ## Common errors and recovery
 
 - Fixture response: credentials or connected account are absent; don't mistake it for live data.
-- 401: verify API key and DSN host.
+- Key rejected (401): a key from the other Unipile version, or a Service Key on v2. On v1 also check the DSN.
+- "Unipile v2 has no DSN": a v2 connection was given a DSN. Remove it, or choose Unipile v1.
+- Account id refused on v2: v2 ids start with `acc_`. Accounts copied from v1 to v2 get new ids, so copy the new id from the v2 dashboard into the connection and into each LinkedIn lane's seat; a seat that still holds a v1 id is refused when it is used.
+- Rate limited (429) on v2: wait the time Unipile gives (`retry-after`) before the next read; a send is never retried blindly.
+- LinkedIn post reads on v2: not available yet. Use a Unipile v1 connection for post engagement.
 - Account not found: reconnect the LinkedIn account and verify its account ID.
 - Send disabled/rejected: keep the safety default; do not enable or retry without explicit human authorization.
 
@@ -76,6 +80,6 @@ LinkedIn sends are high-risk and OFF by default: every LinkedIn send is refused 
 
 ## Official vendor documentation
 
-https://docs.unipile.com/
+https://developer.unipile.com/
 
 GTM OS reference: `docs/gtmos/reference/connections.md` (installed by `gtm init`) and the live `gtm describe` schema.

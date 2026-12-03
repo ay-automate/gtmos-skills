@@ -22,11 +22,11 @@ the registry for the current organization is authoritative if it differs from th
 
 ## Connect it
 
-Connect Google Calendar in console Connections; connector can fall back to the Gmail Google grant. `.env.example` Google client ID/secret configure the OAuth application. Google or Microsoft sign-in to GTM OS authenticates a GTM OS user and is separate from the calendar data grant. A missing live grant can leave the adapter on fixtures.
+Connect Google Calendar with a Google sign-in on Settings > Connected accounts (Calendar, Book meetings) or as the `googlecalendar` app on Integrations > Apps; connector can fall back to the Gmail Google grant. `.env.example` Google client ID/secret configure the OAuth application. Google or Microsoft sign-in to GTM OS authenticates a GTM OS user and is separate from the calendar data grant. A missing live grant can leave the adapter on fixtures.
 
 Use the calendar read scopes presented by GTM OS's Google OAuth flow. Calendar auto-logging should use the least-privilege event access supported by the connector; inspect the installed scope declaration and consent screen rather than inventing a scope.
 
-Use the console Connections/settings page for the provider when present. For CLI setup, inspect
+Use the provider's place in the console when present: Integrations > Apps for apps, Integrations > Agents for model keys, Integrations > Other for key cards and MCP servers, or Settings > Connected accounts for a Google or Microsoft sign-in. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess
 flags or paste credentials into command history. Restart/reload the configured instance only
 through its documented operator workflow.

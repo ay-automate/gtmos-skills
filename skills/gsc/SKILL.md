@@ -23,11 +23,11 @@ the registry for the current organization is authoritative if it differs from th
 
 ## Connect it
 
-Connect Search Console with a site URL/property and OAuth access token. `.env.example` lists `GSC_ACCESS_TOKEN` and `GSC_SITE_URL`; production should use the org connection. Select the exact verified site property in console Connections.
+Connect Search Console with a site URL/property and OAuth access token. `.env.example` lists `GSC_ACCESS_TOKEN` and `GSC_SITE_URL`; production should use the org connection. Select the exact verified site property on the SEO & GEO engine's visibility panel (Search Console property) or with `connections.set_provider_setting` (`gsc` `site_url`).
 
 Use the Search Console authorization scope shown by the configured OAuth flow, limited to the selected verified property. The package manifest does not publish a literal scope list; do not invent one.
 
-Use the console Connections/settings page for the provider when present. For CLI setup, inspect
+Use the provider's place in the console when present: Integrations > Apps for apps, Integrations > Agents for model keys, Integrations > Other for key cards and MCP servers, or Settings > Connected accounts for a Google or Microsoft sign-in. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess
 flags or paste credentials into command history. Restart/reload the configured instance only
 through its documented operator workflow.

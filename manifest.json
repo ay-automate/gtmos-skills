@@ -177,13 +177,13 @@
     },
     {
       "path": "skills/ads/SKILL.md",
-      "sha256": "e5ded9ae620848d773b446a5f008c79e48488a67d26461fc6ca80b6a9e438ca4",
-      "bytes": 4591
+      "sha256": "cb19a3e2d925f8ff3cc9152267a760c5d56646e6d2bc061f6a627732c146d3ae",
+      "bytes": 5029
     },
     {
       "path": "skills/cal-com/SKILL.md",
-      "sha256": "1867c56a91636ccbbb39eea458f6a20634c5be7d4f9ca1fa602b6c18ea1b2ffb",
-      "bytes": 4615
+      "sha256": "6598a383da954c38af6188167d2608057923e8830b97ef56f9e0394a50fc76be",
+      "bytes": 4795
     },
     {
       "path": "skills/composio/SKILL.md",
@@ -192,23 +192,23 @@
     },
     {
       "path": "skills/ga4/SKILL.md",
-      "sha256": "d58418af34202764ef864319a8b33c205f933ec7bed0bf232b9a72e2b25d5b14",
-      "bytes": 4384
+      "sha256": "7bc14459143921d30b1cd2c99fcbb0bd951993c2d47c16a51dee3fdb26bbe1a1",
+      "bytes": 4722
     },
     {
       "path": "skills/gmail/SKILL.md",
-      "sha256": "92d8c300b3c759bb78586cfe3e215d9b001664ceb09e246249a7df9a850324e6",
-      "bytes": 5128
+      "sha256": "63121fd1660a1df4b49c83101a7296d4d50e5a0df771e638401f0585cd43ebfc",
+      "bytes": 5376
     },
     {
       "path": "skills/google-calendar/SKILL.md",
-      "sha256": "2c4c690568d0ddfd3a498ce4aded5e673c363e688028e310d27f0cf0f9476352",
-      "bytes": 4493
+      "sha256": "6db5a572fb5689b372629845f7bef063a267a57d5b784caa06771845a5bf7cc0",
+      "bytes": 4774
     },
     {
       "path": "skills/gsc/SKILL.md",
-      "sha256": "bf865890b9c09b121cdbeb035c98b76c2d456cc085c7236d189183c44db22ded",
-      "bytes": 4315
+      "sha256": "f395f6ba180c97fae5614c386759f3823da6e5ff41eeb8700c1bd0129c4c7c34",
+      "bytes": 4592
     },
     {
       "path": "skills/gtmos-ads-campaigns/SKILL.md",
@@ -967,8 +967,8 @@
     },
     {
       "path": "skills/gtmos-mcp/SKILL.md",
-      "sha256": "02fb2cc0b20988a337fbc93484f24b23c289e4df2224e88ca20f7cc1daa05f36",
-      "bytes": 6549
+      "sha256": "10a358da6e5d2f0d77a0373bbe46ec1b029c63a04e0aebbe449f9033e0b94e2c",
+      "bytes": 6700
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
@@ -1782,8 +1782,8 @@
     },
     {
       "path": "skills/gtmos-setup/SKILL.md",
-      "sha256": "6ecded6fb1b6353fd134c43043368484004e7504c6f6b694890bb202cbe33c0b",
-      "bytes": 26398
+      "sha256": "b6d0a8475f86c9507c39d258357b24e090c173649ad00c0debf00537bbb162e7",
+      "bytes": 26460
     },
     {
       "path": "skills/gtmos-signals-account-digest/SKILL.md",
@@ -1812,8 +1812,8 @@
     },
     {
       "path": "skills/hubspot/SKILL.md",
-      "sha256": "df694d97a1f675d781981e7985af5b37e5c1419b51a5e39ef245c38c600c201b",
-      "bytes": 5052
+      "sha256": "f1b524d9dfc8edfb5dcb23d7f481bd56904ab9daea90d490331cd90dcc61a40b",
+      "bytes": 5257
     },
     {
       "path": "skills/looot-ai-search-visibility/SKILL.md",
@@ -1927,43 +1927,43 @@
     },
     {
       "path": "skills/model-providers/SKILL.md",
-      "sha256": "5eeecbb3094cc4620a05c3f1a9125eef85822aa16c91d563111ff786c6fb6412",
-      "bytes": 5795
+      "sha256": "d6d64f985702596cd5a37c5e30e9951d55ecb58ed572199de6193797d6e334bb",
+      "bytes": 5964
     },
     {
       "path": "skills/nango/SKILL.md",
-      "sha256": "b8b8798dcc3a8c6bd70ef826fa58497c0dfe0ff9cafbff9a252c6ba6fa2721dc",
-      "bytes": 4438
+      "sha256": "fe0af7c628629e690eb40f59ac0aeea39fbfdef66f90180d8bfce1d715e6ff35",
+      "bytes": 4607
     },
     {
       "path": "skills/output-docgen/SKILL.md",
-      "sha256": "306741bc47fc26d8a47b17c1ec97400643d918c7500b1eaa80fc7419ced9bab6",
-      "bytes": 4370
+      "sha256": "ebbb126be19215864c545e0c3558bc5faf5cb08f80269bdbe77e73948119660c",
+      "bytes": 4539
     },
     {
       "path": "skills/resend/SKILL.md",
-      "sha256": "ca124e6a6fb35c0693b0031f8a83983a89cfb0a7f421e97a53cf2ad7be8cef7b",
-      "bytes": 4422
+      "sha256": "2d7e59c3eeb21b23fd68ca6748b511874bc27275b10f640e26ab28a68aebb611",
+      "bytes": 4591
     },
     {
       "path": "skills/salesforce/SKILL.md",
-      "sha256": "3b410aece5acd6851bff736b67b8d2a03420233957bf642b30da38f4f9580285",
-      "bytes": 4565
+      "sha256": "378ea0d508cbdf4290c93f29f0ef76e1cf9e36d55c4a1fbd9039fdab201ce223",
+      "bytes": 4773
     },
     {
       "path": "skills/slack/SKILL.md",
-      "sha256": "e15074e1fed00f1acd96ea09db0f151b7e673127cc554f71737bf3b76342683c",
-      "bytes": 4982
+      "sha256": "a5645d985207aad734620c13cb100b1578acfeb2f4a4fed469a90856229854f8",
+      "bytes": 5151
     },
     {
       "path": "skills/unipile/SKILL.md",
-      "sha256": "3b4af7bf9023e47eebdec61b54ba0b86eea90fed8c5c59cfeecdb3c6c78af401",
-      "bytes": 5548
+      "sha256": "1a6d85dfafa56e3f17c541e5e93c8db83a8225884aac2c7ee120df347f0f6225",
+      "bytes": 7111
     },
     {
       "path": "skills/webform/SKILL.md",
-      "sha256": "5b05d4267dcddf7bd0f48f8b9bf6709b1220bb2612568e928729c334208fa938",
-      "bytes": 4388
+      "sha256": "a5514d578dc53f8349cb29ecccd721853137661132882b5b5f1fa414831577da",
+      "bytes": 4557
     }
   ]
 }

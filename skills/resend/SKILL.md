@@ -26,7 +26,7 @@ Set `RESEND_API_KEY` and `RESEND_FROM_ADDRESS` in the server environment as docu
 
 Resend API keys are permissioned credentials rather than OAuth scopes in this adapter. Create the least-privilege key supported by the Resend account and keep it server-side; do not place it in a generated harness folder.
 
-Use the console Connections/settings page for the provider when present. For CLI setup, inspect
+Use the provider's place in the console when present: Integrations > Apps for apps, Integrations > Agents for model keys, Integrations > Other for key cards and MCP servers, or Settings > Connected accounts for a Google or Microsoft sign-in. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess
 flags or paste credentials into command history. Restart/reload the configured instance only
 through its documented operator workflow.

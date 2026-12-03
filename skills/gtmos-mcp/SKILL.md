@@ -1,13 +1,13 @@
 ---
 name: gtmos-mcp
-description: Use when the GTM engineer wants GTM OS to use tools from an MCP (Model Context Protocol) server -- the organization's own servers, added per org in Integrations > Connections > MCP servers (mcp_servers.*), with no restart.
+description: Use when the GTM engineer wants GTM OS to use tools from an MCP (Model Context Protocol) server -- the organization's own servers, added per org in Integrations > Other > MCP servers (mcp_servers.*), with no restart.
 ---
 
 # gtmos-mcp with GTM OS
 
 ## When to use this skill
 
-Use when the GTM engineer wants GTM OS to use tools from an MCP (Model Context Protocol) server -- the organization's own servers, added per org in Integrations > Connections > MCP servers (mcp_servers.*), with no restart.
+Use when the GTM engineer wants GTM OS to use tools from an MCP (Model Context Protocol) server -- the organization's own servers, added per org in Integrations > Other > MCP servers (mcp_servers.*), with no restart.
 
 ## What GTM OS uses it for
 
@@ -25,11 +25,11 @@ the registry for the current organization is authoritative if it differs from th
 
 ## Connect it
 
-Console: Integrations > Connections > **MCP servers** -> name + URL (`https://.../mcp`) + optional auth header (e.g. `Authorization: Bearer ...` or `x-api-key: ...`) -> **Add and test** -> mark each tool Read or Write. Agent: `gtm_act mcp_servers.add` then `mcp_servers.test` -- an agent key may add, test and remove a server (never with `toolEffects`), but only a person signed in as owner/admin declares each tool read or write (`mcp_servers.set_tool_effects` is human only), so hand that step over. Then publish a binding, e.g. `{capability: "notes.search", backend: "mcp", opId: "mcp:notes:search_notes", maxUnitCostUsd: 0.01}`. No env change, no restart.
+Console: Integrations > Other > **MCP servers** -> name + URL (`https://.../mcp`) + optional auth header (e.g. `Authorization: Bearer ...` or `x-api-key: ...`) -> **Add and test** -> mark each tool Read or Write. Agent: `gtm_act mcp_servers.add` then `mcp_servers.test` -- an agent key may add, test and remove a server (never with `toolEffects`), but only a person signed in as owner/admin declares each tool read or write (`mcp_servers.set_tool_effects` is human only), so hand that step over. Then publish a binding, e.g. `{capability: "notes.search", backend: "mcp", opId: "mcp:notes:search_notes", maxUnitCostUsd: 0.01}`. No env change, no restart.
 
 The server's own auth (a bearer token or API-key header) is whatever that server requires; GTM OS seals it per org and sends it on every request. Put credentials in the auth header, never in the URL (`user:pass@` is refused; query values are redacted in every listing). Cloud metadata hosts are refused.
 
-Use the console Connections/settings page for the provider when present. For CLI setup, inspect
+Use the provider's place in the console when present: Integrations > Apps for apps, Integrations > Agents for model keys, Integrations > Other for key cards and MCP servers, or Settings > Connected accounts for a Google or Microsoft sign-in. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess
 flags or paste credentials into command history. Restart/reload the configured instance only
 through its documented operator workflow.

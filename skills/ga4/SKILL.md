@@ -23,11 +23,11 @@ the registry for the current organization is authoritative if it differs from th
 
 ## Connect it
 
-Connect the Google Analytics account/property in console Connections using the `google_analytics` provider. The connector expects the Analytics Data API host. `.env.example` does not list a GA4 platform token; use the org-scoped connection.
+Connect Google Analytics with a Google sign-in on Settings > Connected accounts (Google Analytics (GA4), then Use for org) or as the `google_analytics` app on Integrations > Apps, and set the property with `connections.set_provider_setting` (`google_analytics` `property_id`). The connector expects the Analytics Data API host. `.env.example` does not list a GA4 platform token; use the org-scoped connection.
 
 Use the Analytics read scope requested by the installed auth flow and grant access only to the intended GA4 property. Confirm the selected property ID via the connection page; the package manifest does not define an OAuth scope list.
 
-Use the console Connections/settings page for the provider when present. For CLI setup, inspect
+Use the provider's place in the console when present: Integrations > Apps for apps, Integrations > Agents for model keys, Integrations > Other for key cards and MCP servers, or Settings > Connected accounts for a Google or Microsoft sign-in. For CLI setup, inspect
 `gtm connect --help` and use the provider name supported by the installed CLI; do not guess
 flags or paste credentials into command history. Restart/reload the configured instance only
 through its documented operator workflow.

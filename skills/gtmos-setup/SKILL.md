@@ -119,7 +119,7 @@ node -e "const n=require('net');for(const p of [3000,3001,3004,5432])n.createSer
 > 7. Provider keys: which do you have ready -- the AI model key first (Anthropic or OpenRouter;
 >    OpenAI or Gemini also work), then looot, Resend? "The AI model key is the first setup step:
 >    every recommender, monitor and classifier is an AI agent. Have it at hand: right after the install
->    you paste it in the console (Setup > AI model, or the Connections page), where it is live at once --
+>    you paste it in the console (Setup > Connect your AI, or Integrations > Agents), where it is live at once --
 >    no restart. No model key? Your own agent connected over MCP can do the AI work instead."
 >
 > For **use existing** ask instead: the owner email of that instance, the organization id
@@ -251,8 +251,8 @@ as Connections (stored per org, live at once, no container restart) -- never by 
 1. **AI model (the first setup step, do it before anything else):** every recommender, monitor and
    classifier in GTM OS is an AI agent, so the model key comes first. Anthropic and OpenRouter are the
    recommended providers (`anthropic`, `openrouter`); OpenAI (`openai`) and Gemini (`gemini`) are optional.
-   The user connects it in the console AI model screen (Setup > AI model, `<console>/org/<org id>/onboarding?step=model`:
-   paste the key, press Test and save, set the monthly spend cap) or on the Connections page; `model.connect`
+   The user connects it in the console (Setup > Connect your AI, `<console>/org/<org id>/onboarding?step=model`:
+   paste the key, press Test and save, set the monthly spend cap) or on Integrations > Agents; `model.connect`
    and `model.budget.set` are the person's, never yours, and you never see or store the key. Read `model.status`
    afterwards. With no model key, the user's own agent connected over MCP can do the same work:
    `model.status` then reports `aiAvailable` with reason `agent_only`, and recommendations come from
@@ -338,7 +338,7 @@ minute, one check per connection every 30 seconds, 100 a day per organization, o
    > re-check before go-live.
 
 6. **Messaging add-on (Unipile)** -- optional. Today it sends LinkedIn invites and messages; more channels are planned. Ask whether they want LinkedIn steps; if yes they add it on
-   the Unipile card of the Connections page (API key + DSN).
+   the Unipile card (Integrations > Other): Unipile v2 takes an Account API key only (no DSN), Unipile v1 the API key and the DSN.
 
 Finish with `instance.readiness` (or `gtm doctor`): show the "Required connections" that are still
 not live and what each needs.
@@ -389,7 +389,7 @@ human-only; in a team never by the person you act for).
 Summarise: instance URL + console, org, the agent key name (never the key), what is live, what is
 still missing -- and every Open item in `.claude/memory/setup-status.md` with its fix and owner.
 
-Then the organization's own setup (the six-screen wizard the console shows under Setup): read
+Then the organization's own setup (the eight-step Setup rail the console shows): read
 `onboarding.get` (where the org is: `session.currentStep`, `progress`). If it is not completed,
 follow the `gtmos-onboarding` skill screen by screen (company and motion with `onboarding.suggest`,
 data with `onboarding.signal_coverage` and `onboarding.request_access`, definitions, rules and
