@@ -474,8 +474,10 @@ The build steps, in run order:
    why (role, scopes); a summary sentence without evidence is never shown.
 3. Going live: `onboarding.launch.preview` says per definition what Launch would sign / promote and
    per engine what the approved autonomy card allows. Launch (`onboarding.launch`) is human-only: show
-   the preview and ask the user to click Launch in Setup > Build and launch (signing is four-eyes: the
-   signer is never the proposer; each promotion is approved by a teammate). Outside Launch you may
+   the preview and ask the user to click Launch in Setup > Build and launch (signing is four-eyes
+   under the default policy: a teammate other than the proposer signs and approves each promotion; under
+   `self_approval_allowed` an owner or admin signed in as themselves may sign and approve their own).
+   Outside Launch you may
    propose `env.promote` (rule 7). The preview's `warnings` never block launch: say them ("No approved
    proof: drafts will make no claims.").
 4. `completeStep` `plan`, then `launch`. Then summarise: what is live, what waits for whom
@@ -543,7 +545,7 @@ screen and the button, and record it as an Open item.
 | `policy.set_autonomy_scope` | Prepare the autonomy card; the user approves it in Setup > Rules and people. |
 | `roles.upsert` | Describe the profile the user wants (base role, denied operations, KPIs, actions: it only narrows); an owner / admin creates it in Settings > Members. |
 | `roles.assign` | Save the seats with onboarding.seats.set (its roles.errors is expected); an owner / admin saves them again in Setup > Rules and people, or assigns the profile in Settings > Members (never the sole owner as Operator or Exec: LAST_OWNER_NARROWING). |
-| `definition.sign_many` | List what waits to be signed (config.promotion_status, onboarding.launch.preview); a human other than the proposer signs it. |
+| `definition.sign_many` | List what waits to be signed (config.promotion_status, onboarding.launch.preview); under the default policy a human other than the proposer signs it; under self_approval_allowed an owner or admin signed in as themselves may sign their own. |
 | `proof.propose_activation` | Prepare the draft proof (proof.extract_from_document / proof.update) and tell the user to propose activation in Settings > Proof library; a different person approves it. |
 | `voice.customer_language.approve` | Mine the phrases (voice.customer_language.mine) and tell the user to review them in Settings > Proof library > Customer language. |
 | `onboarding.launch` | Read onboarding.launch.preview and tell the user exactly what Launch will sign, promote and turn live; they click Launch in Setup > Build and launch. |

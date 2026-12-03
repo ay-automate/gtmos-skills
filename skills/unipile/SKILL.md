@@ -11,7 +11,7 @@ Use when a GTM workflow needs LinkedIn profile, inbox, connection, or outreach c
 
 ## What GTM OS uses it for
 
-Messaging add-on (Unipile): LinkedIn invites and messages today; more channels are planned. A LinkedIn app connection cannot send invites or messages. LinkedIn channel adapter for profile/inbox/first-degree reads, connection requests, messages, and weekly connection refresh. Unipile v1 and v2 are both supported.
+Messaging add-on (Unipile): LinkedIn invites and messages today; more channels are planned. A LinkedIn app connection cannot send invites or messages. LinkedIn channel adapter for profile/inbox/first-degree reads, connection requests, messages, and weekly connection refresh. Unipile v1 works as before; Unipile v2 is supported but not yet verified on a live account.
 
 Capabilities and operation names are listed below as they appear in the connector package and
 coverage map. Discover the live input and output schema with `gtm describe` before invocation;

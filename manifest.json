@@ -972,8 +972,8 @@
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
-      "sha256": "b7a7407266480d7d1ab905c879279d44cc78df5d0b7cd1a3f3c7db5b368593b6",
-      "bytes": 64127
+      "sha256": "890b81dca1e673877efa7e95e8ffcfa50abac232c9c1e5c484a082da16ca60d4",
+      "bytes": 64371
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/SKILL.md",
@@ -1957,8 +1957,8 @@
     },
     {
       "path": "skills/unipile/SKILL.md",
-      "sha256": "f1e0444afd493b57cec03fb2628be29fca181c476dd2c2c57f522000981fc0df",
-      "bytes": 7385
+      "sha256": "1cb553cdef3283d1268deec362b4cdd725d91832c869436f44ce45d8f43ca757",
+      "bytes": 7439
     },
     {
       "path": "skills/webform/SKILL.md",
