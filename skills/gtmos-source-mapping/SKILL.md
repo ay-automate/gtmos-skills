@@ -14,7 +14,7 @@ version ever syncs. The five built-in CRMs (HubSpot, Salesforce, Pipedrive, Atti
 code-defined path (CRM of record + `crm.sync`); everything else uses a source mapping. Both share
 one page walker and one canon writer.
 
-Prerequisite: the app is connected and ACTIVE (Integrations > Connections > Composio, `composio.status`).
+Prerequisite: the app is connected and ACTIVE (Integrations > Apps, `composio.status`).
 Data you must BUY (enrichment, emails, intent) is looot's job, not a source mapping.
 
 ## The path (MCP tools; every step is also in the console)
@@ -49,12 +49,12 @@ Data you must BUY (enrichment, emails, intent) is looot's job, not a source mapp
    run's counts (created / updated / unchanged / skipped / invalid / unresolved), `truncated` and the
    first errors. `gtm_query source.mappings` lists them all.
 
-Console: Integrations > Connections > Composio > a connected app > **Map to ontology** (the same six
-steps), then the mappings list: Propose for signing, Sign, Promote, Sync now, last run.
+Console: Integrations > Apps > a connected app > Data: a mapping pack, or **Map by hand** for an object
+with no pack (the same six steps), then the mappings list: Propose for signing, Sign, Promote, Sync now, last run.
 
 ## From an MCP server (backend "mcp")
 
-Any of the org's own MCP servers (Integrations > Connections > MCP servers, `mcp_servers.*`) is a
+Any of the org's own MCP servers (Integrations > Other > MCP servers, `mcp_servers.*`) is a
 source: `source: { backend: mcp, toolkit: <server name>, listTool: <tool name> }`. The list tool
 must be declared **read** (`mcp_servers.set_tool_effects`, human only: hand it to a person; an agent may add and test the server but never declares tool effects); `source.list_tools {toolkit, backend:
 "mcp"}` lists the server's stored catalog (read tools first) and `source.preview {..., backend:

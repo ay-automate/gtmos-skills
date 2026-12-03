@@ -64,11 +64,11 @@ tool and checking an account -- not a side door for production writes.
    Caveat every number you report on a flagged object.
 
 Any OTHER app (Close, Typeform, Stripe, ...) lands in the ontology through a signed source
-mapping -- see `gtmos-source-mapping` (card: a connected app > Map to ontology).
+mapping -- see `gtmos-source-mapping` (Integrations > Apps > a connected app > Data: a mapping pack, or Map by hand).
 
 **Composio vs your own MCP servers.** For an MCP server that is not an app in the Apps grid -- an
 internal tool, a vendor's MCP endpoint -- do not route it through Composio: add it per org in
-Integrations > Connections > **MCP servers** (`mcp_servers.*`, see the `gtmos-mcp` skill) and bind its
+Integrations > Other > **MCP servers** (`mcp_servers.*`, see the `gtmos-mcp` skill) and bind its
 tools as `mcp:<server>:<tool>`.
 
 Disconnect an app account with `integrations.disconnect` (humans only; it deletes the connection at

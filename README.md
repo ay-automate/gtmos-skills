@@ -43,11 +43,11 @@ If these skills save you time, please star the repo: it helps other GTM and mark
 
 Version 0.6.5 is written for GTM OS 0.3.3. Highlights:
 
-- **Who approves, and who runs it.** The skills read the organization's approval policy. By default ("A second person must approve") a different owner or admin approves, then the approver or any other member runs the change, never the person who proposed it or whose agent did. Under "I can approve my own changes" an owner or admin signed in as themselves approves and runs their own changes and their agents' changes. An agent never approves a send.
-- **Unipile v1 and v2.** The `unipile` skill connects either version on the Unipile card: v2 takes an API key only, v1 the API key and the DSN. An organization can keep both while it moves.
+- **Who approves, and who runs it.** The skills read the organization's approval policy. By default ("A second person must approve") a different owner or admin approves, then the approver or any other member runs the change, never the person who proposed it or whose agent did. Under "I can approve my own changes" an owner or admin signed in as themselves approves and runs their own changes and their agents' changes. An agent never approves a send or any other outward change.
+- **Unipile v1 and v2.** The `unipile` skill explains both versions of the Unipile card: v2 takes an API key only, v1 the API key and the DSN. Replace on the card removes the old connection; to keep both while moving, a person adds the second one under another label.
 - **Console places that match the console.** Setup names the eight items of the console's Setup rail, and each connector skill says where its provider connects: Integrations > Apps, Agents or Other, or Settings > Connected accounts.
-- **Withdrawing a recommendation.** When a recommendation's premise turns out false, an owner or admin withdraws it with a reason, even after it was acted on. An agent shows the evidence and leaves the decision to a person.
-- **LinkedIn sends, stated precisely.** After an owner accepts LinkedIn's high risk, an agent proposes each LinkedIn message or connection request and a person approves it.
+- **Withdrawing a recommendation.** When a recommendation's premise turns out false, an owner or admin withdraws it with a reason, even after it was acted on. Withdrawing cancels nothing: it lists the tasks the approved action created, for a person to cancel. An agent shows the evidence and leaves the decision to a person.
+- **LinkedIn sends, stated precisely.** Once LinkedIn's high risk is accepted (by an owner, admin or builder, and approved), an agent proposes each LinkedIn message or connection request and a person approves it.
 
 The full list is in [CHANGELOG.md](CHANGELOG.md).
 
@@ -188,7 +188,7 @@ Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead 
 | [`gtmos-outreach-linkedin`](skills/gtmos-outreach-linkedin/SKILL.md) | LinkedIn connection notes, first messages and follow-ups on the org's LinkedIn seats, every send approved by a person by default. | [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) |
 | [`gmail`](skills/gmail/SKILL.md) | Gmail sending and reply ingestion in GTM OS. | GTM OS |
 | [`resend`](skills/resend/SKILL.md) | Resend as a GTM OS sender. | GTM OS |
-| [`unipile`](skills/unipile/SKILL.md) | Messaging add-on (Unipile): LinkedIn invites and messages today, more channels planned (human-only sends). | GTM OS |
+| [`unipile`](skills/unipile/SKILL.md) | Messaging add-on (Unipile): LinkedIn invites and messages today, more channels planned (an agent proposes each send, a person approves it). | GTM OS |
 | [`cal-com`](skills/cal-com/SKILL.md) | Cal.com booking in GTM OS. | GTM OS |
 | [`webform`](skills/webform/SKILL.md) | Inbound web forms into GTM OS. | GTM OS |
 | [`gtmos-looot`](skills/gtmos-looot/SKILL.md) | Read first for any looot work in GTM OS: the governed data-acquisition layer. | GTM OS |

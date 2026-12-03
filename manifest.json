@@ -172,8 +172,8 @@
     },
     {
       "path": "skills/GTMOS-RULES.md",
-      "sha256": "ff6b5fd86b795f231e206e6901051e6aca498d82e12bd220e597ec924ee3decb",
-      "bytes": 7919
+      "sha256": "fe14d8eb3f8b16307272f4124717097f3e4f8d7190ffcf4cc0cf2b8e24d41eec",
+      "bytes": 8174
     },
     {
       "path": "skills/ads/SKILL.md",
@@ -187,8 +187,8 @@
     },
     {
       "path": "skills/composio/SKILL.md",
-      "sha256": "6349442be5f86927ac5ee2922cbe27360c9d62b0441cfc79ab83e1aa274e0acd",
-      "bytes": 17089
+      "sha256": "04530c5e675b39ce0274a710540b2f141563fa99695dcc44d54a97fadce2aff5",
+      "bytes": 17120
     },
     {
       "path": "skills/ga4/SKILL.md",
@@ -532,8 +532,8 @@
     },
     {
       "path": "skills/gtmos-content-social/SKILL.md",
-      "sha256": "fa7941e7db87d763b226ce250588eff78be416de833cc1e1cb81d28ebe2bcaea",
-      "bytes": 20372
+      "sha256": "bd34f693ae0add0bd5e73639732f1be91b6e7370dda8edd7a279198333bebbd6",
+      "bytes": 20495
     },
     {
       "path": "skills/gtmos-content-social/references/carousel-frameworks.md",
@@ -627,8 +627,8 @@
     },
     {
       "path": "skills/gtmos-engine-catalog/SKILL.md",
-      "sha256": "9adab8cae4ef74ec5698a247fa2173d12d8e1f159b1a166a2fa70fa6ddb84e9b",
-      "bytes": 29346
+      "sha256": "d8fff66b21143f34f76363f97eb5b31c301af98ed9b57bffc23b6680aaaa7fa1",
+      "bytes": 29385
     },
     {
       "path": "skills/gtmos-leads-buying-committee/SKILL.md",
@@ -972,8 +972,8 @@
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
-      "sha256": "3baf6fb806a8fe81731063b4c26ff2adeaafaec8662dbf2f6f6fe905a6eb5f7d",
-      "bytes": 64012
+      "sha256": "b7a7407266480d7d1ab905c879279d44cc78df5d0b7cd1a3f3c7db5b368593b6",
+      "bytes": 64127
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/SKILL.md",
@@ -1807,8 +1807,8 @@
     },
     {
       "path": "skills/gtmos-source-mapping/SKILL.md",
-      "sha256": "fc2c76e16f73dd51427b5dc871ead5a1038148d8df308e6fe86dd9f737c94f08",
-      "bytes": 14945
+      "sha256": "727ca1bbcaed7e38dda864e1f0b16108cf0e9eeffb9dbdc40f955df04bc18093",
+      "bytes": 14951
     },
     {
       "path": "skills/hubspot/SKILL.md",
@@ -1957,8 +1957,8 @@
     },
     {
       "path": "skills/unipile/SKILL.md",
-      "sha256": "1a6d85dfafa56e3f17c541e5e93c8db83a8225884aac2c7ee120df347f0f6225",
-      "bytes": 7111
+      "sha256": "f1e0444afd493b57cec03fb2628be29fca181c476dd2c2c57f522000981fc0df",
+      "bytes": 7385
     },
     {
       "path": "skills/webform/SKILL.md",

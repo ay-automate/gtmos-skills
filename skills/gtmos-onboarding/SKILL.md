@@ -507,7 +507,7 @@ The recommendation rules are guidance and hard limits for that agent, never a tr
 | `recommendation.submit` | you may call it (`gtm_act`) | Post a RecommendationSet you wrote from recommendation.context. It is validated and stored exactly like the built-in agent's, and only proposes. Rate limited: one set a minute and a few an hour per organization. |
 | `recommendation.accept` | **human only**: agent keys are refused | The owner says yes to a recommendation. Nothing runs yet. Agent keys are refused. |
 | `recommendation.dismiss` | **human only**: agent keys are refused | Dismiss a recommendation with a reason. Agent keys are refused. |
-| `recommendation.withdraw` | **human only**: agent keys are refused | Withdraw a recommendation whose premise turned out false, with a reason, even one already acted on. An owner or admin signed in as a person; agent keys are refused. |
+| `recommendation.withdraw` | **human only**: agent keys are refused | Withdraw a recommendation whose premise turned out false, with a reason, even one already acted on. It cancels nothing: it returns the tasks the approved action created (linkedTaskIds) for a person to cancel. An owner or admin signed in as a person; agent keys are refused. |
 | `recommendation.start_mission` | **human only**: agent keys are refused | Start a bounded mission from an accepted low-risk recommendation. Agent keys are refused; nothing runs until a person approves the mission plan. |
 | `recommendation.act` | proposes (`gtm_act`); a different human approves | Act on an accepted recommendation: its operation is proposed at its own tier and a different person approves. |
 | `recommendation.measure` | you may call it (`gtm_act`) | Read the same funnel again over the same cohorts and write before and after into the recommendation's outcome. |
@@ -532,7 +532,7 @@ screen and the button, and record it as an Open item.
 |---|---|
 | `model.connect` | Never ask for the model key in chat or write it to a file. Send the user to Setup > Connect your AI (paste, Test and save); read model.status afterwards. |
 | `profile.arrBand` | Never ask for it, never store it. Tell the user to set it in Setup > Your company themselves (or leave it empty: it stays private). |
-| `composio.connect` | Connecting a new app is an OAuth sign-in: give the user the console link (Connections > Composio > Connect), then run composio.sync_connections when they say done. |
+| `composio.connect` | Connecting a new app is an OAuth sign-in: give the user the console link (Integrations > Apps, the app's Connect), then run composio.sync_connections when they say done. |
 | `money.settings.set` | Prepare the money card (edit it to what the user confirmed); the user approves it in Setup > Your definitions. |
 | `deal_type.set` | Prepare the deal_words card; the user approves it in Setup > Your definitions. |
 | `territory.upsert` | Prepare the owners card; the user approves it in Setup > Your definitions. |
