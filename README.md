@@ -20,7 +20,7 @@ Free and MIT-licensed. Connected to GTM OS, they run on your real data and, by d
 [![Works with GTM OS](https://img.shields.io/badge/works%20with-GTM%20OS-f26a43?style=flat-square)](#how-it-works-with-gtm-os)
 [![Lint](https://img.shields.io/github/actions/workflow/status/ay-automate/gtmos-skills/ci.yml?branch=main&style=flat-square&label=lint)](https://github.com/ay-automate/gtmos-skills/actions/workflows/ci.yml)
 
-[What's new](#whats-new-in-064) · [Install](#install) · [Skills by job](#skills-by-job) · [Subagents](#subagents) · [How it works](#how-it-works-with-gtm-os) · [FAQ](#faq) · [Docs](#documentation) · [Contributing](#contributing)
+[What's new](#whats-new-in-065) · [Install](#install) · [Skills by job](#skills-by-job) · [Subagents](#subagents) · [How it works](#how-it-works-with-gtm-os) · [FAQ](#faq) · [Docs](#documentation) · [Contributing](#contributing)
 
 If these skills save you time, please star the repo: it helps other GTM and marketing teams find it.<br>
 [![Star GTM OS Skills on GitHub](https://img.shields.io/github/stars/ay-automate/gtmos-skills?style=flat-square&color=f26a43&label=star%20on%20GitHub)](https://github.com/ay-automate/gtmos-skills)
@@ -39,17 +39,15 @@ If these skills save you time, please star the repo: it helps other GTM and mark
 | **Spend is quoted first** | Paid data and operations that spend are quoted, shown to you and run only after your yes for that exact run, inside your caps. |
 | **Open and attributed** | Many skills are adapted from open-source skills published by HubSpot, Salesforce, Semrush, SE Ranking, Instantly, Apollo, Clay, Zapier and Resend, and from community libraries. Every source, commit and licence is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). |
 
-## What's new in 0.6.4
+## What's new in 0.6.5
 
-Version 0.6.4 is written for GTM OS 0.3.1 and the GTM OS 0.3.2 content merged on GTM OS main. Highlights:
+Version 0.6.5 is written for GTM OS 0.3.3. Highlights:
 
-- **Send-ready cold email.** `gtmos-outreach-cold-email`, `gtmos-outreach-sequences` and `gtmos-outreach-first-lines` follow the GTM OS send-ready rubric (at most 90 words, one low-friction ask, one verified fact or no personal opener, no outcome promise, a subject of at most six words, one language) and check held drafts with `outreach.lint_drafts`.
-- **People keep the last word.** Discarding held drafts in bulk and reviewing a signal are a person's decisions. Agents record signals as unverified.
-- **Signals and scoring that match GTM OS.** One date rule for every signal (a real date, not before 1990-01-01, not more than 24 hours ahead), and scoring that covers prospect and customer accounts only, shown as Qualification in the console.
-- **A safer first CRM sync.** `crm.sync_preview` shows what the first sync would create, merge or skip before anything is written.
-- **A clear spend rule.** An operation that spends inside its own call runs from a Claude Code or Codex session only after the person approved a quote for that exact run.
-- **The AI hold, stated precisely.** Model calls are held only while Dry Mode is on, unless an owner or admin releases the hold. Embeddings and search indexing are outside it.
-- **Redesigned docs.** This README, the docs, the plugin descriptions and a new [llms.txt](llms.txt) index for AI agents.
+- **Who approves, and who runs it.** The skills read the organization's approval policy. By default ("A second person must approve") a different owner or admin approves, then the approver or any other member runs the change, never the person who proposed it or whose agent did. Under "I can approve my own changes" an owner or admin signed in as themselves approves and runs their own changes and their agents' changes. An agent never approves a send.
+- **Unipile v1 and v2.** The `unipile` skill connects either version on the Unipile card: v2 takes an API key only, v1 the API key and the DSN. An organization can keep both while it moves.
+- **Console places that match the console.** Setup names the eight items of the console's Setup rail, and each connector skill says where its provider connects: Integrations > Apps, Agents or Other, or Settings > Connected accounts.
+- **Withdrawing a recommendation.** When a recommendation's premise turns out false, an owner or admin withdraws it with a reason, even after it was acted on. An agent shows the evidence and leaves the decision to a person.
+- **LinkedIn sends, stated precisely.** After an owner accepts LinkedIn's high risk, an agent proposes each LinkedIn message or connection request and a person approves it.
 
 The full list is in [CHANGELOG.md](CHANGELOG.md).
 

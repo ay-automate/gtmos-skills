@@ -4,6 +4,8 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## 0.6.5 (for GTM OS 0.3.3)
 
+Built on 0.6.4 as released. Everything documented here is merged on GTM OS main (`e79021fe4`: PRs #222, #224, #225, #226 and #227). Skills marked as rendered by the CLI are generated from the GTM OS CLI source, which carries the same text when it moves to this release. #222 (upgrade help) and #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say) needed no skill change.
+
 Console locations, as GTM OS main names them:
 
 - `gtmos-onboarding` sends the user to the items of the console's Setup rail (Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch) instead of the old screen names, and maps its seven runbook screens to the eight rail items. `composio` names Setup's Connect your data step.
@@ -14,7 +16,7 @@ Unipile v1 and v2 (GTM OS 0.3.3, PR #225):
 
 - `unipile` says how to connect each version on the Unipile card (Integrations > Other): v2 takes an Account API key only (no DSN, an optional `acc_` account id), v1 the API key and the DSN, and a key from one does not work on the other. A connection saved before v2 support is v1. An organization may keep a v1 and a v2 connection while it moves; reply capture reads each seat through the connection of its newest send, never through the other version. Its errors cover a key from the other version, a DSN given to v2, a v1 account id on v2, the v2 rate limit and LinkedIn post reads, which are not on v2 yet. The docs link is Unipile's developer documentation. `gtmos-setup` step 6 names both versions. Both are rendered by the CLI.
 
-Who approves, and who runs an approved change (GTM OS 0.3.3):
+Who approves, and who runs an approved change (GTM OS 0.3.3, PR #226):
 
 - `GTMOS-RULES` rule 2, `gtmos-onboarding` rule 7 (Four-eyes), the approval policy lines of `gtmos-setup` (step 7) and the definition lifecycle of `gtmos-engine-catalog` say it per policy. Under "A second person must approve" (`second_person_required`, the default) another owner or admin approves, then the approver or any other member runs it (never the proposer nor the person whose agent proposed it). Under "I can approve my own changes" (`self_approval_allowed`) an owner or admin signed in as themselves may approve their own change and their own agents' changes, and run them. Approving does not run a change: running is a separate step ("Run it now"). Who may approve and run is unchanged since GTM OS 0.3.2; only the wording is new. Rule 2 adds that an agent approves only under a solo approval grant, never a send. The other "a different person approves" lines describe the default policy. `gtmos-onboarding`, `gtmos-setup` and `gtmos-engine-catalog` are rendered by the CLI.
 
