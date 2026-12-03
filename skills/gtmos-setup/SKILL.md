@@ -355,8 +355,10 @@ action and every config change that goes live, and a person approves it in **App
 - `second_person_required` ("A second person must approve", a team): a DIFFERENT owner or admin approves,
   never the person Claude works for. The approver signs in to the console AS THE APPROVER account; you never
   use the approver's credentials.
-- Either way, approving does not run the change: the approver, or an owner or admin, runs it (Approvals,
-  "Approve", then "Run it now").
+- Either way, approving does not run the change: in Approvals the approver presses "Approve", then someone
+  presses "Run it now". Under `second_person_required` the approver or any other member runs it (never the
+  proposer nor the person Claude works for); under `self_approval_allowed` the person Claude works for may run
+  it too.
 
 > **ASK THE USER** (only `second_person_required` with no second admin): "Your organization needs a
 > second admin to approve, or, if you work alone, choose 'I can approve my own changes' in
