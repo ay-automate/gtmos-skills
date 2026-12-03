@@ -488,7 +488,7 @@ NOT_CONFIGURED; there is no rule fallback). If the user connected no model key b
 over MCP, read `recommendation.context`, write the set from it and post it with `recommendation.submit`.
 The recommendation rules are guidance and hard limits for that agent, never a trigger.
 `recommendation.accept`, `recommendation.dismiss` and
-`recommendation.start_mission` are the owner's (agent keys are refused). After an accept you may call
+`recommendation.start_mission` are the owner's, and `recommendation.withdraw` (a premise turned out false, even after an act) an owner's or admin's (agent keys are refused). After an accept you may call
 `recommendation.act` (a different person approves it) and, later, `recommendation.measure`.
 `motion.checkpoint` (the +30, +60 and +90 day readings) is the person's too: bring the real numbers.
 
@@ -506,6 +506,7 @@ The recommendation rules are guidance and hard limits for that agent, never a tr
 | `recommendation.submit` | you may call it (`gtm_act`) | Post a RecommendationSet you wrote from recommendation.context. It is validated and stored exactly like the built-in agent's, and only proposes. Rate limited: one set a minute and a few an hour per organization. |
 | `recommendation.accept` | **human only**: agent keys are refused | The owner says yes to a recommendation. Nothing runs yet. Agent keys are refused. |
 | `recommendation.dismiss` | **human only**: agent keys are refused | Dismiss a recommendation with a reason. Agent keys are refused. |
+| `recommendation.withdraw` | **human only**: agent keys are refused | Withdraw a recommendation whose premise turned out false, with a reason, even one already acted on. An owner or admin signed in as a person; agent keys are refused. |
 | `recommendation.start_mission` | **human only**: agent keys are refused | Start a bounded mission from an accepted low-risk recommendation. Agent keys are refused; nothing runs until a person approves the mission plan. |
 | `recommendation.act` | proposes (`gtm_act`); a different human approves | Act on an accepted recommendation: its operation is proposed at its own tier and a different person approves. |
 | `recommendation.measure` | you may call it (`gtm_act`) | Read the same funnel again over the same cohorts and write before and after into the recommendation's outcome. |
@@ -551,6 +552,7 @@ screen and the button, and record it as an Open item.
 | `motion.change` | Show motion.get and the checkpoints; the person changes the motion in the console with a reason. |
 | `recommendation.accept` | Show the recommendation with its evidence (recommendation.get); the owner accepts it in the console. |
 | `recommendation.dismiss` | Say what you would dismiss and why; the owner dismisses it in the console. |
+| `recommendation.withdraw` | Show which premise turned out false and the evidence; an owner or admin withdraws it in the console (Withdraw, with a reason). |
 | `recommendation.start_mission` | Tell the owner the recommendation is eligible once accepted; they start the mission in the console and a different person approves its plan. |
 
 ## Open asks
