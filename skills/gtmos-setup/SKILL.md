@@ -349,10 +349,14 @@ Read `org.approval_policy.get`. Explain to the user, briefly: Claude PROPOSES ev
 action and every config change that goes live, and a person approves it in **Approvals**
 (<console>/org/<org id>/approvals). You never approve, and you never use anyone else's credentials.
 
-- `self_approval_allowed` (just you): the owner approves, signs and runs Claude's proposals in
-  person, in the console. No second admin is needed; do not ask for one.
-- `second_person_required` (a team): a DIFFERENT human approves. The approver signs in to the console
-  AS THE APPROVER account; you never use the approver's credentials.
+- `self_approval_allowed` ("I can approve my own changes", just you): the owner, or an admin, signed in as
+  themselves (console, their own CLI or MCP session) approves, signs and runs their own changes and Claude's
+  proposals. No second admin is needed; do not ask for one.
+- `second_person_required` ("A second person must approve", a team): a DIFFERENT owner or admin approves,
+  never the person Claude works for. The approver signs in to the console AS THE APPROVER account; you never
+  use the approver's credentials.
+- Either way, approving does not run the change: the approver, or an owner or admin, runs it (Approvals,
+  "Approve", then "Run it now").
 
 > **ASK THE USER** (only `second_person_required` with no second admin): "Your organization needs a
 > second admin to approve, or, if you work alone, choose 'I can approve my own changes' in

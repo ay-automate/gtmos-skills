@@ -8,6 +8,10 @@ Console locations, as GTM OS main names them:
 
 - `gtmos-onboarding` sends the user to the items of the console's Setup rail (Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch) instead of the old screen names, and maps its seven runbook screens to the eight rail items. `composio` names Setup's Connect your data step.
 
+Who approves, and who runs an approved change (GTM OS 0.3.3):
+
+- `GTMOS-RULES` rule 2, `gtmos-onboarding` rule 7 (Four-eyes), the approval policy lines of `gtmos-setup` (step 7) and the definition lifecycle of `gtmos-engine-catalog` say it per policy. Under "A second person must approve" (`second_person_required`, the default) another owner or admin approves, never the proposer nor the person whose agent proposed it. Under "I can approve my own changes" (`self_approval_allowed`) an owner or admin signed in as themselves may approve their own change and their own agents' changes. Approving does not run a change: the approver or an owner or admin runs it. Rule 2 adds that an agent approves only under a solo approval grant, never a send. The other "a different person approves" lines describe the default policy. `gtmos-onboarding`, `gtmos-setup` and `gtmos-engine-catalog` are rendered by the CLI.
+
 Content fixes:
 
 - `gtmos-marketing-plan`: row #134 of `idea-cross-reference` drops a cross-cut note that had no Referral row.

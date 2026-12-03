@@ -49,9 +49,11 @@ Before the first screen, and again at the start of a new session:
    redacted. Never ask the user to paste it to you: tell them to set it themselves in Setup > Your company
    (or leave it empty, which keeps it private). Never write it to a file or the memory.
 7. **Four-eyes.** An operation that proposes (`blueprint.apply`, `env.promote`, `stage_map.set`, the
-   ICP / pilot / customer-type / suppression ChangeSets, the journeys, what a build step proposes) is
-   approved by a DIFFERENT human: not the proposer and not the person you act for. You never approve,
-   never ask for the approver's password, and never use their session. Report the approval id and
+   ICP / pilot / customer-type / suppression ChangeSets, the journeys, what a build step proposes) waits
+   for a person. Under the default policy (`second_person_required`) a DIFFERENT owner or admin approves it:
+   not the proposer and not the person you act for. Under "I can approve my own changes" (`self_approval_allowed`,
+   read it with `org.approval_policy.get`) the person you act for may approve it, as an owner or admin signed in
+   as themselves. You never approve, never ask for the approver's password, and never use their session. Report the approval id and
    `<console>/org/<org id>/approvals`, then continue.
 8. **Optimistic concurrency.** Every write takes `expectedVersion` from the last
    `onboarding.get`. A CONFLICT means someone else (often the user in the console) changed the
