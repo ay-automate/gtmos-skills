@@ -11,6 +11,7 @@ Console locations, as GTM OS main names them:
 Content fixes:
 
 - `gtmos-marketing-plan`: row #134 of `idea-cross-reference` drops a cross-cut note that had no Referral row.
+- `gtmos-content-social`: LinkedIn messages and connection requests through Unipile are no longer called human-only sends. After an owner accepts LinkedIn's high risk (`broker.accept_high_risk`), an agent proposes each one (`outreach.send_message`) and a person approves it.
 
 ## 0.6.4 (for GTM OS 0.3.1 and 0.3.2)
 

@@ -23,7 +23,7 @@ metadata:
 
 **2. Write and gate.** Apply the method below and run each post through `brand.check_text` Q.
 
-**3. Publish and engage.** GTM OS does not post to social networks; the person posts. LinkedIn messages and connection requests through Unipile are human-only sends in GTM OS. Engagement from posts can become signals (`signals.record`) and leads for gtmos-leads-prospecting.
+**3. Publish and engage.** GTM OS does not post to social networks; the person posts. LinkedIn messages and connection requests go through Unipile, and only after an owner accepts LinkedIn's high risk (`broker.accept_high_risk`, a person's call). Then an agent proposes each one (`outreach.send_message`) and a person approves it (rule 2). Engagement from posts can become signals (`signals.record`) and leads for gtmos-leads-prospecting.
 
 ## Without GTM OS
 
