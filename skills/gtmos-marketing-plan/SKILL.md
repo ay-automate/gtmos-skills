@@ -17,7 +17,7 @@ metadata:
 
 ## With GTM OS connected
 
-> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
+> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and the org's approval policy decides who approves them (by default a different person); never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
 The plan's weakest sections are usually the ones built on guesses: current state, budget math, CAC. With GTM OS connected, fill them from the org's own data and say which operation each number came from. Confirm each schema with `gtm_describe` before the first call.
 

@@ -17,7 +17,7 @@ metadata:
 
 ## With GTM OS connected
 
-> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
+> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and the org's approval policy decides who approves them (by default a different person); never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
 **1. Who is at risk.** `product_analytics.sync` D refreshes usage; `signals.list` Q and `signals.score` Q per account; `account.relationship` Q for engagement; `journey.position` Q for lifecycle stage. Closed-lost and churned accounts: `records.list` with their reasons.
 

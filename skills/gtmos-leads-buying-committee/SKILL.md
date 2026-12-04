@@ -17,7 +17,7 @@ metadata:
 
 ## With GTM OS connected
 
-> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
+> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and the org's approval policy decides who approves them (by default a different person); never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
 > **Spend.** Quote first (`capability.quote`, or `estimate: true`), show the user the total, and run only after a yes that covers exactly that run; pass the quoted amount as the run's cap. The operations marked *spends inline* below run only after a person approved a quote for that exact run (rule 8); without that yes, hand the run to a person.
 
@@ -29,7 +29,7 @@ metadata:
 
 **4. Create, then enrich.** Search before you create (`records.search` by name and domain), then create the people you picked with `canon.edit {objectType: "gtm.contact", values}` D and link each to the open deal with its role (`canon.edit {objectType: "gtm.deal_contact", values}`). Identity resolution matches a person who already exists instead of duplicating them; from an agent key each create is a proposal a person approves. `enrichment.enrich_contacts {ids, estimate: true}` previews email and phone fills; on a yes run it with the same ids (*spends inline*). It fills empty fields only; a miss is "not found", never a guessed address.
 
-**5. Re-check coverage.** `score.committee_coverage` again; report the before and after from the two results. Outreach to the new people goes through `gtmos-outreach-cold-email` and is approved by a person. To change the org's roles, draft them for an owner or admin: `buying_roles.set` is human only.
+**5. Re-check coverage.** `score.committee_coverage` again; report the before and after from the two results. Outreach to the new people goes through `gtmos-outreach-cold-email` and follows the approval policy; a first message to someone never contacted always waits for a person. To change the org's roles, draft them for an owner or admin: `buying_roles.set` is human only.
 
 ## Without GTM OS
 

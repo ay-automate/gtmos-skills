@@ -17,7 +17,7 @@ metadata:
 
 ## With GTM OS connected
 
-> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
+> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and the org's approval policy decides who approves them (by default a different person); never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
 **1. Is LinkedIn live?** `outreach.linkedin_seats` Q returns: whether Unipile is connected (and live or fixture), whether an owner accepted LinkedIn's high risk (`highRisk.accepted`), each LinkedIn lane's seat with its caps per kind (connection requests vs messages and InMail, per UTC day and a rolling 7 days), the warm-up (25/50/75/100% over the first four weeks of sending), usage today and this week, `noteMaxChars`, and the webhook to configure. Report what it says. While `highRisk.accepted` is false every LinkedIn send is refused: only an owner can accept it (`broker.accept_high_risk`, human only, approved by someone else). The Unipile webhook secret is human only too (`outreach.linkedin_webhook_secret`): never ask for it or print it.
 

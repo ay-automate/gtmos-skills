@@ -1,6 +1,6 @@
 ---
 name: gtmos-lifecycle-renewal-radar
-description: "Watch the renewal runway -- accounts renewing in the next 30, 60 and 90 days, their health, usage, champion status and open risks -- and propose save or expand plays early. With GTM OS connected it reads renewal-dated deals and accounts (records.list), product usage signals (product_analytics.sync, signals.list), journey position and relationship history, and turns risks into tasks and drafts a person approves. Use for \"renewal radar\", \"upcoming renewals\", \"at-risk renewals\", \"renewal pipeline\", \"who is up for renewal\", \"expansion opportunities\", \"account health before renewal\"."
+description: "Watch the renewal runway -- accounts renewing in the next 30, 60 and 90 days, their health, usage, champion status and open risks -- and propose save or expand plays early. With GTM OS connected it reads renewal-dated deals and accounts (records.list), product usage signals (product_analytics.sync, signals.list), journey position and relationship history, and turns risks into tasks and drafts whose sends follow the approval policy. Use for \"renewal radar\", \"upcoming renewals\", \"at-risk renewals\", \"renewal pipeline\", \"who is up for renewal\", \"expansion opportunities\", \"account health before renewal\"."
 license: Apache-2.0
 metadata:
   version: "0.1.0"
@@ -17,7 +17,7 @@ metadata:
 
 ## With GTM OS connected
 
-> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
+> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and the org's approval policy decides who approves them (by default a different person); never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
 GTM OS has no dedicated renewal engine yet; this skill works from records and signals and says so.
 
@@ -35,7 +35,7 @@ Pull renewals due in 90 days from the CRM or billing system with owner, amount a
 
 ---
 
-> The method below is the upstream HubSpot Solutions-Partner skill: it reads a partner's PARTNER_CLIENT book of HubSpot Hub renewals, so use it only for that case. For any other renewal book use the generic bands: 0-30, 31-60 and 61-90 days to renewal (start planning at 90-120), score usage trend, champion still present, committee coverage, open support issues and billing status, rank by amount at risk, treat a past renewal date as "verify" not "at risk", and propose save or expand plays as drafts a person approves. Its HubSpot CLI and MCP calls are the path for a HubSpot portal without GTM OS; with GTM OS connected, run each data step through the operations in the section above instead.
+> The method below is the upstream HubSpot Solutions-Partner skill: it reads a partner's PARTNER_CLIENT book of HubSpot Hub renewals, so use it only for that case. For any other renewal book use the generic bands: 0-30, 31-60 and 61-90 days to renewal (start planning at 90-120), score usage trend, champion still present, committee coverage, open support issues and billing status, rank by amount at risk, treat a past renewal date as "verify" not "at risk", and propose save or expand plays as drafts whose sends follow the approval policy. Its HubSpot CLI and MCP calls are the path for a HubSpot portal without GTM OS; with GTM OS connected, run each data step through the operations in the section above instead.
 
 > **Tool names** below are expected names for the HubSpot MCP connector. If a named tool isn't available, check for updates to the skill and/or alternates in the HubSpot toolset as available tools may change.
 

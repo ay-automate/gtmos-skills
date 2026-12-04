@@ -1,6 +1,6 @@
 ---
 name: gtmos-seo-backlinks
-description: "Audit a backlink profile -- referring domains, anchors, toxic links, competitor gaps -- and plan link building that lifts rankings and AI citations without spam. With GTM OS connected it reads authority and referring domains from seo_geo.run_visibility (Ahrefs through Composio), backlink data from the looot capabilities, and turns outreach to linking sites into Outreach-engine drafts that a person approves. Use for \"backlinks\", \"link building\", \"referring domains\", \"toxic links\", \"disavow\", \"link gap\", \"digital PR for links\", \"domain rating\"."
+description: "Audit a backlink profile -- referring domains, anchors, toxic links, competitor gaps -- and plan link building that lifts rankings and AI citations without spam. With GTM OS connected it reads authority and referring domains from seo_geo.run_visibility (Ahrefs through Composio), backlink data from the looot capabilities, and turns outreach to linking sites into Outreach-engine drafts whose sends follow the approval policy. Use for \"backlinks\", \"link building\", \"referring domains\", \"toxic links\", \"disavow\", \"link gap\", \"digital PR for links\", \"domain rating\"."
 license: MIT AND Apache-2.0
 metadata:
   version: "0.1.0"
@@ -18,7 +18,7 @@ metadata:
 
 ## With GTM OS connected
 
-> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
+> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and the org's approval policy decides who approves them (by default a different person); never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
 **1. Profile.** `seo_geo.run_visibility {domain}` D (*spends inline*: quote it first) returns Ahrefs domain rating, backlinks, referring domains and top pages when Ahrefs is connected through Composio, plus Search Console totals. Without Ahrefs, the looot backlink jobs (see `looot-backlink-checker`) price and fetch backlink data; quote first.
 

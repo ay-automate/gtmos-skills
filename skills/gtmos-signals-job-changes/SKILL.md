@@ -17,7 +17,7 @@ metadata:
 
 ## With GTM OS connected
 
-> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
+> **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and the org's approval policy decides who approves them (by default a different person); never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
 > **Spend.** Quote first (`capability.quote`, or `estimate: true`), show the user the total, and run only after a yes that covers exactly that run; pass the quoted amount as the run's cap. The operations marked *spends inline* below run only after a person approved a quote for that exact run (rule 8); without that yes, hand the run to a person.
 
@@ -27,7 +27,7 @@ metadata:
 
 **3. Record the move.** `signals.record` D with `kind: "job_change"` on the contact (summary: from and to company, title, start month; `dedupeKey` per person and new company; `evidence.sourceUrl` = the profile; any date you pass must be real, not before 1990-01-01 and not more than 24 hours ahead, otherwise the call is refused). Do not overwrite the old employment by hand: find the new company with `records.search` (or create it with `canon.edit`, proposed for a person when you are an agent), and let a person confirm the move.
 
-**4. Movers only.** For each mover, `enrichment.enrich_contacts {ids, estimate: true}` previews the new email; run it on a yes (*spends inline*). Keep `catch_all` and `risky` emails flagged. A first touch to a mover goes through `gtmos-outreach-cold-email` and is approved by a person.
+**4. Movers only.** For each mover, `enrichment.enrich_contacts {ids, estimate: true}` previews the new email; run it on a yes (*spends inline*). Keep `catch_all` and `risky` emails flagged. A first touch to a mover goes through `gtmos-outreach-cold-email` and follows the approval policy.
 
 ## Without GTM OS
 
