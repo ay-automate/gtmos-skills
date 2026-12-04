@@ -4,7 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## 0.6.5 (for GTM OS 0.3.3)
 
-Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`ea0003a4e`: PRs #222, #224, #225, #226, #227, #228, #229, #230, #231 and #232). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say) and #228 (the workspace colour in the console) needed no skill change.
+Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`f14b45194`: PRs #222, #224, #225, #226, #227, #228, #229, #230, #231, #232 and #233). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say) and #228 (the workspace colour in the console) needed no skill change.
 
 Console locations, as GTM OS main names them:
 
@@ -40,6 +40,10 @@ CRM sync status (GTM OS 0.3.3, PR #231):
 Dry Mode holds the search reindex (GTM OS 0.3.3, PR #232):
 
 - `GTMOS-RULES` rule 1, `gtmos-engine-catalog` (Dry Mode and the AI hold; Search index; rendered by the CLI) and `docs/connecting-gtmos.md` no longer say that search indexing is outside the hold. Embeddings are still outside the AI hold, but Dry Mode itself holds every search reindex, with the AI hold on or released: no embedding provider is called and nothing is spent, `search.reindex_now` answers `held_by_dry_mode`, and `search.index_status` lists what is held (`heldByDryMode`). Turning Dry Mode off does not start the held work: the next `search.reindex_now` does. Embedding a search query is not held. A definition change in dev or staging no longer queues a reindex; the same change reaching prod does.
+
+The owner password leaves `.env` (GTM OS 0.3.3, PR #233):
+
+- `gtmos-setup` (rendered by the CLI) no longer says that the instance `.env` holds the passwords. `gtm setup` keeps the owner password, and a team approver's, in the OS credential store or, where there is none, in a sealed private file in the gtm config folder (`owner-secrets`), outside the workspace; the agent never opens that folder or reads the password from the OS store. `<instance dir>` is the folder `gtm setup` ran in, and `gtm login --instance` finds the password itself and never prints it. The setup summary tells the person to see their console password with `gtm login --instance instance --as owner --reveal`, run in their own terminal (it refuses agents and pipes), and, for a team, to hand the approver theirs with `--as approver --reveal-once`, which shows it once. An install from before 0.3.3 still signs in with its `.env` value, and the person is told that `gtm doctor --dir <instance dir>` (or `gtm up` in that folder) moves it into the store. When no password is stored, the person stores it again with the `gtm setup` command the CLI names; the agent never asks for it.
 
 Content fixes:
 

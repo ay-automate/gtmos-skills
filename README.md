@@ -51,6 +51,7 @@ Version 0.6.5 is written for GTM OS 0.3.3. Highlights:
 - **LinkedIn sends, stated precisely.** Once LinkedIn's high risk is accepted (by an owner or admin, and approved), an agent proposes each LinkedIn message or connection request and a person approves it. An agent never accepts the risk itself: it says where a person does.
 - **Email and LinkedIn in one sequence.** A sequence can mix email and LinkedIn steps, each sent on the lane of its channel; a reply on either channel ends it for that person.
 - **Dry Mode holds the search reindex.** While Dry Mode is on, a search reindex calls no embedding provider and spends nothing. Once Dry Mode is off, run the reindex again (Settings > Search index > Reindex now) to build the held vectors; until then a new workspace's search is full-text only.
+- **The owner password leaves `.env`.** GTM OS keeps it in your OS credential store (or a sealed private file) outside the workspace, and setup tells you to see it yourself, in your own terminal, with `gtm login --instance instance --as owner --reveal`. An older install keeps working and is told how to move it.
 
 The full list is in [CHANGELOG.md](CHANGELOG.md).
 

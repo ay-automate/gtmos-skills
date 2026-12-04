@@ -17,14 +17,17 @@ Conventions used below:
   and miss Docker's port). Browser links use the console URL the setup printed
   (`http://localhost:<console port>` by default).
 - `<api>` = `http://127.0.0.1:3001` unless the user chose other ports; `<console>` = the console URL;
-  `<org id>` = the organization id; `<owner>` = the owner email; `<instance dir>` = the folder whose
-  `.env` holds `GTMOS_OWNER_PASSWORD` (`instance` for a new install).
+  `<org id>` = the organization id; `<owner>` = the owner email; `<instance dir>` = the folder
+  `gtm setup` ran in (`instance` for a new install; the owner password is kept outside it).
 - Shell state does not survive between your Bash calls: put the variables a command needs in the
   same call.
 - Passwords and `.env`: never print or ask for the owner password, and never read a `.env` file (do not
   open, `cat`, `sed` or `grep` it; this workspace's `.claude/settings.json` refuses any command that
-  names a `.env` file). The owner sign-in is `gtm login --instance <instance dir>`: the CLI reads the
-  password itself and never prints it.
+  names a `.env` file or the gtm secret folder). Since GTM OS 0.3.3 `gtm setup` keeps the owner
+  password (and a team approver's) out of `.env`: in the OS credential store or, where there is none,
+  in a sealed private file in the gtm config folder (`owner-secrets`), outside this workspace.
+  Never open that folder or read the password from the OS store. The owner sign-in is
+  `gtm login --instance <instance dir>`: the CLI finds the password itself and never prints it.
 - You NEVER read, use or ask for the approver's password. You never approve anything.
 - **Never silent.** If any operation or command is refused (FORBIDDEN, NOT_CONFIGURED,
   VALIDATION_FAILED) or turns into a proposal, tell the user in the same reply: the operation, the
@@ -123,9 +126,9 @@ node -e "const n=require('net');for(const p of [3000,3001,3004,5432])n.createSer
 >    no restart. No model key? Your own agent connected over MCP can do the AI work instead."
 >
 > For **use existing** ask instead: the owner email of that instance, the organization id
-> (console Settings > Developer shows it), and the folder whose `.env` holds
-> `GTMOS_OWNER_PASSWORD` (e.g. the folder `gtm setup` ran in; you only pass the folder to the CLI, you never
-> open the file). If there is no such folder, the person does the owner-only steps themselves in the
+> (console Settings > Developer shows it), and the folder `gtm setup` ran in for it (you only pass
+> the folder to the CLI and never open anything in it; the CLI finds the owner password itself). If
+> there is no such folder on this machine, the person does the owner-only steps themselves in the
 > console when you reach them. Never ask them to type the owner password in chat.
 >
 > After the reply: summarise the answers back in one line and continue with step 3.
@@ -162,8 +165,12 @@ gtm setup instance --org "<org name>" --email <owner> --solo \
   "run `/mcp` to reconnect the gtmos server" before you use the MCP tools again.
 
 Tell the user (never print the passwords): "GTM OS is running. Console: <console>. Your password is
-in `instance/.env` as `GTMOS_OWNER_PASSWORD`." For a team add: "The approver's is
-`GTMOS_APPROVER_PASSWORD` -- give it to the approver privately, I will never use it."
+not in `instance/.env`: `gtm setup` kept it in your OS credential store (or a sealed private file),
+outside this workspace. To see it for the console sign-in, run
+`gtm login --instance instance --as owner --reveal` yourself, in your own terminal and not through
+me: it refuses agents and pipes." For a team add: "To hand the approver their password, run
+`gtm login --instance instance --as approver --reveal-once` the same way; it shows it only once.
+Give it to them privately; I will never use it."
 
 ## Step 4 -- Agent key, connect this workspace, check
 
@@ -181,9 +188,13 @@ never action.approve) lets you configure everything an owner/admin can, except a
 keys / roles, OAuth sign-ins and Dry Mode. A key without engine.configure is refused every
 "build" operation (definitions, workspace settings, research profile, fields, pipelines, flags).
 
-(`gtm login --instance` reads the owner password from that folder's `.env` itself and never prints it;
-`--console-url` must be the console origin
-the API trusts.) The output shows the key ONCE with its export lines. Then connect this workspace
+(`gtm login --instance` finds the owner password itself, in the secret store outside that folder,
+and never prints it; `--console-url` must be the console origin the API trusts. If it answers that
+no password is stored, the person stores it again in their own terminal with the `gtm setup` command
+it names; never ask for the password. If it notes that the password is still in that folder's
+`.env` (an install from before 0.3.3), it still signs in: tell the person that
+`gtm doctor --dir <instance dir>` (or `gtm up` in that folder) moves it into the store without
+printing it.) The output shows the key ONCE with its export lines. Then connect this workspace
 to the instance and pull the LIVE reference docs:
 
 ```bash
