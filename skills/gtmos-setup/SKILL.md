@@ -216,6 +216,10 @@ GTMOS_API_URL=<api> GTMOS_TOKEN='<agent key>' GTMOS_ORG=<org id> gtm doctor
 `gtm init` writes `.claude/gtmos-instance.json` (no secret), refreshes `.mcp.json` (Bearer
 `${GTMOS_AGENT_TOKEN}`), `.claude/gtm-context.md` and `docs/gtmos/reference/` from the live org. It
 refuses a key that can approve (exit 3). `gtm doctor` lists what is not live yet -- step 6 fixes it.
+A doctor line about the headcount binding (GTM OS 0.3.3) means the org applied a blueprint before 0.3.2: run
+`gtm blueprint refresh-check`, and only when it answers `old_shipped` propose the shipped version with
+`gtm blueprint refresh-propose`: a person approves it, signs the new version and promotes it, and nothing
+changes before that. A `customized` binding is reported with its differences and never written.
 
 The key is stored ONLY in the user's environment, never in a file of this workspace. Claude Code
 reads `GTMOS_AGENT_TOKEN` when it starts and expands it into the `.mcp.json` header, so the MCP
