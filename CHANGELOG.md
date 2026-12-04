@@ -4,7 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## 0.6.5 (for GTM OS 0.3.3)
 
-Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`d77f996e6`: PRs #222, #224, #225, #226, #227, #228 and #229). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say) and #228 (the workspace colour in the console) needed no skill change.
+Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`6a89a4325`: PRs #222, #224, #225, #226, #227, #228, #229 and #230). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say) and #228 (the workspace colour in the console) needed no skill change.
 
 Console locations, as GTM OS main names them:
 
@@ -28,10 +28,15 @@ A company without a website (GTM OS 0.3.3, PR #229):
 
 - `gtmos-onboarding`: with no website, the agent asks what the company sells, who it sells to and the problem it solves (proof and notes are optional), shows the user the text and, once they agree, saves it with `research.workspace_profile.set` (an owner or admin, or their agent with the `build` scope; it spends nothing). The build and the definition cards read it like a website profile ("used your description", cited as "your company description"); in the console it is "No website yet? Describe your company" on Setup > Your company. Over a typed description `research.workspace_profile.refresh` answers CONFLICT until the person agrees to pass `replaceTyped: true`. The `site` build step now reads the typed description too. `gtmos-marketing-positioning` notes that the profile's `source` says whether it was read from the website or typed.
 
+LinkedIn in sequences (GTM OS 0.3.3, PR #230):
+
+- `gtmos-engine-catalog` (Outreach): one sequence can mix email and LinkedIn steps. `sequence.create` and `sequence.update` take `lanes: { email, linkedin }`, and each step's draft binds the lane of its channel. A sequence whose steps use a channel without a lane is refused with the plain reason ("needs a LinkedIn lane for steps 2 and 4"), and at run time such a step is held with the fix. A reply on either channel ends the sequence for that person. `sequence.members` returns `heldDraft` for a held step, and an explicit `laneKey` on `outreach.send_message` wins over the lane stamped on the draft (recorded as `laneChange`) and must be of the message's channel. `outreach.linkedin_seats` now shows who accepted LinkedIn's high risk and when. `gtmos-outreach-sequences` binds a plan with email and LinkedIn steps with `lanes` instead of `lane`.
+- `unipile` and `gtmos-engine-catalog`: an agent cannot accept LinkedIn's high risk. Asked to, it says that an owner or admin accepts it in Settings > Safety > High-risk channels or on the Unipile card (Integrations > Other). There is no operation to withdraw an acceptance. Both are rendered by the CLI.
+
 Content fixes:
 
 - `gtmos-marketing-plan`: row #134 of `idea-cross-reference` drops a cross-cut note that had no Referral row.
-- `gtmos-content-social` (body and description) and the `unipile` catalog summary: LinkedIn messages and connection requests through Unipile are no longer called human-only sends. Once a person (an owner, admin or builder) accepts LinkedIn's high risk (`broker.accept_high_risk`, itself approved), an agent proposes each one (`outreach.send_message`) and a person approves it.
+- `gtmos-content-social` (body and description) and the `unipile` catalog summary: LinkedIn messages and connection requests through Unipile are no longer called human-only sends. Once an owner or admin, signed in as a person, accepts LinkedIn's high risk (`broker.accept_high_risk`, itself approved), an agent proposes each one (`outreach.send_message`) and a person approves it.
 
 ## 0.6.4 (for GTM OS 0.3.1 and 0.3.2)
 

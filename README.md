@@ -48,7 +48,8 @@ Version 0.6.5 is written for GTM OS 0.3.3. Highlights:
 - **Console places that match the console.** Setup names the eight items of the console's Setup rail, and each connector skill says where its provider connects: Integrations > Apps, Agents or Other, or Settings > Connected accounts.
 - **Withdrawing a recommendation.** When a recommendation's premise turns out false, an owner or admin withdraws it with a reason, even after it was acted on. Withdrawing cancels nothing: it lists the tasks the approved action created, for a person to cancel. An agent shows the evidence and leaves the decision to a person.
 - **A company without a website.** Onboarding asks what the company sells, who it sells to and the problem it solves, and saves the user's own words as the company profile once they agree. The build and the definition cards use it like a website.
-- **LinkedIn sends, stated precisely.** Once LinkedIn's high risk is accepted (by an owner, admin or builder, and approved), an agent proposes each LinkedIn message or connection request and a person approves it.
+- **LinkedIn sends, stated precisely.** Once LinkedIn's high risk is accepted (by an owner or admin, and approved), an agent proposes each LinkedIn message or connection request and a person approves it. An agent never accepts the risk itself: it says where a person does.
+- **Email and LinkedIn in one sequence.** A sequence can mix email and LinkedIn steps, each sent on the lane of its channel; a reply on either channel ends it for that person.
 
 The full list is in [CHANGELOG.md](CHANGELOG.md).
 
