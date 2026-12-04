@@ -29,6 +29,9 @@ Conventions used below:
   Never open that folder or read the password from the OS store. The owner sign-in is
   `gtm login --instance <instance dir>`: the CLI finds the password itself and never prints it.
 - You NEVER read, use or ask for the approver's password. You never approve anything.
+- Step-up factors in the console's Settings > Security (passkeys and the authenticator app) are the
+  person's own. You never add, use or remove one for them, not even with a browser tool or a virtual
+  authenticator, and never ask for an authenticator code. Their operations refuse agent keys.
 - **Never silent.** If any operation or command is refused (FORBIDDEN, NOT_CONFIGURED,
   VALIDATION_FAILED) or turns into a proposal, tell the user in the same reply: the operation, the
   error, and the exact fix (console path + button, missing scope, or who must approve). Add it to
