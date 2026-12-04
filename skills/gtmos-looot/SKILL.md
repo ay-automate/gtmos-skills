@@ -160,7 +160,9 @@ therefore two steps: pin it, then map its args in the same binding.
   (GTM OS 0.3.3): the same call again, with the same key and args, returns the first result at cost 0
   (`replayed: true`; `firstCostUsd` is what the first call cost), a call made while the first is still
   running is refused as in progress, and the same key with other args is a `CONFLICT`. A lookup that
-  fails or needs approval frees the key. Use one key per logical lookup.
+  fails or needs approval frees the key. Use one key per logical lookup. The stored answer is removed after
+  30 days: a replay then still costs 0 but returns no data (`answerExpired: true`); for fresh data, look it
+  up again with a new key.
 - A cached field (`entityId` + `field` on the acquire) is served at no cost (`cached: true`). One older
   than `maxCacheAgeDays`, or answered by a different provider binding than the current one, is looked
   up again, and the result says why (`cacheMiss`).

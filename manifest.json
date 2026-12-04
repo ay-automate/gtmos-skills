@@ -42,8 +42,8 @@
     },
     {
       "path": "agents/eval-reviewer.md",
-      "sha256": "4d31698c10ca6701b7b146e1999fc527e79d501e6e533411f5cbf73ec21a5be6",
-      "bytes": 7027
+      "sha256": "038677c9358f914907f75535b111fe9e7cb7e198156b9f3ffd776109aecb4c01",
+      "bytes": 7308
     },
     {
       "path": "agents/gtm-operator.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "skills/GTMOS-RULES.md",
-      "sha256": "7200e67f8c957a3cf84a8e42c2f1f80f3f6855ff3eff3f8ca44675531c92e4e1",
-      "bytes": 8477
+      "sha256": "36221e71a6fbd079981bde9cf829b35b1d1ad9963365c5710a3c496dadfbd966",
+      "bytes": 9330
     },
     {
       "path": "skills/ads/SKILL.md",
@@ -817,8 +817,8 @@
     },
     {
       "path": "skills/gtmos-looot/SKILL.md",
-      "sha256": "adef8bb61ebd594873e708f68f5555988a23eb7580cb440f9feaaeaf40f9884c",
-      "bytes": 16980
+      "sha256": "e954fd50127657a1e856ba6553e612e5d3786a1db3087adc4f685db7af80868b",
+      "bytes": 17150
     },
     {
       "path": "skills/gtmos-marketing-cro/SKILL.md",
@@ -1087,8 +1087,8 @@
     },
     {
       "path": "skills/gtmos-outreach-sequences/SKILL.md",
-      "sha256": "e03562473ab2d515c2e8a98dadfd75aa49a72f572c079d30e7430198f123bd1a",
-      "bytes": 11714
+      "sha256": "ff4ee3d1833ebca6626dceffb54c9ef88781c5b77588beec5d31c30865074649",
+      "bytes": 11738
     },
     {
       "path": "skills/gtmos-research-account/SKILL.md",
@@ -1957,8 +1957,8 @@
     },
     {
       "path": "skills/unipile/SKILL.md",
-      "sha256": "de03883252f02e2a99640b4263f6018c6b32e8e956a2441f8e3a28f7d35014eb",
-      "bytes": 8870
+      "sha256": "d21706f708a4a98fceb090137322dff5369dc65a64110a4969eea803e32a7d8f",
+      "bytes": 9012
     },
     {
       "path": "skills/webform/SKILL.md",
