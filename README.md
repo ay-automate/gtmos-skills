@@ -47,6 +47,7 @@ Version 0.6.5 is written for GTM OS 0.3.3. Highlights:
 - **Unipile v1 and v2.** The `unipile` skill explains both versions of the Unipile card: v2 takes an API key only, v1 the API key and the DSN. v1 works as before; v2 is supported but not yet verified on a live account. Replace on the card removes the old connection; to keep both while moving, a person adds the second one under another label.
 - **Console places that match the console.** Setup names the eight items of the console's Setup rail, and each connector skill says where its provider connects: Integrations > Apps, Agents or Other, or Settings > Connected accounts.
 - **Withdrawing a recommendation.** When a recommendation's premise turns out false, an owner or admin withdraws it with a reason, even after it was acted on. Withdrawing cancels nothing: it lists the tasks the approved action created, for a person to cancel. An agent shows the evidence and leaves the decision to a person.
+- **A company without a website.** Onboarding asks what the company sells, who it sells to and the problem it solves, and saves the user's own words as the company profile once they agree. The build and the definition cards use it like a website.
 - **LinkedIn sends, stated precisely.** Once LinkedIn's high risk is accepted (by an owner, admin or builder, and approved), an agent proposes each LinkedIn message or connection request and a person approves it.
 
 The full list is in [CHANGELOG.md](CHANGELOG.md).

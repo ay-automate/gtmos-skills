@@ -4,7 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## 0.6.5 (for GTM OS 0.3.3)
 
-Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`e79021fe4`: PRs #222, #224, #225, #226 and #227). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help) and #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say) needed no skill change.
+Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`d77f996e6`: PRs #222, #224, #225, #226, #227, #228 and #229). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say) and #228 (the workspace colour in the console) needed no skill change.
 
 Console locations, as GTM OS main names them:
 
@@ -23,6 +23,10 @@ Who approves, and who runs an approved change (GTM OS 0.3.3, PR #226):
 Recommendations (GTM OS 0.3.3, PR #224):
 
 - `recommendation.withdraw` ends a recommendation whose premise turned out false, with a reason, even one already acted on. It cancels nothing: it returns the tasks the approved action created, for a person to cancel. It is a person's (an owner or admin signed in; agent keys are refused): `GTMOS-RULES` rule 9, `gtmos-onboarding` (operation row, what an agent does instead, the recommendation loop) and `gtmos-engine-catalog` (rendered by the CLI from the PR's own text).
+
+A company without a website (GTM OS 0.3.3, PR #229):
+
+- `gtmos-onboarding`: with no website, the agent asks what the company sells, who it sells to and the problem it solves (proof and notes are optional), shows the user the text and, once they agree, saves it with `research.workspace_profile.set` (an owner or admin, or their agent with the `build` scope; it spends nothing). The build and the definition cards read it like a website profile ("used your description", cited as "your company description"); in the console it is "No website yet? Describe your company" on Setup > Your company. Over a typed description `research.workspace_profile.refresh` answers CONFLICT until the person agrees to pass `replaceTyped: true`. The `site` build step now reads the typed description too. `gtmos-marketing-positioning` notes that the profile's `source` says whether it was read from the website or typed.
 
 Content fixes:
 

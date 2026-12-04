@@ -27,7 +27,7 @@ Before the first screen, and again at the start of a new session:
    `gtm_act {"name":"<op>","input":{...}}`.
 2. **Never invent a value.** A value you save comes from one of: the user's own words in this
    conversation, an `evidence` entry of a drafted card, a `reasons[].fact` of `onboarding.suggest`,
-   the crawled site (`research.workspace_profile.get`), an uploaded setup document, or a connected
+   the company profile (`research.workspace_profile.get`), an uploaded setup document, or a connected
    source's real counts. If none of these has it, leave the field empty and open a numbered ask
    (`asks.create`, or `onboarding.request_access` / `onboarding.request_docs`) with an owner. "I don't
    know yet" is a valid answer; a plausible guess is not.
@@ -134,6 +134,12 @@ Every recommender, monitor and classifier is an AI agent, so the model key is st
    `research.workspace_profile.get`: offer facts from it (with the page it came from) for the user to
    confirm; never copy them in unconfirmed. The drafts of Your definitions cite the site; the build reads
    it again first and re-drafts the unapproved, unedited cards drafted before the site was read.
+   With no website, ask what the company sells, who it sells to and the problem it solves (proof and notes
+   are optional), show the user the text and save it with `research.workspace_profile.set` once they agree;
+   never write it from a guess. The build uses it instead of a site ("used your description") and the cards
+   cite it as "your company description". In the console it is "No website yet? Describe your company" on
+   Setup > Your company. A typed profile (`source` `typed`) makes `research.workspace_profile.refresh`
+   answer CONFLICT: ask the person before passing `replaceTyped: true`.
 3. Save the confirmed answers with `onboarding.update` (`profile`, `pains`, `team`,
    `stakeholders`). The ARR band: rule 6. People are members wherever you can: the outreach owner is
    `outreachOwnerUserId` in the motion answers (a member user id from `roles.list`; its name fills
@@ -164,8 +170,9 @@ Every recommender, monitor and classifier is an AI agent, so the model key is st
 
 | Operation | Access | Use |
 |---|---|---|
-| `research.workspace_profile.refresh` | you may call it (`gtm_act`) | Crawl the company website so drafts can cite it. An agent key needs engine.configure (the `build` scope), else FORBIDDEN: ask an owner / admin to run it. |
-| `research.workspace_profile.get` | read (`gtm_query`) | The crawled site profile (evidence for the company answers). |
+| `research.workspace_profile.refresh` | you may call it (`gtm_act`) | Crawl the company website so drafts can cite it. An agent key needs engine.configure (the `build` scope), else FORBIDDEN: ask an owner / admin to run it. Over a description someone typed it is CONFLICT: pass `replaceTyped: true` only after the person agrees. |
+| `research.workspace_profile.set` | you may call it (`gtm_act`) | No website yet: save the company description from the user's own words ({ sells, audience, problem, proof?, notes? }; source `typed`); spends nothing. The build and the cards read it like a website profile. An agent key needs engine.configure (the `build` scope), else FORBIDDEN: ask an owner / admin to save it. |
+| `research.workspace_profile.get` | read (`gtm_query`) | The company profile (evidence for the company answers): the crawled site or a typed description (`source` is `website` or `typed`). |
 | `onboarding.suggest` | read (`gtm_query`) | Suggested engines, blueprints and sources, each with reasons [{ fact, source }]. |
 | `blueprint.list` | read (`gtm_query`) | The blueprint catalog. |
 | `blueprint.get` | read (`gtm_query`) | One blueprint: what it installs. |
@@ -434,7 +441,7 @@ The build steps, in run order:
 
 | Step | What it does | Runs |
 |---|---|---|
-| `site` | Read your website for the workspace profile (before the cards) | `research.workspace_profile.refresh` |
+| `site` | Read your website for the workspace profile, or use the description you typed (before the cards) | `research.workspace_profile.get`, `research.workspace_profile.refresh` |
 | `cards` | Settle the definition cards waiting on an approval, and re-draft the unapproved ones drafted before your website was read | `onboarding.cards.resolve`, `research.workspace_profile.get`, `onboarding.get`, `onboarding.draft_cards` |
 | `blueprint` | Create your motion(s) from the chosen templates, as drafts, and propose them | `motion.create_from_template`, `motion.stakeholders.add`, `onboarding.update` |
 | `stages` | Suggest a stage for each unmapped CRM value and ask you to decide | `stage_map.unmapped`, `stage_map.ai_suggest`, `asks.create` |

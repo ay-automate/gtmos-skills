@@ -26,7 +26,7 @@ In GTM OS the product marketing context is not one file. It lives in the org's *
 | Read | Section it fills |
 |---|---|
 | `onboarding.get` | The setup session: profile, pains, the drafted definition cards and their state. |
-| `research.workspace_profile.get` | "Who we are": website, narrative, sections the research agent works from. |
+| `research.workspace_profile.get` | "Who we are": website, narrative, sections the research agent works from. `source` says whether it was read from the website or typed by the company (no website yet). |
 | `brand.get` | Brand voice (section 10): tone, preferred and avoided words, voice samples, forbidden claims. |
 | `config.get {kind, key, env}` on `definition.persona`, `definition.segment`, `definition.scoring_model` (`icp_fit`) | Target audience and personas (sections 2-3). |
 | `customer_type.list` | The kinds of customer in the org's own words, with how many companies each holds. |
