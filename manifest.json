@@ -47,8 +47,8 @@
     },
     {
       "path": "agents/gtm-operator.md",
-      "sha256": "2f3886e8f410b34bc2c48e85983c6e65b9483957e8a278f28b6661e5818ec4e9",
-      "bytes": 10522
+      "sha256": "ccd508a0940f1d5300d46102485a99fcf9f00312d64699d2047cbf0e4744512b",
+      "bytes": 10930
     },
     {
       "path": "agents/revops-analyst.md",
@@ -1087,8 +1087,8 @@
     },
     {
       "path": "skills/gtmos-outreach-sequences/SKILL.md",
-      "sha256": "ff4ee3d1833ebca6626dceffb54c9ef88781c5b77588beec5d31c30865074649",
-      "bytes": 11738
+      "sha256": "131c4e2c90a860f7469ce645c0e07b9bb80973a96c1845bad2aa51b8e4b5cf4f",
+      "bytes": 12144
     },
     {
       "path": "skills/gtmos-research-account/SKILL.md",

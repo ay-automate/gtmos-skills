@@ -4,7 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## 0.6.5 (for GTM OS 0.3.3)
 
-Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`dce1b564b`: PRs #222, #224, #225, #226, #227, #228, #229, #230, #231, #232, #233, #234, #235, #236, #237, #238, #239, #240, #241, #242, #243, #244, #245, #246, #247, #248, #250, #251 and #252). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say), #228 (the workspace colour in the console), #234 (the console's upgrade banner names the commands, and `gtm upgrade` ends with a restart checklist) #235 (the held-reindex banner's colours), #239 (a Next step card on Mission Control > Today, with no new operation), #241 (small fixes in the console and in the CLI's restore help) and #245 (internal checks) needed no skill change.
+Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`a5f2a6001`: PRs #222, #224, #225, #226, #227, #228, #229, #230, #231, #232, #233, #234, #235, #236, #237, #238, #239, #240, #241, #242, #243, #244, #245, #246, #247, #248, #250, #251, #252 and #253). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say), #228 (the workspace colour in the console), #234 (the console's upgrade banner names the commands, and `gtm upgrade` ends with a restart checklist) #235 (the held-reindex banner's colours), #239 (a Next step card on Mission Control > Today, with no new operation), #241 (small fixes in the console and in the CLI's restore help) and #245 (internal checks) needed no skill change.
 
 Console locations, as GTM OS main names them:
 
@@ -70,6 +70,10 @@ Envelopes for agents' record edits (GTM OS 0.3.3, PR #251):
 Research outcomes (GTM OS 0.3.3, PR #252):
 
 - `gtmos-research-account` and the `sales-researcher` agent read `lastOutcome` from `research.subject.get`: why the last finished research found what it did, with a named reason when it found nothing (`no_company_object`, `empty_payload`, or why the run was skipped), the answer's keys (never its values) and a detail line. The agent reports that reason instead of guessing.
+
+What is due today (GTM OS 0.3.3, PR #253):
+
+- `gtmos-outreach-sequences` and the `gtm-operator` agent read `outreach.touches_due_today`: the held sequence drafts, members due a step and open tasks due by the end of today in the org's time zone (overdue included), with the oldest one, a title and never message text. From an agent it always answers for the person the agent works for, so touches on accounts and contacts nobody owns are left out. The operator's brief now says what is due today.
 
 Content fixes:
 

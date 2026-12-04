@@ -56,6 +56,7 @@ Version 0.6.5 is written for GTM OS 0.3.3. Highlights:
 - **Custom fields in sequences, and the Unipile v2 move.** A sequence step can use the contact's and the company's custom fields as merge fields, and LinkedIn seats move from Unipile v1 to v2 through a proposed mapping instead of copying account ids by hand.
 - **Envelopes for agents' record edits.** An owner or admin can grant an agent an envelope that lets it update named fields (research status and custom fields) on existing accounts and contacts, within fixed limits, for up to 7 days. Those edits apply at once, and Approvals names the envelope and who granted it. Creates, identity fields, consent, owners, deals and every outward action still wait for a person.
 - **Why research found nothing.** Reading a company's or person's research now says why the last run found nothing (no company record in the answer, an empty answer, or why it was skipped), so the agent reports the reason instead of guessing.
+- **What is due today.** An agent can tell the person it works for how many sequence drafts, sequence steps and tasks they have due by the end of today, overdue included, and which one is oldest.
 
 The full list is in [CHANGELOG.md](CHANGELOG.md).
 
