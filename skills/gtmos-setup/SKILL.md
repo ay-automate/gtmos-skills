@@ -188,6 +188,13 @@ never action.approve) lets you configure everything an owner/admin can, except a
 keys / roles, OAuth sign-ins and Dry Mode. A key without engine.configure is refused every
 "build" operation (definitions, workspace settings, research profile, fields, pipelines, flags).
 
+If you should not run that call (there is no instance folder on this machine, or the person keeps the
+owner sign-in to themselves), the person makes the key instead: console Settings > Developer > Create
+agent key (Full GTM engineer is the Claude Code default), or, signed in with `gtm login` in their own
+terminal, `gtm token create --name claude-code --client claude-code`. They pass it to
+`gtm init --url <api> --key <agent key> --yes` in this folder themselves and set `GTMOS_AGENT_TOKEN`
+as below; never ask them to paste the key into the chat.
+
 (`gtm login --instance` finds the owner password itself, in the secret store outside that folder,
 and never prints it; `--console-url` must be the console origin the API trusts. If it answers that
 no password is stored, the person stores it again in their own terminal with the `gtm setup` command

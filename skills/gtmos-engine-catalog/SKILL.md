@@ -38,7 +38,7 @@ Rule for every engine: verify live with its own check AND `gtm_query instance.re
 - **Defaults:** blueprints seed an `enrich.find_email` binding on looot with max $0.05/call.
 - **Knobs:** which capabilities run (company, find_email, verify_email, find_phone, technographics, headcount), price caps, batch size.
 - **Verify live:** `enrichment.enrich_accounts {estimate: true}` (price) then a small real run, then `enrichment.coverage_report`.
-- **Gotchas:** always estimate first; spend is real.
+- **Gotchas:** always estimate first; spend is real. When a lookup answered but filled nothing, the skipped reason says why (0.3.3): an empty payload, or the payload's top-level keys when no field mapped from them.
 
 ## Signals x Intent -- `stdlib/engine.signals`
 - **Purpose:** ingest signals, decay-weighted scoring, intent surge reports.
@@ -50,7 +50,8 @@ Rule for every engine: verify live with its own check AND `gtm_query instance.re
 - **Defaults:** half-life 30 days; >= 60 hot, >= 30 warm.
 - **Knobs:** half-life, hot/warm thresholds, which signal kinds count.
 - **Verify live:** `signals.ingest_intent` then `signals.surge_report` returns real accounts.
-- **Scan on demand:** `gtm_act signals.scan_now {maxCostUsd?, accountIds?}` (owner/admin) runs the daily looot signal scan now -- the same daily scan job, capped per run at min(maxCostUsd, `signals.scan.perRunCapUsd`, $1); one scan in flight per org (a second call returns the running job); refused in Dry Mode (`status: dry_mode`). Read the outcome with `gtm_query signals.scan_status` (last runs: status ok / budget_stopped / skipped, signals created, spend vs cap; in-flight job; last failure).
+- **Scan on demand:** `gtm_act signals.scan_now {maxCostUsd?, accountIds?, maxAccounts?, capabilities?}` (owner/admin) runs the daily looot signal scan now -- the same daily scan job, capped per run at min(maxCostUsd, `signals.scan.perRunCapUsd`, $1); `capabilities` (0.3.3) runs and pays for only the ones named, from `research.web_search`, `research.jobs`, `research.news`, `research.social_posts`, `research.reviews`, `enrich.technographics`, `enrich.headcount`, `enrich.company` (an unknown name is refused); one scan in flight per org (a second call returns the running job); refused in Dry Mode (`status: dry_mode`). Read the outcome with `gtm_query signals.scan_status` (last runs: status ok / budget_stopped / skipped / disabled, signals created, spend vs cap; in-flight job; last failure). The scan records the signals: a `capability.acquire` of `research.jobs` or `research.news` only returns data and records no signal.
+- **Pause the daily scan (0.3.3):** an owner or admin pauses or resumes it on the console's Signal scan card (Pause daily scan / Resume daily scan), which sets `enabled` on the `signals.scan` flag and keeps the rest of it. Through the API, read the flag with `flags.get {key: "signals.scan"}` and write it back whole with only `enabled` changed (`flags.set` replaces the whole value). A paused scan records a `disabled` run and spends nothing until it is resumed.
 - **Gotchas:** never `docker exec` into the worker to trigger a scan -- use `signals.scan_now`.
 
 ## Outreach -- `stdlib/engine.outreach`

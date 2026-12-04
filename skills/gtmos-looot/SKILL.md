@@ -32,7 +32,7 @@ This scaffold ships three layers of looot skills. Read them in this order:
 | `looot-enrich-a-company`, `looot-enrich-a-person` | enrichment waterfall / `enrich.company`, `enrich.person` |
 | `looot-find-professional-emails`, `looot-email-verification`, `looot-company-email-format`, `looot-find-phone-numbers` | enrichment waterfall: `enrich.find_email` (verified before any send), `enrich.find_phone` |
 | `looot-company-list-builder`, `looot-local-business-search` | `find.companies` / `find.people` / `find.lookalikes`, written as gtm.* records |
-| `looot-job-postings`, `looot-reddit-search`, `looot-tiktok-search`, `looot-meta-ads-library`, `looot-youtube-transcript` | Signals engine via `research.jobs` / `research.social_posts` / `research.news` (signal.observed on the account), research agent |
+| `looot-job-postings`, `looot-reddit-search`, `looot-tiktok-search`, `looot-meta-ads-library`, `looot-youtube-transcript` | Signals engine: `signals.scan_now` (its `capabilities` filter picks `research.jobs` / `research.news`) records signal.observed on the account; `capability.acquire` of these only returns data and records no signal. Research agent |
 | `looot-google-serp`, `looot-domain-keywords`, `looot-keyword-volume`, `looot-backlink-checker`, `looot-ai-search-visibility` | SEO & GEO engine via `seo.keyword_data` / `research.web_search` (the engine itself requires Google Search Console) |
 | `looot-google-maps-reviews`, `looot-amazon-product` | `research.reviews` / `research.extract_page`, qualification evidence |
 
@@ -156,6 +156,14 @@ therefore two steps: pin it, then map its args in the same binding.
 - GTM OS also keeps its **own** budget (`looot_budget` / `looot_spend_entry`): a per-call cap
   (`LOOOT_MAX_COST_USD`) plus an org budget. Above the cap, the capability raises
   `APPROVAL_REQUIRED` and the run waits in the console Approvals queue; it never spends silently.
+- A `capability.acquire` with an `idempotencyKey` claims the key before anything is quoted or held
+  (GTM OS 0.3.3): the same call again, with the same key and args, returns the first result at cost 0
+  (`replayed: true`; `firstCostUsd` is what the first call cost), a call made while the first is still
+  running is refused as in progress, and the same key with other args is a `CONFLICT`. A lookup that
+  fails or needs approval frees the key. Use one key per logical lookup.
+- A cached field (`entityId` + `field` on the acquire) is served at no cost (`cached: true`). One older
+  than `maxCacheAgeDays`, or answered by a different provider binding than the current one, is looked
+  up again, and the result says why (`cacheMiss`).
 
 ## Errors you will see
 
@@ -166,6 +174,7 @@ therefore two steps: pin it, then map its args in the same binding.
 | `429 too_many_inflight_runs` / `rate_limit_exceeded` | too much in parallel | back off per `retry-after`, lower concurrency |
 | `503` (catalog_loading, storage_busy, ...) | transient | retry after `retry-after` |
 | `409 idempotency_conflict` | same idempotency key, different input | new logical call means a new key |
+| `CONFLICT` on `capability.acquire` (GTM OS) | the `idempotencyKey` is still running (`idempotency_in_progress`) or was used with other args (`idempotency_key_args_mismatch`) | wait, then repeat the same call for the first result; a new lookup takes a new key |
 | run `status: failed` with HTTP 201 | refused before dispatch | read `error.code` / `retryable` / `retryHint` |
 | `outcome: miss` | no provider found the data | treat as empty, not as an error; do not loop |
 | endpoint `access: coming_soon` | listed, not callable yet | pick another endpoint or job |

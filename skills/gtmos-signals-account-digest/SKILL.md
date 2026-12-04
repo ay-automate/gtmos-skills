@@ -23,7 +23,7 @@ metadata:
 
 **1. The feed is the state.** `signals.feed {since, kinds?, accountId?}` Q is the org-wide signal feed, newest first, filtered by class, kind, status, party tier and time; each signal carries its evidence. No state file is needed: the daily scan dedupes per fact, so a re-run never records the same article or posting twice.
 
-**2. Refresh.** `signals.scan_status` Q shows the last scans (signals created, spend vs cap, budget stops). For an on-demand pass, `signals.scan_now {accountIds?, maxCostUsd}` D (owner or admin; *spends inline*; capped at the lower of your cap, the configured per-run cap and $1; refused in dry mode). One scan runs at a time per org.
+**2. Refresh.** `signals.scan_status` Q shows the last scans (signals created, spend vs cap, budget stops; a paused daily scan shows as `disabled`). For an on-demand pass, `signals.scan_now {accountIds?, maxCostUsd, capabilities?}` D (owner or admin; *spends inline*; capped at the lower of your cap, the configured per-run cap and $1; refused in dry mode); `capabilities` runs and pays for only the lookups you name, for example `["research.news"]`. One scan runs at a time per org.
 
 **3. Respect the gate.** `signals.settings.get` Q gives the org's verification gate (`off`, `seller_surfaces`, `strict`). Under a gate, a digest for sellers lists verified signals only; list the unverified ones separately for the person who reviews them (`signals.review_queue` Q, then `signals.verify`, human only).
 
