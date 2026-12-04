@@ -26,7 +26,7 @@ metadata:
 
 **3. Write.** Apply the method below. Every figure carries its source in a footnote or column. A KPI with too little data reads "not enough data yet (n = …)" and is not compared week over week.
 
-**4. Deliver.** Render through the `output-docgen` connector, or post with `channel.deliver` E, which a person approves.
+**4. Deliver.** Render through the `output-docgen` connector, or post with `channel.deliver` E, which follows the approval policy (by default a different person approves).
 
 ## Without GTM OS
 

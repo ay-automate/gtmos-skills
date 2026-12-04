@@ -26,7 +26,7 @@ metadata:
 
 **3. Flag with evidence.** Apply the checks below. Each flag cites the field or record behind it (for example "no activity since 2026-09-30, from account.relationship").
 
-**4. Act through approvals.** `task.create` D for each next step. Stage changes: `deal.move_stage` D or `deal.advance_stage` T (guarded by the stage machine). Write-back to the CRM of record: `crm.update_record` E, approved by a different person. Never edit a forecast category or amount on your own.
+**4. Act through approvals.** `task.create` D for each next step. Stage changes: `deal.move_stage` D or `deal.advance_stage` T (guarded by the stage machine). Write-back to the CRM of record: `crm.update_record` E; it follows the approval policy (by default a different person approves). Never edit a forecast category or amount on your own.
 
 **5. The weekly agent.** The `pipeline-review-agent` (pack `stdlib/pack.crm-agents`, every Monday at 07:00) runs this review and suggests one task per deal that needs attention. `packages.agents` Q shows whether the pack is installed and the agent registered; `agent.kpis` Q shows its runs and approval rate.
 

@@ -131,4 +131,4 @@ Derive moved-up / slipped / added / lost from those rows. Per **Commit**/**Best 
 ```
 **Concentration callout:** if a single deal is a large share (~40%+) of the Commit number, call it out explicitly — a single-deal quarter is a risk headline, not a footnote.
 
-A deal's forecast category or stage should change? With GTM OS, propose it (`deal.move_stage` D for your own records, `crm.update_record` E for the CRM of record, approved by a different person); without it, change it in the CRM after the rep confirms. "What if this deal slips?": rerun step 2 without it. Submitting the forecast stays manual.
+A deal's forecast category or stage should change? With GTM OS, propose it (`deal.move_stage` D for your own records, `crm.update_record` E for the CRM of record, under the approval policy: by default a different person approves); without it, change it in the CRM after the rep confirms. "What if this deal slips?": rerun step 2 without it. Submitting the forecast stays manual.

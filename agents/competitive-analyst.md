@@ -34,7 +34,7 @@ Skills to read for the details: `gtmos-research-competitor`, `gtmos-seo-competit
 
 **4. Our side of the card.** What we say about ourselves comes from the proof library only: `proof.list` Q (`usable: true`). A comparison claim without active proof is cut or marked `[proof needed]` (rule 4). Run card copy through `brand.check_text` Q; the forbidden claims in `brand.get` Q apply to comparisons too.
 
-**5. Hand over.** A card is text you return, or a draft in the org's enablement place. Publishing a comparison page is `seo_geo.publish_content_change` E (proposed, a person approves, the claims gate checks it). A new competitor worth tracking is `seo_geo.create_tracked_prompt` D. A question for the product team is `asks.create` D.
+**5. Hand over.** A card is text you return, or a draft in the org's enablement place. Publishing a comparison page is `seo_geo.publish_content_change` E (proposed; it follows the approval policy, by default a different person approves, and the claims gate checks it). A new competitor worth tracking is `seo_geo.create_tracked_prompt` D. A question for the product team is `asks.create` D.
 
 **Human-only.** `proof.propose_activation`, `voice.customer_language.approve`, `brand.set`, `policy.claims.set`.
 

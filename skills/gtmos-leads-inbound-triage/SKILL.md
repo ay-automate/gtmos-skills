@@ -43,7 +43,7 @@ Inbound triage in GTM OS is three engines working one record: **Score** decides 
 
 **5. Set the first touch.** `task.create {title, subject, dueAt, assigneePrincipalId}` with the SLA as the due date (P0 first touch within minutes in business hours and the same business day at the latest, P1 within 4 business hours, P2 within 2 business days). For the first message, hand off to `gtmos-outreach-cold-email`: it drafts through the Outreach engine and proposes the send, which follows the approval policy (a first message to someone never contacted always waits for a person). In dry mode (`policy.get_dry_mode`) the draft is where it stops.
 
-**6. CRM of record.** Lead status or owner changes in HubSpot or Salesforce go through `crm.update_record` (E): it proposes, a different person approves. Never claim the CRM was updated before the approval executes.
+**6. CRM of record.** Lead status or owner changes in HubSpot or Salesforce go through `crm.update_record` (E): it proposes, and it follows the approval policy (by default a different person approves). Never claim the CRM was updated before the approval executes.
 
 **7. The inbound responder.** The `inbound-responder` agent in `stdlib/pack.crm-agents` runs this triage on every form submission (a `form_submitted` signal): it qualifies the lead, drafts a grounded first reply and proposes the send, or opens a task when the lead needs a person first. `packages.agents` Q shows whether it is installed; its proposals land in `runtime.list_approvals`.
 

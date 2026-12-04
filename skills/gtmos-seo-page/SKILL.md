@@ -1,6 +1,6 @@
 ---
 name: gtmos-seo-page
-description: "Audit one URL in depth -- title, meta, headings, content quality and E-E-A-T, internal links, images, schema, performance and AI citation readiness -- and propose concrete fixes. With GTM OS connected it tracks the page on the SEO & GEO engine, runs seo_geo.run_audit, reads its Search Console performance and proposes the fix through seo_geo.publish_content_change for a person to approve. Use for \"audit this page\", \"why doesn't this page rank\", \"on-page SEO\", \"review this blog post\", \"E-E-A-T check\", \"is this content thin\", \"page SEO score\". For the whole site use gtmos-seo-audit."
+description: "Audit one URL in depth -- title, meta, headings, content quality and E-E-A-T, internal links, images, schema, performance and AI citation readiness -- and propose concrete fixes. With GTM OS connected it tracks the page on the SEO & GEO engine, runs seo_geo.run_audit, reads its Search Console performance and proposes the fix through seo_geo.publish_content_change under the approval policy. Use for \"audit this page\", \"why doesn't this page rank\", \"on-page SEO\", \"review this blog post\", \"E-E-A-T check\", \"is this content thin\", \"page SEO score\". For the whole site use gtmos-seo-audit."
 license: MIT
 metadata:
   version: "0.1.0"
@@ -26,7 +26,7 @@ metadata:
 
 **3. Judge the content.** Apply the method below (and `references/seo-seo-content.md` for E-E-A-T and readability). Check copy you propose with `brand.check_text`. Claims about results or customers must come from active proof (`proof.list`); otherwise cut them.
 
-**4. Propose the change.** `seo_geo.publish_content_change {contentAssetId, title, metaDescription, body, schemaJsonLd}` E proposes; a different person approves. In dry mode it stays a draft. Never present a proposed change as live.
+**4. Propose the change.** `seo_geo.publish_content_change {contentAssetId, title, metaDescription, body, schemaJsonLd}` E proposes; it follows the approval policy (by default a different person approves). In dry mode it stays a draft. Never present a proposed change as live.
 
 ## Without GTM OS
 

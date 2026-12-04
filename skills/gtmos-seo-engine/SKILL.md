@@ -1,6 +1,6 @@
 ---
 name: gtmos-seo-engine
-description: Start here for any SEO or GEO request. Routes the job to the right GTM OS SEO skill (audit, single page, GEO and AI citations, keywords, clusters, briefs, schema, programmatic pages, competitor pages, backlinks, drift, Search Console, site architecture, strategy), checks that the SEO & GEO engine is ready (Google Search Console connected and a property selected), and holds the shared scoring, quality gates and synthesis method every SEO skill uses. With GTM OS connected it reads seo_geo.kpis, seo_geo.fix_queue and instance.readiness first, and every content change is proposed with seo_geo.publish_content_change for a different person to approve. Use for "SEO", "help with SEO", "why am I not ranking", "SEO health score", "AI search", "GEO", "organic traffic", "search visibility", or any SEO question that does not name a narrower job.
+description: Start here for any SEO or GEO request. Routes the job to the right GTM OS SEO skill (audit, single page, GEO and AI citations, keywords, clusters, briefs, schema, programmatic pages, competitor pages, backlinks, drift, Search Console, site architecture, strategy), checks that the SEO & GEO engine is ready (Google Search Console connected and a property selected), and holds the shared scoring, quality gates and synthesis method every SEO skill uses. With GTM OS connected it reads seo_geo.kpis, seo_geo.fix_queue and instance.readiness first, and every content change is proposed with seo_geo.publish_content_change and follows the approval policy. Use for "SEO", "help with SEO", "why am I not ranking", "SEO health score", "AI search", "GEO", "organic traffic", "search visibility", or any SEO question that does not name a narrower job.
 license: MIT
 metadata:
   version: "0.1.0"
@@ -19,7 +19,7 @@ metadata:
 
 > **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and the org's approval policy decides who approves them (by default a different person); never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
-GTM OS runs search work through the **SEO & GEO engine**. It tracks pages, audits them, pulls Search Console and AI-answer data, ranks the fixes and proposes content changes for a person to approve. This skill is the front door: it checks the engine is ready, reads the current picture, then hands the job to the narrower skill. Confirm each schema with `gtm_describe` before the first call.
+GTM OS runs search work through the **SEO & GEO engine**. It tracks pages, audits them, pulls Search Console and AI-answer data, ranks the fixes and proposes content changes under the approval policy. This skill is the front door: it checks the engine is ready, reads the current picture, then hands the job to the narrower skill. Confirm each schema with `gtm_describe` before the first call.
 
 **1. Check readiness.** Google Search Console is required for this engine (an org that does not use SEO & GEO does not need it).
 
@@ -41,7 +41,7 @@ If Search Console is not connected, stop and say what is missing and where it is
 
 **3. Route the job.** Pick the narrower skill from the table in the method below. Each one names its own operations.
 
-**4. Changes are proposals.** Titles, meta descriptions, JSON-LD, body changes and sitemap resubmissions go through `seo_geo.publish_content_change` (E). It proposes; a different person approves under *Needs a human* (`seo_geo.publish_queue` lists what is waiting). A bad publish is reverted with `seo_geo.undo_content_change {approvalId}` (E), which is also approved by a person. You never approve your own proposal.
+**4. Changes are proposals.** Titles, meta descriptions, JSON-LD, body changes and sitemap resubmissions go through `seo_geo.publish_content_change` (E). It proposes, and it follows the approval policy: by default a different person approves under *Needs a human* (`seo_geo.publish_queue` lists what is waiting). A bad publish is reverted with `seo_geo.undo_content_change {approvalId}` (E), which follows the approval policy too. You never approve your own proposal.
 
 **5. Numbers come from operations.** Quote clicks, positions, citation rates and scores with the operation that produced them and its window. Keyword volume and difficulty come from looot through `seo_geo.refresh_keyword_data` (*spends inline*: quote it first) (spends looot credit inside the org's budget guard); AI-answer checks come from tracked prompts. Never estimate traffic or rankings from memory.
 

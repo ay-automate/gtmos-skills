@@ -27,7 +27,7 @@ metadata:
 
 **3. Measure.** `seo_geo.run_visibility {tracked: "queue"}` D (*spends inline*) records Search Console, Ahrefs and GA4 visibility and queues the paid tracked run: AI answer engines and Google rank through the governed broker, inside the per-call ceiling, the org budget and the per-run cap. Without `tracked: "queue"` nothing is bought. Tell the user the cap before you queue it.
 
-**4. Read the change.** `seo_geo.get_visibility` Q gives share of voice per engine and per tracked prompt; `seo_geo.list_visibility_alerts` Q lists rank drops and AI-answer visibility drops; `seo_geo.kpis` Q the headline numbers with their previous values. The engine keeps the history, so the method's JSON file is only for the plain path. Content fixes go through `gtmos-seo-page` and are published only after a person approves.
+**4. Read the change.** `seo_geo.get_visibility` Q gives share of voice per engine and per tracked prompt; `seo_geo.list_visibility_alerts` Q lists rank drops and AI-answer visibility drops; `seo_geo.kpis` Q the headline numbers with their previous values. The engine keeps the history, so the method's JSON file is only for the plain path. Content fixes go through `gtmos-seo-page` and are published only once approved: each follows the approval policy (by default a different person approves).
 
 ## Without GTM OS
 

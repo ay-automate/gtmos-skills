@@ -37,7 +37,7 @@ Comparison pages are public claims, so GTM OS treats them in two halves: facts a
 
 **3. Draft with the method below.** Keep competitor facts, your interpretation and your recommendation in separate places, as the evidence rules say. Run `brand.check_text` on the page copy and fix every violation. A claim about your product with no active proof is cut or marked `[proof needed]`.
 
-**4. Publish through approvals.** `seo_geo.create_tracked_page {url, targetKeywords}` tracks the live page and queues its audit. Title, meta, JSON-LD and body changes go through `seo_geo.publish_content_change` (E); a different person approves (`seo_geo.publish_queue`, `runtime.list_approvals`). Creating the page in the CMS is a manual step today.
+**4. Publish through approvals.** `seo_geo.create_tracked_page {url, targetKeywords}` tracks the live page and queues its audit. Title, meta, JSON-LD and body changes go through `seo_geo.publish_content_change` (E); it follows the approval policy, by default a different person approves (`seo_geo.publish_queue`, `runtime.list_approvals`). Creating the page in the CMS is a manual step today.
 
 **5. Keep it current.** Competitor pricing changes. `seo_geo.refresh_calendar` shows when the page is due for a re-audit; re-check every dated fact before you approve a republish.
 

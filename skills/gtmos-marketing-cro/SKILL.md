@@ -23,7 +23,7 @@ metadata:
 
 **2. Audit.** Apply the method below to the page. Copy suggestions pass `brand.check_text`; proof on the page comes from `proof.list`.
 
-**3. Change and test.** Page changes for tracked pages go through `seo_geo.publish_content_change` E (approved by a person). Test design: gtmos-analytics-experiments.
+**3. Change and test.** Page changes for tracked pages go through `seo_geo.publish_content_change` E (it follows the approval policy; by default a different person approves). Test design: gtmos-analytics-experiments.
 
 ## Without GTM OS
 

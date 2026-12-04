@@ -43,7 +43,7 @@ Ownership in GTM OS lives on the record (`ownerPrincipalId` on accounts, contact
 
 **6. Follow up.** `task.create {title, subject, dueAt, assigneePrincipalId}` puts the follow-up on the new owner's list. Messages to the lead go through `gtmos-outreach-cold-email`, proposed for approval.
 
-**7. CRM of record.** Owner fields in HubSpot or Salesforce change through `crm.update_record {recordType, recordId, fields}` (E): it proposes, a different person approves. Say "proposed", not "done", until it executes.
+**7. CRM of record.** Owner fields in HubSpot or Salesforce change through `crm.update_record {recordType, recordId, fields}` (E): it proposes, and it follows the approval policy (by default a different person approves). Say "proposed", not "done", until it executes.
 
 Quote counts from the operation results. If an SLA or speed-to-lead figure needs more data than exists, say so.
 

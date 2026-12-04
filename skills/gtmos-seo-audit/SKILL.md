@@ -1,6 +1,6 @@
 ---
 name: gtmos-seo-audit
-description: "Run a full-site SEO audit -- crawlability, indexability, canonicals, Core Web Vitals, on-page, schema, content quality and AI-search readiness -- and return a scored, prioritized action plan. With GTM OS connected it runs on the SEO & GEO engine: tracked pages, seo_geo.run_audit / scan_all_pages, the fix queue and Search Console data, and every fix is proposed for a person to approve (seo_geo.publish_content_change). Use for \"SEO audit\", \"technical SEO\", \"site audit\", \"why am I not ranking\", \"crawl issues\", \"indexing problems\", \"Core Web Vitals\", \"SEO health check\". For one URL use gtmos-seo-page; for AI answers use gtmos-seo-geo."
+description: "Run a full-site SEO audit -- crawlability, indexability, canonicals, Core Web Vitals, on-page, schema, content quality and AI-search readiness -- and return a scored, prioritized action plan. With GTM OS connected it runs on the SEO & GEO engine: tracked pages, seo_geo.run_audit / scan_all_pages, the fix queue and Search Console data, and every fix is proposed under the approval policy (seo_geo.publish_content_change). Use for \"SEO audit\", \"technical SEO\", \"site audit\", \"why am I not ranking\", \"crawl issues\", \"indexing problems\", \"Core Web Vitals\", \"SEO health check\". For one URL use gtmos-seo-page; for AI answers use gtmos-seo-geo."
 license: MIT AND Apache-2.0
 metadata:
   version: "0.1.0"
@@ -30,7 +30,7 @@ The audit runs on the **SEO & GEO engine**. Google Search Console is required fo
 
 **4. Read the results.** `seo_geo.fix_queue` Q (open issues, ranked), `seo_geo.get_recommendation` Q (*spends inline*: it calls the org's model, so quote the cost to the user and get a yes first) per page, `seo_geo.run_visibility` D for the whole-site picture (Search Console totals, top queries and pages, Ahrefs authority when connected; keep `tracked: "skip"` unless the user agrees to paid measurement), `seo_geo.kpis` Q for the engine KPIs. Every score and number in the report names the operation it came from. When Search Console has little data, say so instead of quoting rates.
 
-**5. Fix through approvals.** `seo_geo.audit_page {contentAssetId}` D generates a recommendation and proposes a fix only when there is a real issue. Title, meta, body, schema and sitemap changes go through `seo_geo.publish_content_change` E, which a different person approves; `seo_geo.undo_content_change` E reverses one. Fixes that need a developer (redirects, robots.txt, server headers, rendering) become `task.create` items with the evidence attached.
+**5. Fix through approvals.** `seo_geo.audit_page {contentAssetId}` D generates a recommendation and proposes a fix only when there is a real issue. Title, meta, body, schema and sitemap changes go through `seo_geo.publish_content_change` E, which follows the approval policy (by default a different person approves); `seo_geo.undo_content_change` E reverses one. Fixes that need a developer (redirects, robots.txt, server headers, rendering) become `task.create` items with the evidence attached.
 
 ## Without GTM OS
 

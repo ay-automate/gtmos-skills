@@ -178,7 +178,7 @@ Do not save a note. Do not store the draft body in HubSpot.
 
 ## Phase 6 — Deal updates (if deal exists)
 
-With GTM OS connected, use step 6 above: `task.create` for the reminder, `deal.move_stage` for a stage change (ask first), and `crm.update_record` (proposed, approved by a person) for any write-back to the CRM of record. The HubSpot path:
+With GTM OS connected, use step 6 above: `task.create` for the reminder, `deal.move_stage` for a stage change (ask first), and `crm.update_record` (proposed; it follows the approval policy, by default a different person approves) for any write-back to the CRM of record. The HubSpot path:
 
 After the user opens the email in HubSpot, check whether deal fields should be updated. Propose each deal-field or task change and ask before writing it.
 

@@ -37,7 +37,7 @@ Read the `gtmos-crm-pipeline-review` skill before a full pipeline review; this a
 
 **3. Flag with evidence.** Use the classification below. Every flag cites its field or record: "no activity since 2026-09-30 (account.relationship)", "economic buyer not identified (score.committee_coverage)". A transcript quote is copied word for word from `transcripts.get`, never paraphrased into quotation marks.
 
-**4. Next steps.** `task.create` D for each suggested next step on the deal, assigned to its owner. A stage move is `deal.move_stage` D or `deal.advance_stage` T, guarded by the stage machine; propose it to the owner instead of running it when the evidence is only yours. A write-back to the CRM of record is `crm.update_record` E, which a different person approves. Never change an amount, a close date or a forecast category on your own.
+**4. Next steps.** `task.create` D for each suggested next step on the deal, assigned to its owner. A stage move is `deal.move_stage` D or `deal.advance_stage` T, guarded by the stage machine; propose it to the owner instead of running it when the evidence is only yours. A write-back to the CRM of record is `crm.update_record` E, which follows the approval policy (by default a different person approves). Never change an amount, a close date or a forecast category on your own.
 
 **5. Missing people.** When coverage is thin, say which role is missing and which known contact might fill it (from `account.relationship`). Finding new people is the sales researcher's job; hand it over instead of buying data.
 

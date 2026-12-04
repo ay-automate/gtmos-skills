@@ -23,7 +23,7 @@ metadata:
 
 **2. Read.** Whole-site totals, top queries and top pages: `seo_geo.run_visibility {days}` D (*spends inline*: quote it first) (read-only at Google; leave `tracked: "skip"` to spend nothing). Striking-distance queries: `seo_geo.keyword_opportunities` Q. One page over time: `seo_geo.get_page_performance` Q. Engine KPIs: `seo_geo.kpis` Q.
 
-**3. Act.** Sitemap resubmission is a publish effect: `seo_geo.publish_content_change {contentAssetId, submitSitemap: true, sitemapUrl}` E, approved by a different person. URL inspection and the Indexing API are not GTM OS operations; do those in Search Console and record the result as a task (`task.create`).
+**3. Act.** Sitemap resubmission is a publish effect: `seo_geo.publish_content_change {contentAssetId, submitSitemap: true, sitemapUrl}` E; it follows the approval policy (by default a different person approves). URL inspection and the Indexing API are not GTM OS operations; do those in Search Console and record the result as a task (`task.create`).
 
 ## Without GTM OS
 

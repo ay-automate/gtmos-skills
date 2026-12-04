@@ -25,7 +25,7 @@ metadata:
 
 **3. Our side.** Claims about us come only from active proof (`proof.list`) and pass `brand.check_text`. Deals lost to this competitor: `records.list` on closed-lost `gtm.deal` records with their loss reasons, and the calls in `transcripts.list`.
 
-**4. Use it.** Battle cards feed gtmos-sales-enablement and gtmos-seo-competitor-pages. Publishing a comparison page is an SEO effect that a person approves.
+**4. Use it.** Battle cards feed gtmos-sales-enablement and gtmos-seo-competitor-pages. Publishing a comparison page is an SEO effect; it follows the approval policy (by default a different person approves).
 
 ## Without GTM OS
 

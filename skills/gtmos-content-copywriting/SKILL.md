@@ -26,7 +26,7 @@ metadata:
 
 **3. Write and check.** Apply the method below (the copy-editing reference covers editing passes). Run the final text through `brand.check_text` Q and fix every violation.
 
-**4. Ship.** For a tracked page, propose the change with `seo_geo.publish_content_change` E; a different person approves. Otherwise hand the copy over as a draft.
+**4. Ship.** For a tracked page, propose the change with `seo_geo.publish_content_change` E; it follows the approval policy (by default a different person approves). Otherwise hand the copy over as a draft.
 
 ## Without GTM OS
 

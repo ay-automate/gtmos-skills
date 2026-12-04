@@ -37,7 +37,7 @@ Programmatic pages are planned here and measured by the **SEO & GEO engine**. GT
 
 **3. Track what you launch.** For each live page, `seo_geo.create_tracked_page {url, targetKeywords}` records it and queues its first audit. For a large set, track the hub pages and a representative sample per template, then `seo_geo.scan_all_pages` audits every tracked page in one batch.
 
-**4. Fix through approvals.** `seo_geo.fix_queue` lists crawl, index and on-page issues per page; titles, meta descriptions, JSON-LD and body edits go through `seo_geo.publish_content_change` (E), which a different person approves (`seo_geo.publish_queue`, `runtime.list_approvals`). Bulk page creation in the CMS is not a GTM OS operation yet; publishing new pages through a CMS connection is planned. In dry mode every publish stays a proposal.
+**4. Fix through approvals.** `seo_geo.fix_queue` lists crawl, index and on-page issues per page; titles, meta descriptions, JSON-LD and body edits go through `seo_geo.publish_content_change` (E), which follows the approval policy: by default a different person approves (`seo_geo.publish_queue`, `runtime.list_approvals`). Bulk page creation in the CMS is not a GTM OS operation yet; publishing new pages through a CMS connection is planned. In dry mode every publish stays a proposal.
 
 **5. Measure.** `seo_geo.kpis {windowDays}` gives indexed share, clicks and impressions with a reason when a value is null; `seo_geo.get_page_performance` gives one page's history; `seo_geo.refresh_calendar` shows which pages are due for a re-audit. Report "not enough data yet" for pages younger than a few weeks.
 

@@ -17,18 +17,18 @@
     },
     {
       "path": "agents/competitive-analyst.md",
-      "sha256": "b9a5d58a9aeca5ba876d69289c680013b07056b5c29e059194fd53fbbfb3c0a3",
-      "bytes": 10862
+      "sha256": "f4f05d22610857f659bc0e74dbe4eb2a96cbfdeabee9d65d942c74c1b2c766b0",
+      "bytes": 10919
     },
     {
       "path": "agents/content-strategist.md",
-      "sha256": "dbaee6deb531a94073ef1eb4d24427453b176392c2284428ba231b7870bf4a27",
-      "bytes": 12739
+      "sha256": "9ae3d2e1fa1d3021d0fb493c008dd6cb37fb9f8f38fd53a3ef5598dd5bea270d",
+      "bytes": 12834
     },
     {
       "path": "agents/customer-success-manager.md",
-      "sha256": "83c1e898277af9c9c6aa4258c78ff81c265ec04611b9c15619c7150a65c56256",
-      "bytes": 12184
+      "sha256": "1bb6def261133c7596dec8f501b2c29763f1acb9da30646126a999b5a00db0e7",
+      "bytes": 12225
     },
     {
       "path": "agents/data-steward.md",
@@ -37,8 +37,8 @@
     },
     {
       "path": "agents/deal-reviewer.md",
-      "sha256": "61417285870c03b706f7cd2dec74207c0522cf2c1812b87b5262f73c28f7670b",
-      "bytes": 13743
+      "sha256": "ee40f15e3fa35812d244846f4ac93a6b5d713e6604dd60aac44f3b7df702976d",
+      "bytes": 13784
     },
     {
       "path": "agents/eval-reviewer.md",
@@ -62,8 +62,8 @@
     },
     {
       "path": "agents/seo-refresher.md",
-      "sha256": "ea7c2f04ba476b8a307d327dd75f3eeb7924f1e46bffd20b586895cac97c3d36",
-      "bytes": 14012
+      "sha256": "2fb5f715f5a2680c76879a89be71c2f31bfd2ef098e175059aca0b77e2762e59",
+      "bytes": 14128
     },
     {
       "path": "licenses/Apache-2.0-HubSpot-agent-cli-skills.txt",
@@ -397,8 +397,8 @@
     },
     {
       "path": "skills/gtmos-analytics-gtm-report/SKILL.md",
-      "sha256": "cabe6e0a0be636b41ed32ba791b2192dff52831dd1bf97025574c2e271d7c59e",
-      "bytes": 11626
+      "sha256": "0229bf2b7d8e4399d9567cced658394c264e59284ad4e260b96041b956a5ea3a",
+      "bytes": 11677
     },
     {
       "path": "skills/gtmos-analytics-gtm-report/references/zapier-campaign-postmortem.md",
@@ -492,8 +492,8 @@
     },
     {
       "path": "skills/gtmos-content-copywriting/SKILL.md",
-      "sha256": "7e363d9d945bffe87118a82306d8f8fdd62fef80ed1b9c417f9d7e5d5d88bc06",
-      "bytes": 17929
+      "sha256": "1206d1bcb1694a52fe84d733524ca9b0e5c674de4cc7ca075214b0a3d7b18248",
+      "bytes": 17973
     },
     {
       "path": "skills/gtmos-content-copywriting/references/ai-tells.md",
@@ -612,13 +612,13 @@
     },
     {
       "path": "skills/gtmos-crm-forecast/SKILL.md",
-      "sha256": "0c621be8e1eeab1b4709bd4b437346a118356aa9c1100fee2caecb3c86545388",
-      "bytes": 12000
+      "sha256": "608a0ca1301576b6736b1434f0ff7529eef190383689ed1a26aef0d25404edd5",
+      "bytes": 12035
     },
     {
       "path": "skills/gtmos-crm-pipeline-review/SKILL.md",
-      "sha256": "b893242bc511a0b00bfef7017f21cda73423f39e2484bb95e0d0db50c92c2d91",
-      "bytes": 9316
+      "sha256": "f83d996b8454f03c0d6847450b65b6b0aedbe6a4503548ec0bafde78b0e0b107",
+      "bytes": 9357
     },
     {
       "path": "skills/gtmos-crm-pipeline-review/references/salesforce-pipeline-review.md",
@@ -642,8 +642,8 @@
     },
     {
       "path": "skills/gtmos-leads-inbound-triage/SKILL.md",
-      "sha256": "6ce90d90a9fcfae9405a4effbd336d8b59377817a2efa204aa0f9c8ce06e4624",
-      "bytes": 11862
+      "sha256": "7943ab3fa3771770baf2ba3f2769dbbd066f8624815c8f33eda2c2f99c01ce0b",
+      "bytes": 11910
     },
     {
       "path": "skills/gtmos-leads-inbound-triage/references/looot-gtm-inbound-lead-enrichment.md",
@@ -822,8 +822,8 @@
     },
     {
       "path": "skills/gtmos-marketing-cro/SKILL.md",
-      "sha256": "df47725f98114e66d6e651d7983a32cd72925ee752bb6f0cbafd3837d614ba46",
-      "bytes": 9101
+      "sha256": "99be1768e390f6da03321677bd259eb43e8e23a40beab13805b4ea78e14a5d70",
+      "bytes": 9151
     },
     {
       "path": "skills/gtmos-marketing-cro/references/experiments.md",
@@ -1107,8 +1107,8 @@
     },
     {
       "path": "skills/gtmos-research-competitor/SKILL.md",
-      "sha256": "466256957037d2e0ac7c994eedf0785a97f59cb1b7fe2fddbb7e91ec4e80d710",
-      "bytes": 20478
+      "sha256": "7915af377bbaffaf4150769be90a02c68e9ce122253c47fca76488c2bbd1af7e",
+      "bytes": 20528
     },
     {
       "path": "skills/gtmos-research-competitor/references/templates.md",
@@ -1167,8 +1167,8 @@
     },
     {
       "path": "skills/gtmos-routing-lead-ownership/SKILL.md",
-      "sha256": "63961c744be6f86c2da44cfc5d655f700fca41124016be9a8f9ce1d2a6b47877",
-      "bytes": 10420
+      "sha256": "1fa823566529388d8b847b2645140f0f993dbc10d75fb8c4479b932bb7c59c1f",
+      "bytes": 10468
     },
     {
       "path": "skills/gtmos-routing-lead-ownership/references/hubspot-team-ownership.md",
@@ -1182,8 +1182,8 @@
     },
     {
       "path": "skills/gtmos-sales-call-prep/SKILL.md",
-      "sha256": "15e9b88268f255d1ed4501b56dd2c64a2cba8b725ab2a1fbfb87576c4f4f35cb",
-      "bytes": 12630
+      "sha256": "997bffbf3f1b196958cbbeb9b6cc54c445fb8b588474577f846173341985e21c",
+      "bytes": 12681
     },
     {
       "path": "skills/gtmos-sales-enablement/SKILL.md",
@@ -1227,8 +1227,8 @@
     },
     {
       "path": "skills/gtmos-sales-follow-up/SKILL.md",
-      "sha256": "dfd4a482cfaa04182fb8a4b406faadaf86156927d9ed5d6581f32b2e7d68f6cf",
-      "bytes": 13644
+      "sha256": "48de927d295ddeb2d8c4fc259e9758e9f745df972c0d6b30c4dab94119d569f2",
+      "bytes": 13694
     },
     {
       "path": "skills/gtmos-sales-win-loss/SKILL.md",
@@ -1252,8 +1252,8 @@
     },
     {
       "path": "skills/gtmos-seo-audit/SKILL.md",
-      "sha256": "1f3e1ad0ddeb0f5536c0062d3125976bfe5999be5ab456f8b7410eaa8a76d6fc",
-      "bytes": 13325
+      "sha256": "deea4fb3319fe5ae2ddf4aa105483aea164d58e4389ecb52ff67e27fdf72deaa",
+      "bytes": 13368
     },
     {
       "path": "skills/gtmos-seo-audit/references/corey-seo-audit.md",
@@ -1347,8 +1347,8 @@
     },
     {
       "path": "skills/gtmos-seo-competitor-pages/SKILL.md",
-      "sha256": "19b92b366b3e92b788c94bf465947afacfa96a725a0972c747d5cf8b8772d032",
-      "bytes": 17326
+      "sha256": "4e8a22840f25e2e4fd231375f6d3e824e620910aa6e1418ef725b4e20383cb32",
+      "bytes": 17369
     },
     {
       "path": "skills/gtmos-seo-competitor-pages/references/content-architecture.md",
@@ -1367,13 +1367,13 @@
     },
     {
       "path": "skills/gtmos-seo-competitor-serp-watch/SKILL.md",
-      "sha256": "7d17aaa6d3b9afb2d671ce0369a72b4c791e1a7edfb632c82e64b6845c708651",
-      "bytes": 7728
+      "sha256": "a4c4307da7e6b4de17c537a5ddd147e8c2c9068695abc3ada02fb40e02494070",
+      "bytes": 7793
     },
     {
       "path": "skills/gtmos-seo-content-brief/SKILL.md",
-      "sha256": "e57f79a2e5eeb22082eda86a5f0863f2feeb3fca55faa11e814befe97d88f670",
-      "bytes": 15238
+      "sha256": "8856f5a00e2dcf2f90f0a60eb31b7c11735dc2cc29aec3358eb86f753da82208",
+      "bytes": 15281
     },
     {
       "path": "skills/gtmos-seo-content-brief/references/excluded-domains.md",
@@ -1407,8 +1407,8 @@
     },
     {
       "path": "skills/gtmos-seo-engine/SKILL.md",
-      "sha256": "333f46d32b1bd05fba6975830a41436acb2ae706677be2d5f1b12aa79b9f2eaf",
-      "bytes": 14038
+      "sha256": "4ba27ca7707fbca18db6a344ce7717d706466f9c2d41d5caf038f2450ae91c33",
+      "bytes": 14088
     },
     {
       "path": "skills/gtmos-seo-engine/references/backlink-quality.md",
@@ -1612,8 +1612,8 @@
     },
     {
       "path": "skills/gtmos-seo-page/SKILL.md",
-      "sha256": "d1496a27322a6a62563bcbeaf333f64e09d8b1b004ccd1cebf0e2e7e494dc7f0",
-      "bytes": 8746
+      "sha256": "56dd3d3951ff95331d98053a3bc2f4d9b7efccbe4b4e3b68f57fe69942280590",
+      "bytes": 8792
     },
     {
       "path": "skills/gtmos-seo-page/references/seo-seo-content.md",
@@ -1627,8 +1627,8 @@
     },
     {
       "path": "skills/gtmos-seo-programmatic/SKILL.md",
-      "sha256": "a5cc01091f6dd1979342c8e22220a9c6d9f4d5c671864fb0305633b0f076c1eb",
-      "bytes": 12899
+      "sha256": "a2b44966f573c861d205de6fb14c50111eaad95a832693919271ab430d08791c",
+      "bytes": 12939
     },
     {
       "path": "skills/gtmos-seo-programmatic/references/implementation-platforms.md",
@@ -1647,8 +1647,8 @@
     },
     {
       "path": "skills/gtmos-seo-schema/SKILL.md",
-      "sha256": "969e33f50ad5b1c0c3921ea62227eae8699500936eeb5d8b8f28215d024c3552",
-      "bytes": 13269
+      "sha256": "ea326ae588f482710cc0603f91293711330023444f26e3cb0d493f81b955fb79",
+      "bytes": 13334
     },
     {
       "path": "skills/gtmos-seo-schema/references/corey-schema.md",
@@ -1682,8 +1682,8 @@
     },
     {
       "path": "skills/gtmos-seo-search-console/SKILL.md",
-      "sha256": "0e42806be02e19b7e207f93e5a62a60d328a1b109c3091b1806e5e714d68832f",
-      "bytes": 18490
+      "sha256": "22861562e85519f2e6c5eab41c58a1a15fa7f2eafd0b990926505889dd4663d8",
+      "bytes": 18531
     },
     {
       "path": "skills/gtmos-seo-search-console/references/auth-setup.md",
