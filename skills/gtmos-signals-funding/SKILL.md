@@ -21,7 +21,7 @@ metadata:
 
 > **Spend.** Quote first (`capability.quote`, or `estimate: true`), show the user the total, and run only after a yes that covers exactly that run; pass the quoted amount as the run's cap. The operations marked *spends inline* below run only after a person approved a quote for that exact run (rule 8); without that yes, hand the run to a person.
 
-**1. Use what the scan found.** `signals.feed {kinds: ["funding"]}` Q returns funding signals with their evidence; `signals.scan_status` Q shows recent scans. For target accounts, `signals.scan_now {accountIds, maxCostUsd, capabilities: ["research.news", "enrich.company"]}` D (owner or admin; *spends inline*; refused in dry mode) refreshes them with only the news and company lookups that funding signals come from.
+**1. Use what the scan found.** `signals.feed {kinds: ["funding"]}` Q returns funding signals with their evidence; `signals.scan_status` Q shows recent scans. For target accounts, `signals.scan_now {accountIds, maxCostUsd, capabilities: ["research.news", "enrich.company"]}` D (owner or admin; *spends inline*; refused in dry mode) refreshes them with only the news and company lookups that funding signals come from (one the workspace's scan is not configured to run is refused: the filter only narrows it).
 
 **2. Discover a segment.** Quote `capability.quote {capability: "research.news", args: {query}}` per query and `enrich.company` per company found; show the total and run `capability.acquire` on a yes (*spends inline*). Dedupe companies across queries before enriching, and check `records.search` by domain: an existing account gets a signal, not a new record.
 

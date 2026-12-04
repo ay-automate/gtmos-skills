@@ -4,7 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## 0.6.5 (for GTM OS 0.3.3)
 
-Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`6bc1126c6`: PRs #222, #224, #225, #226, #227, #228, #229, #230, #231, #232, #233, #234, #235, #236, #237, #238, #239 and #240). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say), #228 (the workspace colour in the console), #234 (the console's upgrade banner names the commands, and `gtm upgrade` ends with a restart checklist) #235 (the held-reindex banner's colours) and #239 (a Next step card on Mission Control > Today, with no new operation) needed no skill change.
+Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`d471a37b9`: PRs #222, #224, #225, #226, #227, #228, #229, #230, #231, #232, #233, #234, #235, #236, #237, #238, #239, #240, #241, #242, #243, #244, #245 and #246). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say), #228 (the workspace colour in the console), #234 (the console's upgrade banner names the commands, and `gtm upgrade` ends with a restart checklist) #235 (the held-reindex banner's colours), #239 (a Next step card on Mission Control > Today, with no new operation), #241 (small fixes in the console and in the CLI's restore help) and #245 (internal checks) needed no skill change.
 
 Console locations, as GTM OS main names them:
 
@@ -55,6 +55,12 @@ Paid lookups and signal scans (GTM OS 0.3.3, PRs #236, #237 and #238):
 Passkeys for sensitive grants (GTM OS 0.3.3, PR #240):
 
 - `gtmos-setup` (rendered by the CLI) says that the step-up factors in the console's Settings > Security (passkeys, new in GTM OS 0.3.3, and the authenticator app) are the person's own: the agent never adds, uses or removes one for them, not even with a browser tool or a virtual authenticator, and never asks for an authenticator code. Their operations refuse agent keys. Passkeys are opt-in, never asked at sign-in, and nothing requires one yet.
+
+Sequences, the Unipile v2 move and the signal scan (GTM OS 0.3.3, PRs #242, #243, #244 and #246):
+
+- `gtmos-outreach-sequences` lists the merge fields a step template takes, now with the org's custom fields (`{{custom.<field>}}` from the contact, `{{account.custom.<field>}}` from its company, in email and LinkedIn steps), the `{{field|default}}` default, the refusal of an unknown or undefined field when the plan is written or signed, and the held step when a contact has no value and no default. Its worked example used `{{companyName}}`, which GTM OS refuses; it is `{{company}}` now. `gtmos-outreach-linkedin` says a LinkedIn note and message take the same merge fields. The GTM OS CLI's skill contract test lists `account.custom` as the prefix of a merge token, not an operation (in the 0.6.5 CLI patches).
+- `unipile` (rendered by the CLI): accounts copied from v1 to v2 are matched by `outreach.linkedin_v2_mapping` (read only) and moved by `outreach.propose_linkedin_v2_mapping`, which proposes the matched lane seat changes as one change set that a person approves, runs and signs. v1 keeps sending until then, unmatched and ambiguous seats are never changed, and a person sets the v2 connection's default account on the Unipile card, where owners and admins also find the same plan. This replaces copying the new ids by hand.
+- `gtmos-engine-catalog` (rendered by the CLI): the Signal scan card is on the console's Signals page (#243), and a `capabilities` filter only narrows the workspace's configured scan, so a lookup the scan is not configured to run is refused (#244). `gtmos-signals-hiring` and `gtmos-signals-funding` say the same.
 
 Content fixes:
 

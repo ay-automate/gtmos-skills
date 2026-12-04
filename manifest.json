@@ -627,8 +627,8 @@
     },
     {
       "path": "skills/gtmos-engine-catalog/SKILL.md",
-      "sha256": "5ee5c6794989a462cc7c550ffb8be0f4ba39dd927b6f398182b31600a2d701b6",
-      "bytes": 32177
+      "sha256": "8103637532b5aa90b943520e13651197161f6e31b875dd9912f079d987f5c310",
+      "bytes": 32326
     },
     {
       "path": "skills/gtmos-leads-buying-committee/SKILL.md",
@@ -1082,13 +1082,13 @@
     },
     {
       "path": "skills/gtmos-outreach-linkedin/SKILL.md",
-      "sha256": "5e29a5fef5ec20f6e32f073c9652f74debc6c5a38a2fda85d6dd7f496b430200",
-      "bytes": 7293
+      "sha256": "6ce020f52530a3662c268ba3e286bd76c9093200b10d2e56f579486c72eeb17c",
+      "bytes": 7430
     },
     {
       "path": "skills/gtmos-outreach-sequences/SKILL.md",
-      "sha256": "9546ffba390da5389537f4253b0d7d5a390b9745c33c993c1250d382d5c88dae",
-      "bytes": 11035
+      "sha256": "e03562473ab2d515c2e8a98dadfd75aa49a72f572c079d30e7430198f123bd1a",
+      "bytes": 11714
     },
     {
       "path": "skills/gtmos-research-account/SKILL.md",
@@ -1792,13 +1792,13 @@
     },
     {
       "path": "skills/gtmos-signals-funding/SKILL.md",
-      "sha256": "39721217602593fc9a872cb17eaab3e65ae663a6f6ec0c25ad2e75bbea73f1d1",
-      "bytes": 7472
+      "sha256": "5a5154e0ffc83c2c23905dcf4d7c6c65abeec83488fcb30282903bd7cce73ce0",
+      "bytes": 7563
     },
     {
       "path": "skills/gtmos-signals-hiring/SKILL.md",
-      "sha256": "d96b00bfe0eb03752b04582bc3fdcc0ce057637caf57ee232b9208d7f151e9bc",
-      "bytes": 7791
+      "sha256": "0d0e315c873d485607765db881448f0874a3e61f9ea5d90390d3712e8cf7c935",
+      "bytes": 7894
     },
     {
       "path": "skills/gtmos-signals-job-changes/SKILL.md",
@@ -1957,8 +1957,8 @@
     },
     {
       "path": "skills/unipile/SKILL.md",
-      "sha256": "91714ee2005920b412b471cca16fcc469fa25e3bf5bfd985701f82f22fb17638",
-      "bytes": 7768
+      "sha256": "de03883252f02e2a99640b4263f6018c6b32e8e956a2441f8e3a28f7d35014eb",
+      "bytes": 8870
     },
     {
       "path": "skills/webform/SKILL.md",

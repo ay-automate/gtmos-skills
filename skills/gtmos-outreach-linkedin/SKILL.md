@@ -25,7 +25,7 @@ metadata:
 
 **3. Propose the send.** `outreach.send_message` E on an activated LinkedIn lane proposes; a different person approves. Over a seat cap a send is held until room opens, never dropped (`policy.trust_holds.list` Q shows held actions). Suppression, consent and the first-degree snapshot (no connection request to an existing connection) are checked before it goes.
 
-**4. In a sequence.** A LinkedIn step in a `definition.sequence` (`gtmos-outreach-sequences`) sets `linkedin.action`: `connect_then_message` sends the note, waits for the accept (`acceptWait`, then the next step or an exit) and only then the message. A reply on LinkedIn or email stops every channel for that person. `outreach.step_stats` Q measures each LinkedIn step like an email step.
+**4. In a sequence.** A LinkedIn step in a `definition.sequence` (`gtmos-outreach-sequences`) sets `linkedin.action`: `connect_then_message` sends the note, waits for the accept (`acceptWait`, then the next step or an exit) and only then the message. A reply on LinkedIn or email stops every channel for that person. `outreach.step_stats` Q measures each LinkedIn step like an email step. The note and the message take the same merge fields as an email step, the org's custom fields included (see `gtmos-outreach-sequences`).
 
 ## Without GTM OS
 

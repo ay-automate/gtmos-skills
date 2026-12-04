@@ -53,6 +53,7 @@ Version 0.6.5 is written for GTM OS 0.3.3. Highlights:
 - **Dry Mode holds the search reindex.** While Dry Mode is on, a search reindex calls no embedding provider and spends nothing. Once Dry Mode is off, run the reindex again (Settings > Search index > Reindex now) to build the held vectors; until then a new workspace's search is full-text only.
 - **The owner password leaves `.env`.** GTM OS keeps it in your OS credential store (or a sealed private file) outside the workspace, and setup tells you to see it yourself, in your own terminal, with `gtm login --instance instance --as owner --reveal`. An older install keeps working and is told how to move it.
 - **Paid lookups and signal scans.** Repeating a paid lookup with the same idempotency key returns the first result at no cost. A signal scan can run only the lookups you name (for example only job postings), and an owner or admin can pause the daily scan.
+- **Custom fields in sequences, and the Unipile v2 move.** A sequence step can use the contact's and the company's custom fields as merge fields, and LinkedIn seats move from Unipile v1 to v2 through a proposed mapping instead of copying account ids by hand.
 
 The full list is in [CHANGELOG.md](CHANGELOG.md).
 
