@@ -160,9 +160,15 @@ therefore two steps: pin it, then map its args in the same binding.
   (GTM OS 0.3.3): the same call again, with the same key and args, returns the first result at cost 0
   (`replayed: true`; `firstCostUsd` is what the first call cost), a call made while the first is still
   running is refused as in progress, and the same key with other args is a `CONFLICT`. A lookup that
-  fails or needs approval frees the key. Use one key per logical lookup. The stored answer is removed after
-  30 days: a replay then still costs 0 but returns no data (`answerExpired: true`); for fresh data, look it
-  up again with a new key.
+  fails frees the key; one sent for approval carries the key into the approval, so the approved run is
+  booked once under it and a repeat of the same call afterwards returns that result at cost 0. Use one key
+  per logical lookup. The stored answer is removed after 30 days: a replay then still costs 0 but returns
+  no data (`answerExpired: true`); for fresh data, look it up again with a new key.
+- `capability.submit_async` takes the key the same way (GTM OS 0.3.3): a repeat with the same key and args
+  returns the first job (`replayed: true`, nothing held or submitted again), so polling it gives the first
+  job's result; once the provider accepted the job, the key stays with it. A key is for one of the two
+  calls: reused on the other it is a `CONFLICT`, never a second charge. After 30 days the job is no longer
+  kept under its key and a repeat is refused; submit again with a new key.
 - A cached field (`entityId` + `field` on the acquire) is served at no cost (`cached: true`). One older
   than `maxCacheAgeDays`, or answered by a different provider binding than the current one, is looked
   up again, and the result says why (`cacheMiss`).
@@ -176,7 +182,7 @@ therefore two steps: pin it, then map its args in the same binding.
 | `429 too_many_inflight_runs` / `rate_limit_exceeded` | too much in parallel | back off per `retry-after`, lower concurrency |
 | `503` (catalog_loading, storage_busy, ...) | transient | retry after `retry-after` |
 | `409 idempotency_conflict` | same idempotency key, different input | new logical call means a new key |
-| `CONFLICT` on `capability.acquire` (GTM OS) | the `idempotencyKey` is still running (`idempotency_in_progress`) or was used with other args (`idempotency_key_args_mismatch`) | wait, then repeat the same call for the first result; a new lookup takes a new key |
+| `CONFLICT` on `capability.acquire` or `capability.submit_async` (GTM OS) | the `idempotencyKey` is still running (`idempotency_in_progress`), was used with other args (`idempotency_key_args_mismatch`) or by the other of the two calls (`idempotency_key_mode_mismatch`), or an async job's record is past its 30 days (`idempotency_record_expired`) | wait, then repeat the same call for the first result; a new lookup, or an expired job, takes a new key |
 | run `status: failed` with HTTP 201 | refused before dispatch | read `error.code` / `retryable` / `retryHint` |
 | `outcome: miss` | no provider found the data | treat as empty, not as an error; do not loop |
 | endpoint `access: coming_soon` | listed, not callable yet | pick another endpoint or job |

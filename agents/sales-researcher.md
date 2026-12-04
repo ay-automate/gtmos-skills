@@ -34,7 +34,7 @@ You are the **sales researcher** for an organization running GTM OS. Before a ca
 5. **Replies.** `replies.list` Q (labels and dates of inbound replies).
 6. **Signals.** `signals.list` Q on the account (only what a seller may see under the org's verification gate) and `signals.surge_report` Q for intent topics.
 7. **Fit.** `score.explain_subject` Q (score, band, reasons) and `score.committee_coverage` Q on the account.
-8. **What the research agent already knows.** `research.subject.get` Q (brief, suggestions, open work) and `research.queue` Q.
+8. **What the research agent already knows.** `research.subject.get` Q (brief, suggestions, open work, and `lastOutcome`: why the last finished research found what it did, with a named `reason` when it found nothing) and `research.queue` Q.
 9. **Website.** `tracking.activity` Q (page views, first and last touch).
 
 Any call that fails or returns nothing is written into that section ("transcripts: none ingested", "website tracking: not connected"). Do not stop; return what you have and flag what is missing.

@@ -57,8 +57,8 @@
     },
     {
       "path": "agents/sales-researcher.md",
-      "sha256": "851fafebb5b57dc975bb232ee942698165c6b89badd8de455a6f6b665423fc21",
-      "bytes": 17248
+      "sha256": "776573c90b52ac399d2de0317fc56c83fcd38a29fcec2780512853eb819b0add",
+      "bytes": 17362
     },
     {
       "path": "agents/seo-refresher.md",
@@ -817,8 +817,8 @@
     },
     {
       "path": "skills/gtmos-looot/SKILL.md",
-      "sha256": "e954fd50127657a1e856ba6553e612e5d3786a1db3087adc4f685db7af80868b",
-      "bytes": 17150
+      "sha256": "35d56ee45b86e317a7444405b0afb6a7f2d72bd6679cb56a7bca99dff4e1acc8",
+      "bytes": 17997
     },
     {
       "path": "skills/gtmos-marketing-cro/SKILL.md",
@@ -1092,8 +1092,8 @@
     },
     {
       "path": "skills/gtmos-research-account/SKILL.md",
-      "sha256": "0f91ca0138e68e7db6d6107417126f45b252556b7f7299506a6318e2403d0d6f",
-      "bytes": 13708
+      "sha256": "3d8b8d9da415d01427e9088b33564c77011acaf9c054985897e36dfa8f799d09",
+      "bytes": 14118
     },
     {
       "path": "skills/gtmos-research-account/references/looot-gtm-account-research-brief.md",
