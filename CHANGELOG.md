@@ -4,7 +4,7 @@ All notable changes to this repository. Versions follow [Semantic Versioning](ht
 
 ## 0.6.5 (for GTM OS 0.3.3)
 
-Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`6a89a4325`: PRs #222, #224, #225, #226, #227, #228, #229 and #230). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say) and #228 (the workspace colour in the console) needed no skill change.
+Built on 0.6.4 as released. Every behaviour documented here is merged on GTM OS main (`8787ca4a5`: PRs #222, #224, #225, #226, #227, #228, #229, #230 and #231). Skills marked as rendered by the CLI are generated from the GTM OS CLI source; their new text reaches that source with the GTM OS change that moves the CLI to this release (the 0.6.5 CLI patches), so they match the CLI once that change merges. #222 (upgrade help), #227 (new organizations start with Dry Mode on, every engine dry and paid or outward job kinds off, as the skills already say) and #228 (the workspace colour in the console) needed no skill change.
 
 Console locations, as GTM OS main names them:
 
@@ -32,6 +32,10 @@ LinkedIn in sequences (GTM OS 0.3.3, PR #230):
 
 - `gtmos-engine-catalog` (Outreach): one sequence can mix email and LinkedIn steps. `sequence.create` and `sequence.update` take `lanes: { email, linkedin }`, and each step's draft binds the lane of its channel. A sequence whose steps use a channel without a lane is refused with the plain reason ("needs a LinkedIn lane for steps 2 and 4"), and at run time such a step is held with the fix. A reply on either channel ends the sequence for that person. `sequence.members` returns `heldDraft` for a held step, and an explicit `laneKey` on `outreach.send_message` wins over the lane stamped on the draft (recorded as `laneChange`) and must be of the message's channel. `outreach.linkedin_seats` now shows who accepted LinkedIn's high risk and when. `gtmos-outreach-sequences` binds a plan with email and LinkedIn steps with `lanes` instead of `lane`.
 - `unipile` and `gtmos-engine-catalog`: an agent cannot accept LinkedIn's high risk. Asked to, it says that an owner or admin accepts it in Settings > Safety > High-risk channels or on the Unipile card (Integrations > Other). There is no operation to withdraw an acceptance. Both are rendered by the CLI.
+
+CRM sync status (GTM OS 0.3.3, PR #231):
+
+- `composio` (rendered by the CLI) lists a CRM sync run's statuses, with the new `partial` ("Partly synced": some objects synced, and `failedObjects` names each object that could not be read, with the plain reason; the next run reads it again). A failure of one object leaves the others synced; a key, expiry, rate-limit or setup failure stops the whole run. `key_missing_permissions` on a sync (the integrations service answered 403) means the project key cannot run tools: a person creates a key with full project access and pastes it in Integrations > Apps. `connection` in `crm.sync_status` is the account the sync uses, and a `rollbackNote` only says an earlier connection is kept for rollback safety. The run's `externalLogId` is for support. Verifying live now asks for a recent `succeeded` run.
 
 Content fixes:
 

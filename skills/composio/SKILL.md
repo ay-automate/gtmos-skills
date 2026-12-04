@@ -51,12 +51,16 @@ tool and checking an account -- not a side door for production writes.
    company is a prospect only with evidence (a deal, a lifecycle stage past lead, a lead a person
    created or an assigned owner), a customer for a customer lifecycle stage, otherwise other. Quote the
    status line as it reads ("N read, M mirrored, K not mirrored"); records a person archived in GTM OS
-   are counted as archived, not as unchanged.
+   are counted as archived, not as unchanged. A run's status is one of `succeeded`, `succeeded_empty` (it read
+   nothing: check it is the right workspace), `partial` ("Partly synced": some objects synced, and
+   `failedObjects` names each object it could not read, with the plain reason; the next run reads it again),
+   `failed`, `not_configured` or `paused`. `connection` is the account the sync uses; a `rollbackNote` only says
+   an earlier connection is kept for rollback safety, never what the sync uses.
 6. **Write-back** -- updating a record in their CRM is `crm.update_record {recordType, recordId,
    fields}`: an **E-class effect**, proposed, approved by a different human, reversible with
    `crm.undo_update_record {approvalId}`. Never write to the CRM any other way.
 7. **Verify live** -- `integrations.status` shows the app account active, `crm.sync_status` a recent
-   success, and `instance.readiness` the CRM seam live.
+   `succeeded` run (a `partial` run still has objects it could not read), and `instance.readiness` the CRM seam live.
 8. **Check completeness** -- `sync.completeness.run` counts every object at the CRM (HubSpot search
    total, Salesforce COUNT(), Pipedrive deals summary; else the last complete read) and flags what is
    mirrored below the org threshold (default 60%); `sync.parity_check` compares a live sample field by
@@ -213,6 +217,12 @@ Composio through GTM OS, and if installed it must not be used to bypass the GTM 
   Settings > Developer (Claude Code preset) or `gtm token create --scopes ...,connection.manage`.
 - **`crm.settings.set` refused**: no active connected account for that CRM app -- connect it in Integrations > Apps first.
 - **Sync already running**: one sync per org; wait and read `crm.sync_status`.
+- **Sync partial or failed** (`crm.sync_status`): read the run's `failedObjects` (object and plain reason).
+  A failure of one object (for example its tool failed, an unreadable answer, or the CRM says the object does
+  not exist in that workspace) leaves the other objects synced (`partial`); a key, expiry, rate-limit or
+  setup failure stops the whole run (`failed`). `key_missing_permissions` (the integrations service answered
+  403) means the project key cannot run tools: a person creates a key with full project access and pastes it in
+  Integrations > Apps (never in chat). Give support the run's `externalLogId` when there is one.
 - **`crm.update_record` FORBIDDEN / pending**: it is an approval -- a different human approves it
   under Needs a human; you never approve your own proposal.
 - **Rate limit (429)**: Composio limits per organisation (Hobby 2,000 req/min, Pro 10,000); back off.
