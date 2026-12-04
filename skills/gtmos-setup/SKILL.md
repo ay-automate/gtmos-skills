@@ -23,9 +23,9 @@ Conventions used below:
   same call.
 - Passwords and `.env`: never print or ask for the owner password, and never read a `.env` file (do not
   open, `cat`, `sed` or `grep` it; this workspace's `.claude/settings.json` refuses any command that
-  names a `.env` file or the gtm secret folder). Since GTM OS 0.3.3 `gtm setup` keeps the owner
-  password (and a team approver's) out of `.env`: in the OS credential store or, where there is none,
-  in a sealed private file in the gtm config folder (`owner-secrets`), outside this workspace.
+  names a `.env` file or the secret folder below). Since GTM OS 0.3.3 `gtm setup` keeps the
+  owner password (and a team approver's) out of `.env`: in the OS credential store or, where there is
+  none, in a sealed private file in the CLI's config folder (`owner-secrets`), outside this workspace.
   Never open that folder or read the password from the OS store. The owner sign-in is
   `gtm login --instance <instance dir>`: the CLI finds the password itself and never prints it.
 - You NEVER read, use or ask for the approver's password. You never approve anything.
