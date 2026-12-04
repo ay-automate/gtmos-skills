@@ -1,6 +1,6 @@
 ---
 name: gtmos-ops-marketing-loops
-description: "Turn recurring GTM work into loops that run on a schedule or a trigger -- signal sweeps, reply triage, content refresh, pacing checks, weekly reports -- as GTM OS plays and agent triggers that propose work and wait for a person. With GTM OS connected it builds definition.play automations (event, schedule, segment, metric or webhook triggers), simulates them with play.simulate before anything runs, and lists the approvals they create. Use for \"marketing loop\", \"automate this weekly\", \"recurring workflow\", \"run this every day\", \"agent on a schedule\", \"trigger when\", \"always-on outbound\", \"play\"."
+description: "Turn recurring GTM work into loops that run on a schedule or a trigger -- signal sweeps, reply triage, content refresh, pacing checks, weekly reports -- as GTM OS plays and agent triggers that propose work under the approval policy. With GTM OS connected it builds definition.play automations (event, schedule, segment, metric or webhook triggers), simulates them with play.simulate before anything runs, and lists the approvals they create. Use for \"marketing loop\", \"automate this weekly\", \"recurring workflow\", \"run this every day\", \"agent on a schedule\", \"trigger when\", \"always-on outbound\", \"play\"."
 license: MIT
 metadata:
   version: "0.2.0"

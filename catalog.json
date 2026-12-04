@@ -74,7 +74,7 @@
     { "name": "gtmos-content-social", "category": "content", "origin": "adapted", "summary": "LinkedIn and social content, scheduling and engagement triage." },
     { "name": "gtmos-content-brand-voice", "category": "content", "origin": "adapted", "summary": "Codify the brand voice as a signed definition and check copy against it." },
     { "name": "gtmos-content-claims-gate", "category": "content", "origin": "adapted", "summary": "Check every claim in a piece of copy against the proof library: keep, rewrite or cut, and say what proof would restore it." },
-    { "name": "gtmos-ops-marketing-loops", "category": "agents", "origin": "adapted", "summary": "Turn recurring GTM work into plays and agent triggers that propose and wait for a person." },
+    { "name": "gtmos-ops-marketing-loops", "category": "agents", "origin": "adapted", "summary": "Turn recurring GTM work into plays and agent triggers that propose under the approval policy." },
     { "name": "gtmos-setup", "category": "agents", "origin": "gtmos", "summary": "Install, connect and configure GTM OS from an empty folder." },
     { "name": "gtmos-onboarding", "category": "agents", "origin": "gtmos", "summary": "Guide one organization through the GTM OS setup wizard over MCP." },
     { "name": "gtmos-engine-catalog", "category": "agents", "origin": "gtmos", "summary": "The GTM OS engines, what each reads and how to verify it live." },

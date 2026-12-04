@@ -172,8 +172,8 @@
     },
     {
       "path": "skills/GTMOS-RULES.md",
-      "sha256": "ee5360a2a3b5b6f94c931d7fa5cf4c2fc6b392bf7f409c00040a2967f01345d6",
-      "bytes": 10553
+      "sha256": "5f2b5b5a8ae2a0354e09eb1e0408f6f790cc3fd57b83fe2407e8772cb5ebab1d",
+      "bytes": 10812
     },
     {
       "path": "skills/ads/SKILL.md",
@@ -977,8 +977,8 @@
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/SKILL.md",
-      "sha256": "8f0a489ef22d85a6532908fac1ab92f2ac66dc0368a5fff98f472428fb95c75d",
-      "bytes": 14173
+      "sha256": "ae6f3c965fe42ecb0b8a2dbb9f4578095476d20067456b005b24bcea5669179c",
+      "bytes": 14177
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/references/loop-catalog.md",

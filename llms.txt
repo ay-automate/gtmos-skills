@@ -149,7 +149,7 @@ Content strategy, copywriting, social media, the brand voice and the claims gate
 
 GTM OS setup and onboarding, the engine catalog, plays and recurring loops, MCP servers and the connectors agents run on.
 
-- [gtmos-ops-marketing-loops](skills/gtmos-ops-marketing-loops/SKILL.md): Turn recurring GTM work into plays and agent triggers that propose and wait for a person.
+- [gtmos-ops-marketing-loops](skills/gtmos-ops-marketing-loops/SKILL.md): Turn recurring GTM work into plays and agent triggers that propose under the approval policy.
 - [gtmos-setup](skills/gtmos-setup/SKILL.md): Install, connect and configure GTM OS from an empty folder.
 - [gtmos-onboarding](skills/gtmos-onboarding/SKILL.md): Guide one organization through the GTM OS setup wizard over MCP.
 - [gtmos-engine-catalog](skills/gtmos-engine-catalog/SKILL.md): The GTM OS engines, what each reads and how to verify it live.

@@ -54,7 +54,7 @@ Version 0.6.5 is written for GTM OS 0.3.3. Highlights:
 - **The owner password leaves `.env`.** GTM OS keeps it in your OS credential store (or a sealed private file) outside the workspace, and setup tells you to see it yourself, in your own terminal, with `gtm login --instance instance --as owner --reveal`. An older install keeps working and is told how to move it.
 - **Paid lookups and signal scans.** Repeating a paid lookup with the same idempotency key returns the first result at no cost; after 30 days the stored answer is removed, and a repeat still costs nothing but returns no data. The same key protects an async lookup and a run approved over budget: one key, one charge. A signal scan can run only the lookups you name (for example only job postings), and an owner or admin can pause the daily scan.
 - **Custom fields in sequences, and the Unipile v2 move.** A sequence step can use the contact's and the company's custom fields as merge fields, and LinkedIn seats move from Unipile v1 to v2 through a proposed mapping instead of copying account ids by hand.
-- **Envelopes for agents' record edits.** An owner or admin can grant an agent an envelope (Settings > Safety, "Let an agent edit records") that lets it update named fields (research status and custom fields) on existing accounts and contacts, within fixed limits, for up to 7 days. Those edits apply at once, and Approvals names the envelope and who granted it. Creates, identity fields, consent, owners, deals and every outward action still wait for a person.
+- **Envelopes for agents' record edits.** An owner or admin can grant an agent an envelope (Settings > Safety, "Let an agent edit records") that lets it update named fields (research status and custom fields) on existing accounts and contacts, within fixed limits, for up to 7 days. Those edits apply at once, and Approvals names the envelope and who granted it. The envelope never approves a send, and creates, identity fields, consent, owners and deals are outside it: they follow the approval policy as before.
 - **Why research found nothing.** Reading a company's or person's research now says why the last run found nothing (no company record in the answer, an empty answer, or why it was skipped), so the agent reports the reason instead of guessing.
 - **What is due today.** An agent can tell the person it works for how many sequence drafts, sequence steps and tasks they have due by the end of today, overdue included, and which one is oldest.
 - **The headcount lookup brought up to date.** A workspace set up before GTM OS 0.3.2 can check whether its headcount binding is an older shipped version and, if so, propose the current one for a person to approve, sign and promote; a binding changed by hand is never touched.
@@ -284,7 +284,7 @@ GTM OS setup and onboarding, the engine catalog, plays and recurring loops, MCP 
 
 | Skill | What it does | Source |
 |---|---|---|
-| [`gtmos-ops-marketing-loops`](skills/gtmos-ops-marketing-loops/SKILL.md) | Turn recurring GTM work into plays and agent triggers that propose and wait for a person. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
+| [`gtmos-ops-marketing-loops`](skills/gtmos-ops-marketing-loops/SKILL.md) | Turn recurring GTM work into plays and agent triggers that propose under the approval policy. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | [`gtmos-setup`](skills/gtmos-setup/SKILL.md) | Install, connect and configure GTM OS from an empty folder. | GTM OS |
 | [`gtmos-onboarding`](skills/gtmos-onboarding/SKILL.md) | Guide one organization through the GTM OS setup wizard over MCP. | GTM OS |
 | [`gtmos-engine-catalog`](skills/gtmos-engine-catalog/SKILL.md) | The GTM OS engines, what each reads and how to verify it live. | GTM OS |
@@ -370,7 +370,7 @@ No. Every skill works on its own and has a *Without GTM OS* path. GTM OS adds yo
 
 ### Can an AI agent send emails on its own?
 
-Not by default. A send is a customer-facing effect: the agent drafts and proposes it, and it follows your approval policy: by default a person approves it before anything goes out, unless an owner or admin has given that engine autonomy to act within caps. New organizations start with Dry Mode on, so outward actions stop at a draft until an owner or admin turns it off and sets each engine live. Without GTM OS, the skills work through the tools you give your agent, so the approval step is whatever those tools enforce.
+Not by default. A send is a customer-facing effect: the agent drafts and proposes it, and it follows your approval policy: by default a person approves it before anything goes out, unless an owner or admin has given that engine autonomy to act within caps. A first message to someone never contacted before always waits for a person, whatever the policy. New organizations start with Dry Mode on, so outward actions stop at a draft until an owner or admin turns it off and sets each engine live. Without GTM OS, the skills work through the tools you give your agent, so the approval step is whatever those tools enforce.
 
 ### What is GEO (generative engine optimization)?
 
