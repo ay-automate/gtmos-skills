@@ -172,8 +172,8 @@
     },
     {
       "path": "skills/GTMOS-RULES.md",
-      "sha256": "36221e71a6fbd079981bde9cf829b35b1d1ad9963365c5710a3c496dadfbd966",
-      "bytes": 9330
+      "sha256": "28d3f3105968c86f97653f36c7a3968402a48af8e199d0fa3015f305f2cd7b47",
+      "bytes": 9982
     },
     {
       "path": "skills/ads/SKILL.md",
@@ -972,8 +972,8 @@
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
-      "sha256": "57215440f1d00b0361c89c48da6ce2918ad7063675257be1af325a601bae579d",
-      "bytes": 65604
+      "sha256": "18a1c42d90c625f28563022f1646130368bb68056657ef60ff725a49a2274a5c",
+      "bytes": 65706
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/SKILL.md",
@@ -1782,8 +1782,8 @@
     },
     {
       "path": "skills/gtmos-setup/SKILL.md",
-      "sha256": "aecb0b3f4d1145b5a8131990cfb737cd489a046ca96e79cfee75d8f05a435d36",
-      "bytes": 28419
+      "sha256": "e943be0e0a3ecd64e2e6e1de1611dfa228ac5bc150a9efa4317c6cb04d1f2d8e",
+      "bytes": 29109
     },
     {
       "path": "skills/gtmos-signals-account-digest/SKILL.md",

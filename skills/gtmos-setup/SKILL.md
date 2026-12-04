@@ -380,6 +380,13 @@ action and every config change that goes live, and a person approves it in **App
   presses "Run it now". Under `second_person_required` the approver or any other member runs it (never the
   proposer nor the person Claude works for); under `self_approval_allowed` the person Claude works for may run
   it too.
+- An Approver seat (GTM OS 0.3.3) is for someone who should only say yes to outbound messages, often the person
+  whose name is on them. An owner or admin invites them as an Approver, or changes a member's role to it, in
+  Settings > Members (<console>/org/<org id>/members); `gtm member add` gives only member or admin. An
+  approver decides waiting messages one at a time in Review (<console>/org/<org id>/review): approve, edit the
+  text then approve, or reject with a reason. Nothing else: never a message they proposed, never a config
+  change, and never the run, so someone else runs what they approved (as above). A team still needs an owner
+  or admin approver for config changes.
 
 > **ASK THE USER** (only `second_person_required` with no second admin): "Your organization needs a
 > second admin to approve, or, if you work alone, choose 'I can approve my own changes' in

@@ -373,7 +373,8 @@ The cards of this screen and who can approve them:
    seats again in the console, or assigns the profiles in Settings > Members. Warn before a seat is
    bound: a profile caps its holder at its base role and removes its denied operations (Operator =
    member; Exec = admin without config / journey / send operations; Ops lead = admin; Engineer =
-   builder). `roles.list` returns `keepsSetupAuthority` per profile and `setupStewards` (the owners /
+   builder; Approver = the approver seat, only for a member whose role is Approver, set in Settings >
+   Members). `roles.list` returns `keepsSetupAuthority` per profile and `setupStewards` (the owners /
    admins who can still run the build, approve the cards and launch). Never put the sole owner in the
    Operator or Exec seat: seat them as Ops lead (or leave them unseated). The kernel refuses a change
    that would narrow, demote or remove the last setup steward with CONFLICT
