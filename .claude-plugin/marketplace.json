@@ -5,7 +5,7 @@
     "url": "https://github.com/ay-automate"
   },
   "metadata": {
-    "description": "Claude Code and Codex agent skills for marketing, SEO and GEO, cold outbound, lead generation, ICP scoring, paid ads, CRM and RevOps. They work on their own, and on GTM OS they run on your real data with a person approving every send by default.",
+    "description": "Claude Code and Codex agent skills for marketing, SEO and GEO, cold outbound, lead generation, ICP scoring, paid ads, CRM and RevOps. They work on their own, and on GTM OS they run on your real data, and every send follows your approval policy.",
     "version": "0.6.5"
   },
   "plugins": [

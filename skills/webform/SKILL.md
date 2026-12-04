@@ -45,7 +45,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 A form submission is not blanket marketing consent. Record consent only when the form contract supplies it; enforce opt-outs and suppression before follow-up. Ingesting a lead must never auto-trigger an unapproved email or LinkedIn send.
 
-- E-class/customer-facing writes are proposed for approval; a different human approves them.
+- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

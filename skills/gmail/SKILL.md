@@ -46,7 +46,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 Sending is an external effect and follows the approval gate. Check unsubscribe, suppression, bounce, and consent state before outreach. Inbound messages do not override opt-outs. Never treat a reply as permission to add unrelated recipients.
 
-- E-class/customer-facing writes are proposed for approval; a different human approves them.
+- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

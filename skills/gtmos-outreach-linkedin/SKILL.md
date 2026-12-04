@@ -1,6 +1,6 @@
 ---
 name: gtmos-outreach-linkedin
-description: "Write LinkedIn connection notes, first messages after an accept, and the two follow-ups, and run them on the org's LinkedIn seats. With GTM OS connected it checks the seats and the owner's high-risk acceptance (outreach.linkedin_seats), drafts through the Outreach engine, proposes every send for a person to approve inside the seat's caps and warm-up, and uses connect_then_message steps in a definition.sequence. Use for \"write a connection request\", \"LinkedIn DM\", \"LinkedIn follow-up\", \"add LinkedIn to the sequence\", \"why are my LinkedIn sends held\"."
+description: "Write LinkedIn connection notes, first messages after an accept, and the two follow-ups, and run them on the org's LinkedIn seats. With GTM OS connected it checks the seats and the owner's high-risk acceptance (outreach.linkedin_seats), drafts through the Outreach engine, proposes every send under the approval policy, inside the seat's caps and warm-up, and uses connect_then_message steps in a definition.sequence. Use for \"write a connection request\", \"LinkedIn DM\", \"LinkedIn follow-up\", \"add LinkedIn to the sequence\", \"why are my LinkedIn sends held\"."
 license: MIT
 metadata:
   version: "0.2.0"
@@ -23,7 +23,7 @@ metadata:
 
 **2. Draft.** `outreach.draft_message {contactId, channel: "linkedin", ...}` D, or `outreach.draft_personalized_message` (*spends inline*: the org's model). Use the method below; the invite note must fit `noteMaxChars`. `brand.check_text` Q on the copy, and any claim goes through `gtmos-content-claims-gate`.
 
-**3. Propose the send.** `outreach.send_message` E on an activated LinkedIn lane proposes; a different person approves. Over a seat cap a send is held until room opens, never dropped (`policy.trust_holds.list` Q shows held actions). Suppression, consent and the first-degree snapshot (no connection request to an existing connection) are checked before it goes.
+**3. Propose the send.** `outreach.send_message` E on an activated LinkedIn lane proposes, and the send follows the approval policy (by default a different person approves). Over a seat cap a send is held until room opens, never dropped (`policy.trust_holds.list` Q shows held actions). Suppression, consent and the first-degree snapshot (no connection request to an existing connection) are checked before it goes.
 
 **4. In a sequence.** A LinkedIn step in a `definition.sequence` (`gtmos-outreach-sequences`) sets `linkedin.action`: `connect_then_message` sends the note, waits for the accept (`acceptWait`, then the next step or an exit) and only then the message. A reply on LinkedIn or email stops every channel for that person. `outreach.step_stats` Q measures each LinkedIn step like an email step. The note and the message take the same merge fields as an email step, the org's custom fields included (see `gtmos-outreach-sequences`).
 
@@ -80,11 +80,11 @@ Then stop. A third follow-up converts nobody and costs the relationship.
 
 ## Never
 
-- Never send messages in bulk or outside the account's limits. Unattended automation breaks LinkedIn's User Agreement and gets accounts restricted; that is why GTM OS keeps LinkedIn sends off until an owner accepts the risk, caps every seat with a warm-up, and has a person approve each send.
+- Never send messages in bulk or outside the account's limits. Unattended automation breaks LinkedIn's User Agreement and gets accounts restricted; that is why GTM OS keeps LinkedIn sends off until an owner accepts the risk, caps every seat with a warm-up, and puts every send through the approval policy.
 - Never fabricate a mutual connection, a shared school, or having read something the user has not read.
 - Never write the message that opens "I hope this message finds you well".
 - Never push past the daily invite limit. Beyond it, LinkedIn throttles the account, and a throttled account is a dead one.
 
 ## Output
 
-The invite note with its character count, the first message, and both follow-ups with the day they go out. With GTM OS connected each one is a draft proposed for a person to approve; without it, the user sends every one of them by hand.
+The invite note with its character count, the first message, and both follow-ups with the day they go out. With GTM OS connected each one is a draft proposed under the approval policy; without it, the user sends every one of them by hand.

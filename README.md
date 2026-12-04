@@ -10,7 +10,7 @@
 ### Agent skills for marketing, SEO and GEO, cold outbound, lead generation, ads, CRM and RevOps
 
 **<!-- skills-count -->107<!-- /skills-count --> skills and <!-- agents-count -->11<!-- /agents-count --> subagents** for Claude Code, Codex and any agent that reads `SKILL.md`.<br>
-Free and MIT-licensed. Connected to GTM OS, they run on your real data and, by default, a person approves every send.
+Free and MIT-licensed. Connected to GTM OS, they run on your real data, and every send follows your approval policy (by default, a person approves it).
 
 [![Skills](https://img.shields.io/badge/skills-107-f26a43?style=flat-square)](#skills-by-job)
 [![Subagents](https://img.shields.io/badge/subagents-11-17181b?style=flat-square)](#subagents)
@@ -35,7 +35,7 @@ If these skills save you time, please star the repo: it helps other GTM and mark
 |---|---|
 | **Methods, not prompts** | Each skill gives the agent a method: when to use it, the inputs to collect, the steps in order, the checks, and what to say when data is missing. |
 | **Every claim has a source** | Metrics, proof and customer quotes come from a source you can check. Small samples are called small, and a missing input becomes a marked placeholder, never a guess. |
-| **People approve what leaves** | With GTM OS connected, sends, publishes, CRM write-backs and budget changes are proposed by the agent and approved by a person, unless an owner or admin gives an engine autonomy to act within caps. An agent never approves a send. |
+| **Your approval policy decides what leaves** | With GTM OS connected, sends, publishes, CRM write-backs and budget changes are proposed by the agent and follow the organization's approval policy: by default a person approves them, and an owner or admin can give an engine autonomy to act within caps. |
 | **Spend is quoted first** | Paid data and operations that spend are quoted, shown to you and run only after your yes for that exact run, inside your caps. |
 | **Open and attributed** | Many skills are adapted from open-source skills published by HubSpot, Salesforce, Semrush, SE Ranking, Instantly, Apollo, Clay, Zapier and Resend, and from community libraries. Every source, commit and licence is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). |
 
@@ -43,12 +43,12 @@ If these skills save you time, please star the repo: it helps other GTM and mark
 
 Version 0.6.5 is written for GTM OS 0.3.3. Highlights:
 
-- **Who approves, and who runs it.** The skills read the organization's approval policy. By default ("A second person must approve") a different owner or admin approves, then the approver or any other member runs the change, never the person who proposed it or whose agent did. Under "I can approve my own changes" an owner or admin signed in as themselves approves and runs their own changes and their agents' changes. An agent never approves a send or any other outward change. An owner or admin can also seat a person as an Approver: they review each waiting outbound message and approve it, edit its text then approve it, or reject it, and do nothing else (never their own message, never a config change, never the run).
+- **Who approves, and who runs it.** The skills read the organization's approval policy. By default ("A second person must approve") a different owner or admin approves, then the approver or any other member runs the change, never the person who proposed it or whose agent did. Under "I can approve my own changes" an owner or admin signed in as themselves approves and runs their own changes and their agents' changes. Sends and other outward changes follow that policy. An owner or admin can also seat a person as an Approver: they review each waiting outbound message and approve it, edit its text then approve it, or reject it, and do nothing else (never their own message, never a config change, never the run).
 - **Unipile v1 and v2.** The `unipile` skill explains both versions of the Unipile card: v2 takes an API key only, v1 the API key and the DSN. v1 works as before; v2 is supported but not yet verified on a live account. Replace on the card removes the old connection; to keep both while moving, a person adds the second one under another label.
 - **Console places that match the console.** Setup names the eight items of the console's Setup rail, and each connector skill says where its provider connects: Integrations > Apps, Agents or Other, or Settings > Connected accounts.
 - **Withdrawing a recommendation.** When a recommendation's premise turns out false, an owner or admin withdraws it with a reason, even after it was acted on. Withdrawing cancels nothing: it lists the tasks the approved action created, for a person to cancel. An agent shows the evidence and leaves the decision to a person.
 - **A company without a website.** Onboarding asks what the company sells, who it sells to and the problem it solves, and saves the user's own words as the company profile once they agree. The build and the definition cards use it like a website.
-- **LinkedIn sends, stated precisely.** Once LinkedIn's high risk is accepted (by an owner or admin, and approved), an agent proposes each LinkedIn message or connection request and a person approves it. An agent never accepts the risk itself: it says where a person does.
+- **LinkedIn sends, stated precisely.** Once LinkedIn's high risk is accepted (by an owner or admin, and approved), an agent proposes each LinkedIn message or connection request, and it follows the approval policy. An agent never accepts the risk itself: it says where a person does.
 - **Email and LinkedIn in one sequence.** A sequence can mix email and LinkedIn steps, each sent on the lane of its channel; a reply on either channel ends it for that person.
 - **Dry Mode holds the search reindex.** While Dry Mode is on, a search reindex calls no embedding provider and spends nothing. Once Dry Mode is off, run the reindex again (Settings > Search index > Reindex now) to build the held vectors; until then a new workspace's search is full-text only.
 - **The owner password leaves `.env`.** GTM OS keeps it in your OS credential store (or a sealed private file) outside the workspace, and setup tells you to see it yourself, in your own terminal, with `gtm login --instance instance --as owner --reveal`. An older install keeps working and is told how to move it.
@@ -180,7 +180,7 @@ Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead 
 
 | Skill | What it does | Source |
 |---|---|---|
-| [`gtmos-outreach-cold-email`](skills/gtmos-outreach-cold-email/SKILL.md) | Cold email and multichannel outbound drafted on the Outreach engine; every send approved by a person by default. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [Instantly-ai/instantly-skills](https://github.com/Instantly-ai/instantly-skills) |
+| [`gtmos-outreach-cold-email`](skills/gtmos-outreach-cold-email/SKILL.md) | Cold email and multichannel outbound drafted on the Outreach engine; every send follows the approval policy. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [Instantly-ai/instantly-skills](https://github.com/Instantly-ai/instantly-skills) |
 | [`gtmos-leads-prospecting`](skills/gtmos-leads-prospecting/SKILL.md) | Build and qualify prospect lists with quoted, verified data and ICP scoring. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [apolloio/apollo-mcp-plugin](https://github.com/apolloio/apollo-mcp-plugin) |
 | [`gtmos-leads-inbound-triage`](skills/gtmos-leads-inbound-triage/SKILL.md) | Score, route and answer inbound leads inside the SLA. | [salesforce/salesforce-skills](https://github.com/salesforce/salesforce-skills), [loootai/gtm-skills](https://github.com/loootai/gtm-skills) |
 | [`gtmos-score-icp`](skills/gtmos-score-icp/SKILL.md) | Define the ICP and account tiers as a signed scoring model, explained per account. | [clay-run/clay-skill-creator](https://github.com/clay-run/clay-skill-creator) |
@@ -195,10 +195,10 @@ Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead 
 | [`gtmos-signals-account-digest`](skills/gtmos-signals-account-digest/SKILL.md) | A weekly digest of what changed at target accounts: news, hiring and page changes, only what is new. | [loootai/gtm-skills](https://github.com/loootai/gtm-skills) |
 | [`gtmos-outreach-first-lines`](skills/gtmos-outreach-first-lines/SKILL.md) | One opener per lead that cites a real, recent, sourced fact, or no line at all. | [loootai/gtm-skills](https://github.com/loootai/gtm-skills) |
 | [`gtmos-outreach-sequences`](skills/gtmos-outreach-sequences/SKILL.md) | Design multi-step sequences as a signed step plan: steps, waits, send windows, A/B variants, exits, measured per step. | [Instantly-ai/instantly-skills](https://github.com/Instantly-ai/instantly-skills) |
-| [`gtmos-outreach-linkedin`](skills/gtmos-outreach-linkedin/SKILL.md) | LinkedIn connection notes, first messages and follow-ups on the org's LinkedIn seats, every send approved by a person by default. | [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) |
+| [`gtmos-outreach-linkedin`](skills/gtmos-outreach-linkedin/SKILL.md) | LinkedIn connection notes, first messages and follow-ups on the org's LinkedIn seats, every send following the approval policy. | [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) |
 | [`gmail`](skills/gmail/SKILL.md) | Gmail sending and reply ingestion in GTM OS. | GTM OS |
 | [`resend`](skills/resend/SKILL.md) | Resend as a GTM OS sender. | GTM OS |
-| [`unipile`](skills/unipile/SKILL.md) | Messaging add-on (Unipile): LinkedIn invites and messages today, more channels planned (an agent proposes each send, a person approves it). | GTM OS |
+| [`unipile`](skills/unipile/SKILL.md) | Messaging add-on (Unipile): LinkedIn invites and messages today, more channels planned; sends follow the approval policy. | GTM OS |
 | [`cal-com`](skills/cal-com/SKILL.md) | Cal.com booking in GTM OS. | GTM OS |
 | [`webform`](skills/webform/SKILL.md) | Inbound web forms into GTM OS. | GTM OS |
 | [`gtmos-looot`](skills/gtmos-looot/SKILL.md) | Read first for any looot work in GTM OS: the governed data-acquisition layer. | GTM OS |
@@ -319,7 +319,7 @@ Claude Code subagents (also installed as Codex custom agents) that each run one 
 
 The <!-- agents-count -->11<!-- /agents-count --> subagents in [`agents/`](agents/) each take on one GTM role: GTM operator, RevOps analyst, deal reviewer, sales researcher, content strategist, SEO refresher, customer success manager, competitive analyst, ads analyst, data steward and eval reviewer. Each is a Claude Code subagent file (name, description, tools, model) adapted from licence-checked sources ([wshobson/agents](https://github.com/wshobson/agents), [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents), HubSpot's plugins and skills, [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) and [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)), with the upstream text kept as excerpts and the source pinned in [upstreams.json](upstreams.json). `gtm init` also writes each one as a Codex custom agent.
 
-With GTM OS connected, a subagent works only through the GTM OS MCP tools, reads the shared [rules](skills/GTMOS-RULES.md), proposes every effect for a person to approve, quotes before anything that spends, and names the operations only a person may run. Without GTM OS it follows the plain method in its last section. They are listed with the skills in [Skills by job](#skills-by-job).
+With GTM OS connected, a subagent works only through the GTM OS MCP tools, reads the shared [rules](skills/GTMOS-RULES.md), proposes every effect under the approval policy, quotes before anything that spends, and names the operations only a person may run. Without GTM OS it follows the plain method in its last section. They are listed with the skills in [Skills by job](#skills-by-job).
 
 ## How it works with GTM OS
 
@@ -342,7 +342,7 @@ Every adapted skill has two operating sections. *With GTM OS connected* names th
 
 The guardrails every skill follows when GTM OS is connected ([full rules](skills/GTMOS-RULES.md)):
 
-- **Agents propose, people approve.** By default, a send, a publish, a campaign or budget change, a CRM write-back or a merge is proposed by the agent and approved by a person; an owner or admin can give an engine autonomy to act within caps. An agent never approves a send and never retries a rejected proposal unchanged. A sole owner can let one agent approve some setup work in solo mode; sends stay with a person.
+- **Agents propose; the approval policy decides.** A send, a publish, a campaign or budget change, a CRM write-back or a merge is proposed by the agent and follows the organization's approval policy: by default a person approves it, and an owner or admin can give an engine autonomy to act within caps. An agent never retries a rejected proposal unchanged. A sole owner can let one agent approve some work in solo mode, inside limits the owner sets.
 - **Dry Mode holds.** New organizations start with Dry Mode on. Every outward path then ends at a draft or a proposal, and the skill says so.
 - **Spend is real.** Paid data is quoted first (`capability.quote`), the price is shown, and the run starts only after a person says yes to that run, inside the org's caps.
 - **Numbers name their source.** Every figure names the operation that produced it. Proof, logos and customer quotes come only from the proof library.
@@ -370,7 +370,7 @@ No. Every skill works on its own and has a *Without GTM OS* path. GTM OS adds yo
 
 ### Can an AI agent send emails on its own?
 
-Not by default. A send is a customer-facing effect: the agent drafts and proposes it, and a person approves it before anything goes out, unless an owner or admin has given that engine autonomy to act within caps. New organizations start with Dry Mode on, so outward actions stop at a draft until an owner or admin turns it off and sets each engine live. Without GTM OS, the skills work through the tools you give your agent, so the approval step is whatever those tools enforce.
+Not by default. A send is a customer-facing effect: the agent drafts and proposes it, and it follows your approval policy: by default a person approves it before anything goes out, unless an owner or admin has given that engine autonomy to act within caps. New organizations start with Dry Mode on, so outward actions stop at a draft until an owner or admin turns it off and sets each engine live. Without GTM OS, the skills work through the tools you give your agent, so the approval step is whatever those tools enforce.
 
 ### What is GEO (generative engine optimization)?
 

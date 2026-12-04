@@ -117,7 +117,7 @@ node -e "const n=require('net');for(const p of [3000,3001,3004,5432])n.createSer
 > 2. Organization name.
 > 3. Owner email (the account you work as; Claude acts as an agent on its behalf).
 > 4. "Just you, or a team?" Just you (the default): you approve your own changes and no second
->    person is needed. A team: a second person approves every change; then ask for the approver's
+>    person is needed. A team: a second person must approve; then ask for the approver's
 >    email (a DIFFERENT person from the owner). Either way it can be changed later in
 >    Settings > Safety. Never ask a solo user for an approver.
 > 5. Version: "<local tag> (local images, no download)" or "stable" -- show the default.
@@ -371,7 +371,8 @@ not live and what each needs.
 ## Step 7 -- Approvals
 
 Read `org.approval_policy.get`. Explain to the user, briefly: Claude PROPOSES every customer-facing
-action and every config change that goes live, and a person approves it in **Approvals**
+action and every config change that goes live, and it is approved as the organization's approval policy
+says, by default by a person in **Approvals**
 (<console>/org/<org id>/approvals). You never approve, and you never use anyone else's credentials.
 
 - `self_approval_allowed` ("I can approve my own changes", just you): the owner, or an admin, signed in as

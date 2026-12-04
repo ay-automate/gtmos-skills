@@ -60,7 +60,7 @@ The `summary` in `catalog.json` is the one-line version shown in the README inde
 ## Rules
 
 - Never invent data. Results, metrics, logos and quotes come from the proof library (`proof.list`, active items only). A missing input becomes a marked placeholder, not a guess.
-- E-class operations propose; a different person approves. A skill never tells the agent to approve, and never retries a rejected effect.
+- E-class operations propose, and the organization's approval policy decides who approves (by default a different person). Never write that every send needs a person: say sends follow the approval policy. A skill never tells the agent to approve, and never retries a rejected effect.
 - Dry Mode is respected: in Dry Mode the skill stops at the draft and says so.
 - Quote cost before buying data, and run only after the person's yes for that run. In the GTM OS section, mark every line that names an operation from rule 8 of [GTMOS-RULES.md](../skills/GTMOS-RULES.md) *spends inline*; lint checks it.
 - Register the source in `upstreams.json` (`node scripts/skills.mjs upstream scan` for an adapted skill, `upstream import` for a verbatim copy); lint fails on a source that is not registered or is pinned at another commit.

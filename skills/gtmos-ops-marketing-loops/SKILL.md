@@ -93,7 +93,7 @@ Over-frequent loops are the most common failure mode: they generate busywork, bu
 Not everything should be automated on a cadence. Skip a loop — or add a mandatory human checkpoint — when:
 
 - **Strategy or creative direction is the real work.** Loops maintain and optimize; they don't set positioning, invent campaigns, or make brand calls.
-- **The action publishes or spends without review.** Auto-*drafting* an ad, email, or post is fine. Auto-*publishing*, auto-*sending* and auto-*shifting budget* never run unattended. With GTM OS connected the loop proposes the effect and a different person approves it in Needs a human (GTMOS-RULES 2); dry mode and the org's caps always apply.
+- **The action publishes or spends without review.** Auto-*drafting* an ad, email, or post is fine. Auto-*publishing*, auto-*sending* and auto-*shifting budget* never run unattended. With GTM OS connected the loop proposes the effect and it follows the approval policy (GTMOS-RULES 2); dry mode and the org's caps always apply.
 - **The signal is too sparse to be significant.** A weekly conversion-rate loop on 40 visitors/week is measuring noise.
 - **It's a vanity loop.** If nobody acts on the output, delete the loop. A loop that emails a dashboard nobody reads is worse than nothing.
 

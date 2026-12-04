@@ -23,7 +23,7 @@ metadata:
 
 **2. Capture.** Forms via the `webform` connector; the page tracked with `tracking.site.get` / `tracking.verify`. Each download lands as a contact and a signal (`signals.record`) and is scored (`score.score_contact`). Consent is captured with the form (`consent.get` shows it later).
 
-**3. Follow up.** A nurture sequence on an active lane (gtmos-lifecycle-email); every send approved. Hot downloads route to an owner (`routing.assign`).
+**3. Follow up.** A nurture sequence on an active lane (gtmos-lifecycle-email); every send follows the approval policy. Hot downloads route to an owner (`routing.assign`).
 
 **4. Measure.** `tracking.sources`, `tracking.activity`, and conversions to pipeline from `journey.funnel`.
 

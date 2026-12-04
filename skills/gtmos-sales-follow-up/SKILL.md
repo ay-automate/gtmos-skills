@@ -19,7 +19,7 @@ metadata:
 
 > **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
-The call is already in GTM OS: its transcript, the deal, the email thread. You decide the goal and write the email; the Outreach engine holds the draft; a person approves the send. Confirm each schema with `gtm_describe` before the first call.
+The call is already in GTM OS: its transcript, the deal, the email thread. You decide the goal and write the email; the Outreach engine holds the draft; the send follows the approval policy. Confirm each schema with `gtm_describe` before the first call.
 
 **1. Find the person, the deal and the call.**
 
@@ -38,7 +38,7 @@ The call is already in GTM OS: its transcript, the deal, the email thread. You d
 
 **4. Gate the copy.** `brand.check_text {text, subject, surface: "outreach"}` and fix every violation. A customer result, metric or logo in the email must come from an active item in `proof.list`; otherwise leave it out. Only repeat what the transcript or the thread actually says, and quote it if it matters.
 
-**5. Propose the send.** `outreach.send_message {messageId}` checks contactability and suppression and **proposes**; a different person approves it under *Needs a human*. In dry mode it stays a draft; say so. You never approve your own proposal.
+**5. Propose the send.** `outreach.send_message {messageId}` checks contactability and suppression and **proposes**; it follows the approval policy (by default a different person approves it under *Needs a human*). In dry mode it stays a draft; say so. You never approve your own proposal.
 
 **6. Next step and deal.**
 - Log the follow-up reminder: `task.create {title, subject: {objectType: "gtm.deal", id}, dueAt, assigneePrincipalId: "me"}`.

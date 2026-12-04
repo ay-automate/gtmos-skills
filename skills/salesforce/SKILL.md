@@ -46,7 +46,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 Run reads and writeback through GTM OS capabilities/operations. A CRM write is subject to the operation's effect class and approval gate; do not use raw REST to skip policy. Preserve Salesforce IDs and provenance as the adapter specifies.
 
-- E-class/customer-facing writes are proposed for approval; a different human approves them.
+- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

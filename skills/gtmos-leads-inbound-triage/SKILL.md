@@ -20,7 +20,7 @@ metadata:
 
 > **Rules ([GTMOS-RULES.md](../GTMOS-RULES.md)).** Read `policy.get_dry_mode` first; in dry mode every effect stops at a draft. E-class operations are proposed and a different person approves them; never approve your own proposal. Numbers come only from operation results, named with the operation. Claims about results, customers or metrics must be backed by active proof from `proof.list`.
 
-Inbound triage in GTM OS is three engines working one record: **Score** decides fit and intent, **Routing** gives it an owner, **Outreach** drafts the first touch for a person to approve. You read, decide and write internal records; nothing customer-facing leaves without approval. Confirm each schema with `gtm_describe` before the first call.
+Inbound triage in GTM OS is three engines working one record: **Score** decides fit and intent, **Routing** gives it an owner, **Outreach** drafts the first touch and proposes it under the approval policy. You read, decide and write internal records; nothing customer-facing leaves outside the approval policy. Confirm each schema with `gtm_describe` before the first call.
 
 **1. Find the lead and what GTM OS already knows.**
 

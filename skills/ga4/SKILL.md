@@ -46,7 +46,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 Use read-only reporting unless another declared operation exists. Avoid exporting person-level analytics or joining identities without authorization. Ads spend caps apply to paid-media actions, not this read, but never use an analytics report to bypass consent or suppression controls.
 
-- E-class/customer-facing writes are proposed for approval; a different human approves them.
+- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

@@ -1,6 +1,6 @@
 ---
 name: gtmos-marketing-launch
-description: "Plan a product or feature launch: positioning, audiences, channels, timeline, assets and the measurement plan, with every customer-facing send approved by a person. With GTM OS connected it targets segments and personas from the org's definitions, drafts announcement emails as Outreach-engine sequences, updates pages through the SEO & GEO engine, and measures with engine KPIs. Use for \"launch plan\", \"product launch\", \"feature announcement\", \"Product Hunt\", \"release plan\", \"go-to-market for a feature\", \"launch checklist\"."
+description: "Plan a product or feature launch: positioning, audiences, channels, timeline, assets and the measurement plan, with every customer-facing send following the approval policy. With GTM OS connected it targets segments and personas from the org's definitions, drafts announcement emails as Outreach-engine sequences, updates pages through the SEO & GEO engine, and measures with engine KPIs. Use for \"launch plan\", \"product launch\", \"feature announcement\", \"Product Hunt\", \"release plan\", \"go-to-market for a feature\", \"launch checklist\"."
 license: MIT
 metadata:
   version: "0.1.0"

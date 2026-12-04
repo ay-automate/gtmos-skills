@@ -1,6 +1,6 @@
 ---
 name: gtmos-content-social
-description: "Plan and write social content for LinkedIn, X and other networks -- posts, hooks, threads, carousels and a schedule -- plus social listening and engagement triage, in the brand voice. With GTM OS connected it uses customer language, approved proof and content performance, checks posts with brand.check_text, and has an agent propose each LinkedIn message through Unipile for a person to approve, once LinkedIn's high risk is accepted. Use for \"LinkedIn post\", \"social media content\", \"content calendar for LinkedIn\", \"write a thread\", \"hooks\", \"social listening\", \"engagement\", \"repurpose this into posts\"."
+description: "Plan and write social content for LinkedIn, X and other networks -- posts, hooks, threads, carousels and a schedule -- plus social listening and engagement triage, in the brand voice. With GTM OS connected it uses customer language, approved proof and content performance, checks posts with brand.check_text, and has an agent propose each LinkedIn message through Unipile under the approval policy, once LinkedIn's high risk is accepted. Use for \"LinkedIn post\", \"social media content\", \"content calendar for LinkedIn\", \"write a thread\", \"hooks\", \"social listening\", \"engagement\", \"repurpose this into posts\"."
 license: MIT
 metadata:
   version: "0.1.0"
@@ -23,7 +23,7 @@ metadata:
 
 **2. Write and gate.** Apply the method below and run each post through `brand.check_text` Q.
 
-**3. Publish and engage.** GTM OS does not post to social networks; the person posts. LinkedIn messages and connection requests go through Unipile, and only after an owner or admin, signed in as a person, accepts LinkedIn's high risk (`broker.accept_high_risk`, human only and itself approved; an agent cannot accept it). Then an agent proposes each one (`outreach.send_message`), a person approves it and a person runs it (rule 2). Engagement from posts can become signals (`signals.record`) and leads for gtmos-leads-prospecting.
+**3. Publish and engage.** GTM OS does not post to social networks; the person posts. LinkedIn messages and connection requests go through Unipile, and only after an owner or admin, signed in as a person, accepts LinkedIn's high risk (`broker.accept_high_risk`, human only and itself approved; an agent cannot accept it). Then an agent proposes each one (`outreach.send_message`), and it is approved and run as the approval policy says (rule 2). Engagement from posts can become signals (`signals.record`) and leads for gtmos-leads-prospecting.
 
 ## Without GTM OS
 

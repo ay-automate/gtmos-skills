@@ -46,7 +46,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 Treat account writeback as a governed GTM OS write. Use registered operations so the approval gate, authorization, audit, and provenance remain in force. Respect opt-outs for contacts even when the immediate record is an account.
 
-- E-class/customer-facing writes are proposed for approval; a different human approves them.
+- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

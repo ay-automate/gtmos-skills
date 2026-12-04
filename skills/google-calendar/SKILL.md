@@ -45,7 +45,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 Meeting logging is not permission to email invitees. Honor contact privacy and opt-outs. Any follow-up message is a distinct E-class operation requiring approval; do not auto-send based on an event.
 
-- E-class/customer-facing writes are proposed for approval; a different human approves them.
+- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

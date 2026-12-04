@@ -26,7 +26,7 @@ metadata:
 
 **3. Write.** Apply the method below. Run every piece through `brand.check_text` Q and fix each violation. A claim without active proof is cut or marked `[proof needed]`.
 
-**4. Deliver.** Render DOCX or PDF through the `output-docgen` connector, or share as a draft. Sending collateral to a prospect is an outreach effect: draft it (`outreach.draft_message`) and propose the send (`outreach.send_message` E) for a person to approve.
+**4. Deliver.** Render DOCX or PDF through the `output-docgen` connector, or share as a draft. Sending collateral to a prospect is an outreach effect: draft it (`outreach.draft_message`) and propose the send (`outreach.send_message` E); it follows the approval policy.
 
 ## Without GTM OS
 

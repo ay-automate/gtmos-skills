@@ -24,7 +24,7 @@ metadata:
 
 **2. Audit links and sitemaps.** `seo_geo.run_audit {contentAssetId}` D per key page; read the findings for canonicals, sitemap inclusion and links. Apply the method below and the merged references (`references/seo-seo-sitemap.md`, `references/semrush-internal-link-audit.md`).
 
-**3. Change.** On-page link and copy changes go through `seo_geo.publish_content_change` E; sitemap resubmission uses its `submitSitemap` and `sitemapUrl` fields. Navigation, redirects and URL changes need a developer: `task.create` with the mapping attached. A person approves every published change.
+**3. Change.** On-page link and copy changes go through `seo_geo.publish_content_change` E; sitemap resubmission uses its `submitSitemap` and `sitemapUrl` fields. Navigation, redirects and URL changes need a developer: `task.create` with the mapping attached. Every published change follows the approval policy.
 
 ## Without GTM OS
 

@@ -46,7 +46,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 Treat sitemap submission as a consequential external write and use the registered approval path if gated. Keep property ownership explicit. Do not use aggregate query data to infer personal identity or ignore user-level privacy choices.
 
-- E-class/customer-facing writes are proposed for approval; a different human approves them.
+- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.
