@@ -96,8 +96,9 @@ Sends follow the approval policy (GTM OS 0.3.3 wording; PRs #257 and #260):
 
 Content fixes:
 
+- `broker.accept_high_risk` is accepted directly by a human owner or admin; it is never proposed for anyone's approval. `gtmos-content-social`, `gtmos-outreach-linkedin` (which also said only an owner) and the `unipile` LinkedIn line (rendered by the CLI) no longer say it is approved by another person.
 - `gtmos-marketing-plan`: row #134 of `idea-cross-reference` drops a cross-cut note that had no Referral row.
-- `gtmos-content-social` (body and description) and the `unipile` catalog summary: LinkedIn messages and connection requests through Unipile are no longer called human-only sends. Once an owner or admin, signed in as a person, accepts LinkedIn's high risk (`broker.accept_high_risk`, itself approved), an agent proposes each one (`outreach.send_message`) and it follows the approval policy.
+- `gtmos-content-social` (body and description) and the `unipile` catalog summary: LinkedIn messages and connection requests through Unipile are no longer called human-only sends. Once an owner or admin, signed in as a person, accepts LinkedIn's high risk (`broker.accept_high_risk`, accepted directly, not proposed for approval), an agent proposes each one (`outreach.send_message`) and it follows the approval policy.
 
 ## 0.6.4 (for GTM OS 0.3.1 and 0.3.2)
 

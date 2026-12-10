@@ -532,8 +532,8 @@
     },
     {
       "path": "skills/gtmos-content-social/SKILL.md",
-      "sha256": "b0a3bc4023d585f74fd1c059a77891d528abb791f74f71079fcb2fa5628f5043",
-      "bytes": 20592
+      "sha256": "10923117f2f1ee875f0601dee475975ae87f2c2fea82a9a16985e723661a203b",
+      "bytes": 20630
     },
     {
       "path": "skills/gtmos-content-social/references/carousel-frameworks.md",
@@ -1082,8 +1082,8 @@
     },
     {
       "path": "skills/gtmos-outreach-linkedin/SKILL.md",
-      "sha256": "b3a620bebebf38ad7eeb847f9a8522639f70cabf1ad33f393a38ea3d513532d8",
-      "bytes": 7553
+      "sha256": "d37a826773c986c745a0e0a731cc56609e5015a365a23b8a5cc8fd8ecd711191",
+      "bytes": 7618
     },
     {
       "path": "skills/gtmos-outreach-sequences/SKILL.md",
@@ -1957,8 +1957,8 @@
     },
     {
       "path": "skills/unipile/SKILL.md",
-      "sha256": "d13b4b0cf8eaaff2bb9e951d0141a2a86ca2c612c73f235dee8d98f427133a23",
-      "bytes": 9022
+      "sha256": "1d46a2846242f48dceb9593f2266f379dd2db8f35fe47fc061d2cc3f2a170994",
+      "bytes": 9029
     },
     {
       "path": "skills/webform/SKILL.md",
