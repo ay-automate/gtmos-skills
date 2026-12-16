@@ -12,7 +12,7 @@ read data, analyze, diff, score, **draft**, and **stage** work for review.
 **Tier 2 — Gated** (require a human checkpoint by default):
 **spend** money, **shift budget**, **send** messages, **publish** anything public, **delete/suppress** records, **change** live account settings.
 
-A Tier-2 action is always proposed, never self-approved: a different person approves each one. Caps and an allowlist (below) limit the size of a proposal; they do not replace the approval.
+A Tier-2 action is always proposed and never approved by the loop that proposed it: by default a different person approves each one (with GTM OS, the organization's approval policy decides who). Caps and an allowlist (below) limit the size of a proposal; they do not replace the approval.
 
 ## Spend guardrails (ad-fatigue, paid-search, retargeting, expansion)
 

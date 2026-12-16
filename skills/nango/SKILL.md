@@ -46,7 +46,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 A future Nango write must still use GTM OS's capability broker and approval gates. Until backend registration exists, do not execute external writes through Nango or bypass GTM OS policies.
 
-- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
+- E-class/customer-facing writes are proposed for approval; the org's approval policy decides who approves them (never the proposing agent).
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

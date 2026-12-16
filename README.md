@@ -221,7 +221,7 @@ Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead 
 
 ### Paid ads (4)
 
-Google, Meta and LinkedIn campaigns, pacing against unit economics and ad creative, with spend changes that a person approves.
+Google, Meta and LinkedIn campaigns, pacing against unit economics and ad creative, with spend changes proposed under the approval policy.
 
 | Skill | What it does | Source |
 |---|---|---|
@@ -309,7 +309,7 @@ Claude Code subagents (also installed as Codex custom agents) that each run one 
 | [`seo-refresher`](agents/seo-refresher.md) | Keeps existing pages working: refresh calendar, decay, cannibalization and meta fixes, proposed for approval. | SEO and GEO | [wshobson/agents](https://github.com/wshobson/agents) |
 | [`customer-success-manager`](agents/customer-success-manager.md) | Customer health from evidence, renewals by tier, at-risk accounts and expansion, with tasks and drafts for the account owner. | CRM and RevOps | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents), [HubSpot/hubspot-mcp-plugins](https://github.com/HubSpot/hubspot-mcp-plugins) |
 | [`competitive-analyst`](agents/competitive-analyst.md) | Competitors ranked by how often they appear in the org's deals and calls, and battle cards with a source and date on every claim. | Marketing | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) |
-| [`ads-analyst`](agents/ads-analyst.md) | Paid campaigns read against real revenue and CAC targets, pacing explained, and budget changes proposed for a person to approve. | Paid ads | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
+| [`ads-analyst`](agents/ads-analyst.md) | Paid campaigns read against real revenue and CAC targets, pacing explained, and budget changes proposed under the approval policy. | Paid ads | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | [`data-steward`](agents/data-steward.md) | Measures and fixes CRM data quality: validate, normalise, backfill, preview every merge and propose it for approval. | CRM and RevOps | [HubSpot/agent-cli-skills](https://github.com/HubSpot/agent-cli-skills) |
 | [`eval-reviewer`](agents/eval-reviewer.md) | Reviews agent and mission runs against fixed safety and quality checks and reports passes, failures and regressions. Read only. | Agents and ops | [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) |
 

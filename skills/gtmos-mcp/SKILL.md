@@ -46,9 +46,9 @@ retain source provenance. Do not infer fields from the vendor API.
 
 ## Governance and safety
 
-The effect of a tool is DECLARED by an owner/admin, never taken from the (untrusted) server: undeclared tools are unusable; `read` runs through capability.acquire; `write` runs ONLY when the binding is `riskClass: "high_risk"`, the org accepted it (`broker.accept_high_risk`) and a different human approved the acquire through the frozen gate (`runtime.approve_action` + `runtime.execute_action`) -- the same rule as Composio write tools. Org isolation: `mcp:<server>:<tool>` always resolves the CALLING org's server.
+The effect of a tool is DECLARED by an owner/admin, never taken from the (untrusted) server: undeclared tools are unusable; `read` runs through capability.acquire; `write` runs ONLY when the binding is `riskClass: "high_risk"`, the org accepted it (`broker.accept_high_risk`) and a person approved the acquire through the frozen gate (`runtime.approve_action` + `runtime.execute_action`; not auto-approved under the default gate policy: by default a different person approves it, the proposer where the org allows self-approval) -- the same rule as Composio write tools. Org isolation: `mcp:<server>:<tool>` always resolves the CALLING org's server.
 
-- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
+- E-class/customer-facing writes are proposed for approval; the org's approval policy decides who approves them (never the proposing agent).
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

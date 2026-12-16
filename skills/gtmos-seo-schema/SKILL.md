@@ -1,6 +1,6 @@
 ---
 name: gtmos-seo-schema
-description: Detect, validate and generate Schema.org JSON-LD for a page or entity (Organization, Product, SoftwareApplication, Article, BreadcrumbList, Review, Event and more), flag deprecated types, and keep markup truthful. With GTM OS connected it reads the page's latest audit (seo_geo.run_audit, seo_geo.fix_queue JSON-LD issues), takes ratings, logos and customer facts only from the approved proof library, and proposes the JSON-LD through seo_geo.publish_content_change for a human to approve. Use for "schema markup", "structured data", "JSON-LD", "rich results", "rich snippets", "schema.org", "validate my schema", "add Product schema", "FAQ schema", "breadcrumb markup". For a full-site audit see gtmos-seo-audit.
+description: Detect, validate and generate Schema.org JSON-LD for a page or entity (Organization, Product, SoftwareApplication, Article, BreadcrumbList, Review, Event and more), flag deprecated types, and keep markup truthful. With GTM OS connected it reads the page's latest audit (seo_geo.run_audit, seo_geo.fix_queue JSON-LD issues), takes ratings, logos and customer facts only from the approved proof library, and proposes the JSON-LD through seo_geo.publish_content_change under the org's approval policy. Use for "schema markup", "structured data", "JSON-LD", "rich results", "rich snippets", "schema.org", "validate my schema", "add Product schema", "FAQ schema", "breadcrumb markup". For a full-site audit see gtmos-seo-audit.
 license: MIT AND Apache-2.0
 metadata:
   version: "0.1.0"

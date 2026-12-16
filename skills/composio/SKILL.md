@@ -11,7 +11,7 @@ toolkits) and lets GTM OS read them and act in them. It is the **action layer**.
 Never use Composio to buy data, and never use looot to write into the customer's CRM.
 
 **Rule one: go through GTM OS.** Inside GTM OS every Composio call runs through a capability and
-the approval gate (reads are free to run; writes are proposals a different human approves).
+the approval gate (reads are free to run; writes are proposals approved under the org's approval policy).
 The Composio CLI below is for the engineer's own exploration -- finding the right toolkit or
 tool and checking an account -- not a side door for production writes.
 
@@ -57,7 +57,7 @@ tool and checking an account -- not a side door for production writes.
    `failed`, `not_configured` or `paused`. `connection` is the account the sync uses; a `rollbackNote` only says
    an earlier connection is kept for rollback safety, never what the sync uses.
 6. **Write-back** -- updating a record in their CRM is `crm.update_record {recordType, recordId,
-   fields}`: an **E-class effect**, proposed, approved by a different human, reversible with
+   fields}`: an **E-class effect**, proposed, approved under the org's approval policy, reversible with
    `crm.undo_update_record {approvalId}`. Never write to the CRM any other way.
 7. **Verify live** -- `integrations.status` shows the app account active, `crm.sync_status` a recent
    `succeeded` run (a `partial` run still has objects it could not read), and `instance.readiness` the CRM seam live.
@@ -223,7 +223,7 @@ Composio through GTM OS, and if installed it must not be used to bypass the GTM 
   setup failure stops the whole run (`failed`). `key_missing_permissions` (the integrations service answered
   403) means the project key cannot run tools: a person creates a key with full project access and pastes it in
   Integrations > Apps (never in chat). Give support the run's `externalLogId` when there is one.
-- **`crm.update_record` FORBIDDEN / pending**: it is an approval -- a different human approves it
+- **`crm.update_record` FORBIDDEN / pending**: it is an approval -- it is approved under the org's approval policy
   under Needs a human; you never approve your own proposal.
 - **Rate limit (429)**: Composio limits per organisation (Hobby 2,000 req/min, Pro 10,000); back off.
 - **Tool returns `successful: false`**: read the error and the receipt; do not retry a write blindly.

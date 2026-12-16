@@ -96,7 +96,7 @@ Cold email and multichannel outreach, sequences, LinkedIn, prospecting and lead 
 
 ## Paid ads
 
-Google, Meta and LinkedIn campaigns, pacing against unit economics and ad creative, with spend changes that a person approves.
+Google, Meta and LinkedIn campaigns, pacing against unit economics and ad creative, with spend changes proposed under the approval policy.
 
 - [gtmos-ads-campaigns](skills/gtmos-ads-campaigns/SKILL.md): Plan, audit and pace Google, Meta and LinkedIn campaigns against real unit economics.
 - [gtmos-ads-creative](skills/gtmos-ads-creative/SKILL.md): Ad creative at scale: hooks, variants and tests, with claims checked against approved proof.
@@ -172,7 +172,7 @@ Claude Code subagents (also installed as Codex custom agents), one GTM role each
 - [seo-refresher](agents/seo-refresher.md): Keeps existing pages working: refresh calendar, decay, cannibalization and meta fixes, proposed for approval.
 - [customer-success-manager](agents/customer-success-manager.md): Customer health from evidence, renewals by tier, at-risk accounts and expansion, with tasks and drafts for the account owner.
 - [competitive-analyst](agents/competitive-analyst.md): Competitors ranked by how often they appear in the org's deals and calls, and battle cards with a source and date on every claim.
-- [ads-analyst](agents/ads-analyst.md): Paid campaigns read against real revenue and CAC targets, pacing explained, and budget changes proposed for a person to approve.
+- [ads-analyst](agents/ads-analyst.md): Paid campaigns read against real revenue and CAC targets, pacing explained, and budget changes proposed under the approval policy.
 - [data-steward](agents/data-steward.md): Measures and fixes CRM data quality: validate, normalise, backfill, preview every merge and propose it for approval.
 - [eval-reviewer](agents/eval-reviewer.md): Reviews agent and mission runs against fixed safety and quality checks and reports passes, failures and regressions. Read only.
 

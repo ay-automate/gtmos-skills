@@ -37,7 +37,7 @@ GTM OS sources lists through its **data-acquisition layer** (looot capabilities 
 **3. Source candidates.** Acquire through the broker with `capability.acquire` (*spends inline*: quote it first):
 - `find.companies` (filters), `find.lookalikes` (seed domains of best customers), `find.people` (titles, seniority, company), `find.person_linkedin`.
 - Hiring, news and funding triggers come from the Signals engine: the daily signal scan, or `signals.scan_now` for the target accounts (owner or admin; *spends inline*; `capabilities: ["research.jobs", "research.news"]` limits it to those lookups), records them, and `signals.list` and `signals.surge_report` read them; every signal keeps its evidence link. A `capability.acquire` of `research.jobs` or `research.news` returns data and records no signal.
-- Within budget the broker returns data. Over a per-unit ceiling or a scope budget it returns a **proposal** that a different person approves; stop and report the approval id. Pass an `idempotencyKey` so a retry never pays twice.
+- Within budget the broker returns data. Over a per-unit ceiling or a scope budget it returns a **proposal**, and the org's approval policy decides who approves it (by default a different person); stop and report the approval id. Pass an `idempotencyKey` so a retry never pays twice.
 
 **4. Fill the gaps, empty-only.** `enrichment.enrich_accounts {ids}` (*spends inline*: quote it first) and `enrichment.enrich_contacts {ids}` walk the provider waterfall (email, phone, verification, firmographics) and never overwrite a value. A looot "miss" means *not found*: record it as unknown, never guess an email. Read `enrichment.coverage_report` afterwards and report fill rates as returned.
 

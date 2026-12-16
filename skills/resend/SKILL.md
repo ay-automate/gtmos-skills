@@ -43,9 +43,9 @@ retain source provenance. Do not infer fields from the vendor API.
 
 ## Governance and safety
 
-Every customer-facing send is an E-class proposal and follows the organization's approval policy. Check suppression, consent, unsubscribe, bounce, and recipient identity before proposing. Respect sending budgets/rate limits (Resend's default API limit is 10 requests per second per team: https://resend.com/docs/api-reference/rate-limit); do not send batches to unverified recipients.
+Every customer-facing send is an E-class proposal; the org's approval policy decides who approves it (by default a different person; an envelope grant only where that policy allows; a first message to a never-contacted contact always waits for a person). Check suppression, consent, unsubscribe, bounce, and recipient identity before proposing. Respect sending budgets/rate limits (Resend's default API limit is 10 requests per second per team: https://resend.com/docs/api-reference/rate-limit); do not send batches to unverified recipients.
 
-- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
+- E-class/customer-facing writes are proposed for approval; the org's approval policy decides who approves them (never the proposing agent).
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

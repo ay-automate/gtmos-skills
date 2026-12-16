@@ -44,9 +44,9 @@ retain source provenance. Do not infer fields from the vendor API.
 
 ## Governance and safety
 
-Campaign updates are spend-affecting external writes: propose them for human approval, apply configured spend caps, and verify the target account/campaign. Never increase budget or launch ads automatically. Respect audience suppression and opt-outs when targeting people.
+Campaign updates are spend-affecting external writes: propose them for approval under the org's approval policy, apply configured spend caps, and verify the target account/campaign. Never increase budget or launch ads automatically. Respect audience suppression and opt-outs when targeting people.
 
-- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
+- E-class/customer-facing writes are proposed for approval; the org's approval policy decides who approves them (never the proposing agent).
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

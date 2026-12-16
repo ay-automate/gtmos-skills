@@ -296,7 +296,7 @@ a data-quality policy (`identity_dq.dq_policy.get`, then `identity_dq.dq_policy.
 the recommendation rules (`recommendation.rules.get`, `recommendation.rules.propose`). Each is a
 definition a person signs. Read before you propose. Quote the coverage block with every funnel rate and
 say "unavailable" where `board.evaluate` does. A data steward bundle (`identity_dq.steward_plan`, then
-`identity_dq.steward_bundle`) is shown as a plan first; a different person approves it.
+`identity_dq.steward_bundle`) is shown as a plan first; it is approved under the org's approval policy.
 
 The cards of this screen and who can approve them:
 
@@ -350,7 +350,7 @@ The cards of this screen and who can approve them:
 | `identity_dq.dq_policy.get` | read (`gtm_query`) | The data-quality policy in force (definition.data_quality_policy): required fields, validity rules, the staleness window. The import gate reads it. |
 | `identity_dq.dq_policy.propose` | you may call it (`gtm_act`) | Propose a new data-quality policy version from what the user confirmed. A person signs it; nothing is live until then. |
 | `identity_dq.steward_plan` | read (`gtm_query`) | Plan one data steward bundle (duplicate merges and value fixes) with the evidence and the count, before anyone is asked to approve. |
-| `identity_dq.steward_bundle` | proposes (`gtm_act`); a different human approves | Propose that bundle for a person to approve. Show the plan first; the approval says what runs. |
+| `identity_dq.steward_bundle` | proposes (`gtm_act`); a different human approves | Propose that bundle for approval. Show the plan first; the approval says what runs. |
 | `funnel.list` | read (`gtm_query`) | The org's funnels (definition.funnel) with their stages and status. |
 | `funnel.evaluate` | read (`gtm_query`) | The cohort funnel: per stage entered, converted, rate, sample and median days, with an honest coverage block. Quote the coverage block with every rate. |
 | `board.target.get` | read (`gtm_query`) | The revenue target that applies (the signed definition.revenue_target in prod), the dev draft and the spec an editor starts from. |

@@ -47,7 +47,7 @@ retain source provenance. Do not infer fields from the vendor API.
 
 Slack posts and interactive approvals are external writes, requiring proposal/approval via the operation path. Match Slack users to org principals carefully; never infer identity from display name. Respect workspace/channel restrictions and any user suppression state.
 
-- E-class/customer-facing writes are proposed for approval and follow the organization's approval policy.
+- E-class/customer-facing writes are proposed for approval; the org's approval policy decides who approves them (never the proposing agent).
 - Respect consent, suppression, unsubscribe, and do-not-contact state before any person-level action.
 - Honor configured spend/budget caps. Do not retry a billable request blindly after timeout.
 - Keep connection secrets in the sealed connection or server environment. Never print or commit them.

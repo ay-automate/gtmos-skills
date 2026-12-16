@@ -188,7 +188,7 @@ schedule: { kind: manual }
   `soft_merge` / `sheet` never overwrite a human-set value. Every write carries provenance
   (`source:<toolkit>:<tool>`) and an observation of the raw item.
 - Write-back is `gtm_act source.update_record { mappingKey, recordId, fields }` with TARGET field names
-  from `writeBack.fieldMap`: a proposal a different human approves; `source.undo_update_record
+  from `writeBack.fieldMap`: a proposal approved under the org's approval policy; `source.undo_update_record
   { approvalId }` restores the snapshot when the mapping has a `getTool`.
   The write-back never uses a query tool or a query argument (`sql`, `statement`...) as its tools, arguments or
   field names: such a mapping is refused.
