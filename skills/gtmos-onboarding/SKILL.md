@@ -176,7 +176,7 @@ Every recommender, monitor and classifier is an AI agent, so the model key is st
 | `onboarding.suggest` | read (`gtm_query`) | Suggested engines, blueprints and sources, each with reasons [{ fact, source }]. |
 | `blueprint.list` | read (`gtm_query`) | The blueprint catalog. |
 | `blueprint.get` | read (`gtm_query`) | One blueprint: what it installs. |
-| `blueprint.apply` | proposes (`gtm_act`); a different human approves | Seed a blueprint without a motion (older setups). The setup now builds motions: prefer motion.create_from_template. |
+| `blueprint.apply` | proposes (`gtm_act`); approved under the org's approval policy (by default a different human) | Seed a blueprint without a motion (older setups). The setup now builds motions: prefer motion.create_from_template. |
 | `motion.create_from_template` | you may call it (`gtm_act`) | Needs engine.configure (the `build` scope). Build the picked template(s) into DRAFT motions: hybrid = one motion for the same buyers (an entry path per template), separate = one motion per template; owner, team and approvers are members. Proposes one ChangeSet per motion a different human approves; returns each motion's openItems (e.g. add an entry offer before going live). Usually left to the build (Screen 6), which creates them from profile.motionPlan. |
 | `motion.stakeholders.add` | **human only**: agent keys are refused | Add a member or an external person (name and email) a motion reports to. Human only, owner or admin: an external email is personal data. The build adds the setup's external stakeholders when a person runs it. |
 
@@ -334,7 +334,7 @@ The cards of this screen and who can approve them:
 | `stage_map.unmapped` | read (`gtm_query`) | CRM stage values not mapped to a canonical stage yet (real values from the CRM): the crm_stages card. |
 | `stage_map.suggest` | read (`gtm_query`) | Deterministic stage mapping suggestions. |
 | `stage_map.ai_suggest` | you may call it (`gtm_act`) | Model-assisted stage mapping suggestions (review them with the user). An agent key needs engine.configure. |
-| `stage_map.set` | proposes (`gtm_act`); a different human approves | Save a stage mapping the user confirmed. An agent key needs engine.configure, and an agent's call becomes an approval proposal: the approver signs it. |
+| `stage_map.set` | proposes (`gtm_act`); approved under the org's approval policy (by default a different human) | Save a stage mapping the user confirmed. An agent key needs engine.configure, and an agent's call becomes an approval proposal: the approver signs it. |
 | `journey.list` | read (`gtm_query`) | The org's journeys (the stages card's current state). |
 | `customer_type.list` | read (`gtm_query`) | The org's customer types, the journeys they route to and how many companies each holds (the customer_types card's current state). |
 | `customer_type.classify` | read (`gtm_query`) | Which customer type a company, person or deal is, and which types it matches. |
@@ -350,7 +350,7 @@ The cards of this screen and who can approve them:
 | `identity_dq.dq_policy.get` | read (`gtm_query`) | The data-quality policy in force (definition.data_quality_policy): required fields, validity rules, the staleness window. The import gate reads it. |
 | `identity_dq.dq_policy.propose` | you may call it (`gtm_act`) | Propose a new data-quality policy version from what the user confirmed. A person signs it; nothing is live until then. |
 | `identity_dq.steward_plan` | read (`gtm_query`) | Plan one data steward bundle (duplicate merges and value fixes) with the evidence and the count, before anyone is asked to approve. |
-| `identity_dq.steward_bundle` | proposes (`gtm_act`); a different human approves | Propose that bundle for approval. Show the plan first; the approval says what runs. |
+| `identity_dq.steward_bundle` | proposes (`gtm_act`); approved under the org's approval policy (by default a different human) | Propose that bundle for approval. Show the plan first; the approval says what runs. |
 | `funnel.list` | read (`gtm_query`) | The org's funnels (definition.funnel) with their stages and status. |
 | `funnel.evaluate` | read (`gtm_query`) | The cohort funnel: per stage entered, converted, rate, sample and median days, with an honest coverage block. Quote the coverage block with every rate. |
 | `board.target.get` | read (`gtm_query`) | The revenue target that applies (the signed definition.revenue_target in prod), the dev draft and the spec an editor starts from. |
@@ -458,7 +458,7 @@ The build steps, in run order:
 
 | Operation | Access | Use |
 |---|---|---|
-| `onboarding.build.start` | proposes (`gtm_act`); a different human approves | Start the build run (a worker job). Each step runs real operations AS YOU (your scopes, your delegator's role profile); what a step proposes waits for a different human in Approvals. One run at a time; retryRunId re-runs only a finished run's failed / partial / cancelled / unrun steps. Needs engine.configure (the `build` scope). |
+| `onboarding.build.start` | proposes (`gtm_act`); approved under the org's approval policy (by default a different human) | Start the build run (a worker job). Each step runs real operations AS YOU (your scopes, your delegator's role profile); what a step proposes waits for a different human in Approvals. One run at a time; retryRunId re-runs only a finished run's failed / partial / cancelled / unrun steps. Needs engine.configure (the `build` scope). |
 | `onboarding.build.get` | read (`gtm_query`) | The run's live log: each step's status, real results and linked ids (ChangeSets, approvals, asks #n, adapters, jobs), and needsHuman (your proposals still waiting, the asks you raised). |
 | `onboarding.build.cancel` | you may call it (`gtm_act`) | Needs engine.configure (the `build` scope). Stop a run between steps (its requester or an owner / admin). What a finished step proposed stays proposed. |
 | `onboarding.cards.resolve` | you may call it (`gtm_act`) | Needs engine.configure (the `build` scope). Settle the cards waiting on an approval: executed = approved, rejected / expired = failed (editable again). Never approves anything; the build's first step runs it. |
@@ -519,7 +519,7 @@ The recommendation rules are guidance and hard limits for that agent, never a tr
 | `recommendation.dismiss` | **human only**: agent keys are refused | Dismiss a recommendation with a reason. Agent keys are refused. |
 | `recommendation.withdraw` | **human only**: agent keys are refused | Withdraw a recommendation whose premise turned out false, with a reason, even one already acted on. It cancels nothing: it returns the tasks the approved action created (linkedTaskIds) for a person to cancel. An owner or admin signed in as a person; agent keys are refused. |
 | `recommendation.start_mission` | **human only**: agent keys are refused | Start a bounded mission from an accepted low-risk recommendation. Agent keys are refused; nothing runs until a person approves the mission plan. |
-| `recommendation.act` | proposes (`gtm_act`); a different human approves | Act on an accepted recommendation: its operation is proposed at its own tier and approved under the org's approval policy. |
+| `recommendation.act` | proposes (`gtm_act`); approved under the org's approval policy (by default a different human) | Act on an accepted recommendation: its operation is proposed at its own tier and approved under the org's approval policy. |
 | `recommendation.measure` | you may call it (`gtm_act`) | Read the same funnel again over the same cohorts and write before and after into the recommendation's outcome. |
 | `plays.catalog` | read (`gtm_query`) | The plays the plan can use (refs catalog:<key>, org:<key>, request:<id>). |
 | `onboarding.plan.set` | you may call it (`gtm_act`) | Shape the 90-day plan: add plays from plays.catalog to a lane, remove, defer with a reason, bring back, reorder, pin a lane, set your own hours, ask Studio for a new play (request). Capacity comes from the Welcome hours; what does not fit is deferred with the reason. Publishes nothing. |
@@ -529,7 +529,7 @@ The recommendation rules are guidance and hard limits for that agent, never a tr
 | `onboarding.launch.preview` | read (`gtm_query`) | What Launch would sign, promote and turn live (nothing written): tell the person what launching needs. |
 | `onboarding.launch` | **human only**: agent keys are refused | Launch: sign + promote every setup definition, engines live only per the approved autonomy card. A human runs it in the console. |
 | `definition.sign_many` | **human only**: agent keys are refused | Sign the proposed definitions: a human, never the person who proposed them. |
-| `env.promote` | proposes (`gtm_act`); a different human approves | Needs engine.configure (the `build` scope). Propose promoting dev -> prod; a different human approves and executes it. |
+| `env.promote` | proposes (`gtm_act`); approved under the org's approval policy (by default a different human) | Needs engine.configure (the `build` scope). Propose promoting dev -> prod; a different human approves and executes it. |
 
 ## Human-only: what you do instead
 

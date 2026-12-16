@@ -51,7 +51,7 @@ GTM OS already holds the meeting, the people on it, the deal, every synced email
 
 **4. Write the brief** in the format under *Format the brief* below. Every fact carries where it came from (a transcript date, an email date, a signal's source). A section with no data is left out, never filled.
 
-**5. Save or deliver it.** Saving the brief on the record is an internal write: `activity.log {subject: {objectType: "gtm.deal", id}, kind: "note", summary}` (or on the contact). Pushing it to the rep's Slack is `channel.deliver {channel: "slack", audience, item}`, a class E effect for the org's own people only. Unlike most E-class operations it is not proposed: it delivers in the same call. In Dry Mode, or while the routing engine is dry, it stays a draft. In dry mode, or when the user only asked to see it, show the brief in chat and stop.
+**5. Save or deliver it.** Saving the brief on the record is an internal write: `activity.log {subject: {objectType: "gtm.deal", id}, kind: "note", summary}` (or on the contact). Pushing it to the rep's Slack is `channel.deliver {channel: "slack", audience, item}`, a class E effect for the org's own people only. Unlike most E-class operations it is not proposed (unless the org added a gate rule for it): it delivers in the same call. In Dry Mode, or while the routing engine is dry, it stays a draft; then, or when the user only asked to see it, show the brief in chat and stop.
 
 Nothing in this skill changes a deal stage, sends a message or writes to the CRM of record.
 

@@ -204,7 +204,7 @@ no password is stored, the person stores it again in their own terminal with the
 it names; never ask for the password. If it notes that the password is still in that folder's
 `.env` (an install from before 0.3.3), it still signs in: tell the person that
 `gtm doctor --dir <instance dir>` (or `gtm up` in that folder) moves it into the store without
-printing it.) The `gtm token create` output of that one call shows the key ONCE with its export lines. Then connect this workspace
+printing it.) The `gtm token create` output shows the key ONCE with its export lines. Then connect this workspace
 to the instance and pull the LIVE reference docs:
 
 ```bash

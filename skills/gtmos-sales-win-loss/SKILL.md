@@ -39,7 +39,7 @@ GTM OS holds every closed deal with its stage history, loss reason, deal type, c
 
 **3. Honest numbers.** Every rate shows its `n`. If a cut has fewer than ten closed deals, show the count and write "not enough data yet" instead of a percentage. A loss reason comes from `lossReason`, a transcript or an email, with its date; an inferred reason is labelled as inferred. Totals in the headline must match the detail rows.
 
-**4. Output.** Use the text format in step 5 of the method below. If the user wants a document, the `output-docgen` connector can render it; delivering it to the team's channel is `channel.deliver` (class E, for the org's own people only: delivered in the same call, not proposed; a draft in Dry Mode).
+**4. Output.** Use the text format in step 5 of the method below. If the user wants a document, the `output-docgen` connector can render it; delivering it to the team's channel is `channel.deliver` (class E, for the org's own people only: delivered in the same call, not proposed unless the org added a gate rule for it; a draft in Dry Mode).
 
 When the learning loop is available, `score.learning_report` shows which score criteria actually predicted wins; cite it next to your patterns rather than in place of them.
 

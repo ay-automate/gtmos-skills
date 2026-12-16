@@ -26,7 +26,7 @@ metadata:
 
 **3. Write.** Apply the method below. Every figure carries its source in a footnote or column. A KPI with too little data reads "not enough data yet (n = …)" and is not compared week over week.
 
-**4. Deliver.** Render through the `output-docgen` connector, or post it to the org's own people with `channel.deliver` E. Unlike most E-class operations it is not proposed: it delivers in the same call, only to members or matched Slack users, never to a prospect, and a non-production environment does not push it. In Dry Mode, or while the routing engine is dry, it stays a draft. Post only when the user asked for it.
+**4. Deliver.** Render through the `output-docgen` connector, or post it to the org's own people with `channel.deliver` E. Unlike most E-class operations it is not proposed (unless the org added a gate rule for it): it delivers in the same call, only to the org's members, matched Slack users or its own Slack channels, never to a prospect, and a non-production environment does not push it. In Dry Mode, or while the routing engine is dry, it stays a draft. Post only when the user asked for it.
 
 ## Without GTM OS
 
