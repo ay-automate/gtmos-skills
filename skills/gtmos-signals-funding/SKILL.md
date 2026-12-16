@@ -27,7 +27,7 @@ metadata:
 
 **3. Record each round.** `signals.record` D with `kind: "funding"`, the account, a summary (round, amount, lead investor), `occurredAt` = the announcement date (a real date, not before 1990-01-01 and not more than 24 hours ahead, otherwise the call is refused: leave it out when you do not know it), `dedupeKey` = the article URL, and `evidence {sourceUrl, matchedText, provider}`. A round seen only in the news stays marked as news-only. A person verifies signals (`signals.verify`); agents record them unverified and cannot set a status.
 
-**4. Act.** The signal-led first touch is the `sdr-agent` in `stdlib/pack.core-agents` (it runs on verified funding signals) or `gtmos-outreach-first-lines`. Every send follows the approval policy.
+**4. Act.** The signal-led first touch is the `sdr-agent` in `stdlib/pack.core-agents` (it runs on verified funding signals) or `gtmos-outreach-first-lines`. Every send follows the approval policy, and a first message to someone never contacted always waits for a person.
 
 ## Without GTM OS
 

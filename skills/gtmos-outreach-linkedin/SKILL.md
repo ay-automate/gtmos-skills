@@ -23,7 +23,7 @@ metadata:
 
 **2. Draft.** `outreach.draft_message {contactId, channel: "linkedin", ...}` D, or `outreach.draft_personalized_message` (*spends inline*: the org's model). Use the method below; the invite note must fit `noteMaxChars`. `brand.check_text` Q on the copy, and any claim goes through `gtmos-content-claims-gate`.
 
-**3. Propose the send.** `outreach.send_message` E on an activated LinkedIn lane proposes, and the send follows the approval policy (by default a different person approves). Over a seat cap a send is held until room opens, never dropped (`policy.trust_holds.list` Q shows held actions). Suppression, consent and the first-degree snapshot (no connection request to an existing connection) are checked before it goes.
+**3. Propose the send.** `outreach.send_message` E on an activated LinkedIn lane proposes, and the send follows the approval policy (by default a different person approves; a first message to someone never contacted always waits for a person). Over a seat cap a send is held until room opens, never dropped (`policy.trust_holds.list` Q shows held actions). Suppression, consent and the first-degree snapshot (no connection request to an existing connection) are checked before it goes.
 
 **4. In a sequence.** A LinkedIn step in a `definition.sequence` (`gtmos-outreach-sequences`) sets `linkedin.action`: `connect_then_message` sends the note, waits for the accept (`acceptWait`, then the next step or an exit) and only then the message. A reply on LinkedIn or email stops every channel for that person. `outreach.step_stats` Q measures each LinkedIn step like an email step. The note and the message take the same merge fields as an email step, the org's custom fields included (see `gtmos-outreach-sequences`).
 

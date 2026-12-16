@@ -36,7 +36,7 @@ Structured data is part of the **SEO & GEO engine**. The engine audits tracked p
 
 **3. Write the JSON-LD with the method below.** Use only facts the org can stand behind: values from the page itself, `brand.get`, CRM records (`records.get`) and active proof. An `AggregateRating` or `Review` needs real, disclosed reviews; if proof does not back it, leave it out. Validate the block before you propose it.
 
-**4. Propose the change.** `seo_geo.publish_content_change {contentAssetId, schemaJsonLd}` (E) proposes the markup; add `submitSitemap: true` only when the page set changed. A different person approves it (`seo_geo.publish_queue` shows current vs proposed JSON-LD; `runtime.list_approvals`). You never approve. If a published change was wrong, `seo_geo.undo_content_change` (E) proposes the rollback.
+**4. Propose the change.** `seo_geo.publish_content_change {contentAssetId, schemaJsonLd}` (E) proposes the markup; add `submitSitemap: true` only when the page set changed. It follows the approval policy, by default a different person approves it (`seo_geo.publish_queue` shows current vs proposed JSON-LD; `runtime.list_approvals`). You never approve. If a published change was wrong, `seo_geo.undo_content_change` (E) proposes the rollback.
 
 **5. Check the outcome.** After the change is live, re-run `seo_geo.run_audit` and watch `seo_geo.get_page_performance {contentAssetId, limit}`. Rich-result changes take weeks; with little data, say "not enough data yet".
 

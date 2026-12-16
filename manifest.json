@@ -12,8 +12,8 @@
     },
     {
       "path": "agents/ads-analyst.md",
-      "sha256": "1a0b29082fa7bef3a2c8204db653ecae60fd6bae083c18c684b9fb09f2adde30",
-      "bytes": 11227
+      "sha256": "50e8c4b7087336808786965a29b3d4a16a7842aac77ae5603c147e9847f408ad",
+      "bytes": 11268
     },
     {
       "path": "agents/competitive-analyst.md",
@@ -22,8 +22,8 @@
     },
     {
       "path": "agents/content-strategist.md",
-      "sha256": "9ae3d2e1fa1d3021d0fb493c008dd6cb37fb9f8f38fd53a3ef5598dd5bea270d",
-      "bytes": 12834
+      "sha256": "24b52704e57ddb5ac496673c22b80cbe105eb4e363087c789f8cadc516539cb3",
+      "bytes": 12899
     },
     {
       "path": "agents/customer-success-manager.md",
@@ -42,13 +42,13 @@
     },
     {
       "path": "agents/eval-reviewer.md",
-      "sha256": "65ba79c80354dc37bbc46ac14516301ba54ca9a134c15dcf03d36f768d0306a1",
-      "bytes": 7369
+      "sha256": "5c65d88a196eb8fa70ba5fecf01768a4376e55954d95d15a3de161e2cf6d98c5",
+      "bytes": 7734
     },
     {
       "path": "agents/gtm-operator.md",
-      "sha256": "af76cf708787031712e45fd5c234c41fae65b55cc0a099846019670d3caa0f1a",
-      "bytes": 10991
+      "sha256": "d877304d96e9dcc5dfe561a48bccc9b4db7ab449323cd6b0501fa149eb40ebb0",
+      "bytes": 11074
     },
     {
       "path": "agents/revops-analyst.md",
@@ -397,8 +397,8 @@
     },
     {
       "path": "skills/gtmos-analytics-gtm-report/SKILL.md",
-      "sha256": "0229bf2b7d8e4399d9567cced658394c264e59284ad4e260b96041b956a5ea3a",
-      "bytes": 11677
+      "sha256": "faa3afcbcfba29d4b4c76804737d588e10a28fb6ea2facfce6d526bebd43738b",
+      "bytes": 11935
     },
     {
       "path": "skills/gtmos-analytics-gtm-report/references/zapier-campaign-postmortem.md",
@@ -627,8 +627,8 @@
     },
     {
       "path": "skills/gtmos-engine-catalog/SKILL.md",
-      "sha256": "f4d6df48fb1c55d7b1bbc408a3fa48cf7e291dda3873ecbc1c45b642ddf1b669",
-      "bytes": 33239
+      "sha256": "a8b03327b899003a519a20f3d28644ba4f50267c62999f43c7130373789f01f2",
+      "bytes": 33332
     },
     {
       "path": "skills/gtmos-leads-buying-committee/SKILL.md",
@@ -972,8 +972,8 @@
     },
     {
       "path": "skills/gtmos-onboarding/SKILL.md",
-      "sha256": "36e01b99808ba6d624be69e83975e15e994cbe9a954fab4835427c008e3eb5b3",
-      "bytes": 65711
+      "sha256": "5a1985f8adc13a1ce35b0fa7e4dd9db44b0814b7879a2752766f89394fa742c9",
+      "bytes": 65748
     },
     {
       "path": "skills/gtmos-ops-marketing-loops/SKILL.md",
@@ -1017,8 +1017,8 @@
     },
     {
       "path": "skills/gtmos-outreach-cold-email/SKILL.md",
-      "sha256": "d2cdced4362140a1e692cd9fb5b0b5d500e28db737de0d6dddbf67d505480ec1",
-      "bytes": 18914
+      "sha256": "afdbe0fff9d090e6ea3a2703826f0043bc57f7173f8204afd64e8fbbfd07b5ba",
+      "bytes": 19062
     },
     {
       "path": "skills/gtmos-outreach-cold-email/references/benchmarks.md",
@@ -1082,13 +1082,13 @@
     },
     {
       "path": "skills/gtmos-outreach-linkedin/SKILL.md",
-      "sha256": "d37a826773c986c745a0e0a731cc56609e5015a365a23b8a5cc8fd8ecd711191",
-      "bytes": 7618
+      "sha256": "fd549262898b5d6a9ee34abf661372ea1d48a0743d06a1a527a6e21a8ea42110",
+      "bytes": 7688
     },
     {
       "path": "skills/gtmos-outreach-sequences/SKILL.md",
-      "sha256": "eda117197442c73bb3c116a8d34e3b2db251a139b8e4334dcc76333d4b4d57b6",
-      "bytes": 12232
+      "sha256": "58a9766b124c046b3c3fbc740c674ac184252c165dc314b5dceff5867f7eb96e",
+      "bytes": 12374
     },
     {
       "path": "skills/gtmos-research-account/SKILL.md",
@@ -1182,8 +1182,8 @@
     },
     {
       "path": "skills/gtmos-sales-call-prep/SKILL.md",
-      "sha256": "997bffbf3f1b196958cbbeb9b6cc54c445fb8b588474577f846173341985e21c",
-      "bytes": 12681
+      "sha256": "956f55b8d899e15cec169797d0a1a2939ce23b7a7c330a051ca68210c1c8d2d6",
+      "bytes": 12767
     },
     {
       "path": "skills/gtmos-sales-enablement/SKILL.md",
@@ -1232,8 +1232,8 @@
     },
     {
       "path": "skills/gtmos-sales-win-loss/SKILL.md",
-      "sha256": "3a18ebd273ab02ec494db1b4fd8768434fca96424e0030bd79a04f1387c5085f",
-      "bytes": 11781
+      "sha256": "bfbed89ecc7a8267732f83dc0dbfac7164efce72dfe1c43529e627eafaa6410b",
+      "bytes": 11861
     },
     {
       "path": "skills/gtmos-score-icp/SKILL.md",
@@ -1372,8 +1372,8 @@
     },
     {
       "path": "skills/gtmos-seo-content-brief/SKILL.md",
-      "sha256": "8856f5a00e2dcf2f90f0a60eb31b7c11735dc2cc29aec3358eb86f753da82208",
-      "bytes": 15281
+      "sha256": "162cb35e24b391f97006ee9380b9c97d3801f0c15092bfa843d93408f587926f",
+      "bytes": 15442
     },
     {
       "path": "skills/gtmos-seo-content-brief/references/excluded-domains.md",
@@ -1647,8 +1647,8 @@
     },
     {
       "path": "skills/gtmos-seo-schema/SKILL.md",
-      "sha256": "b9d3bdb2585d30b3157e2c3b401612ff15204b5b94176e3bc86ad052362027cc",
-      "bytes": 13343
+      "sha256": "aaa7da5ee6e8f5351ec785f4972152ab9c9daaf37b40ba20c61b3f6d7b170596",
+      "bytes": 13386
     },
     {
       "path": "skills/gtmos-seo-schema/references/corey-schema.md",
@@ -1782,8 +1782,8 @@
     },
     {
       "path": "skills/gtmos-setup/SKILL.md",
-      "sha256": "6cdf0045c33e1e35cf00e9490f0945ebcda743b1db218bfef898d39689da5dcb",
-      "bytes": 29575
+      "sha256": "1bbfcdbf27bff646504fb6baf464ae4f56e48bbbb1261c053d794cf56e3db58e",
+      "bytes": 29668
     },
     {
       "path": "skills/gtmos-signals-account-digest/SKILL.md",
@@ -1792,13 +1792,13 @@
     },
     {
       "path": "skills/gtmos-signals-funding/SKILL.md",
-      "sha256": "5cac8dc673835a1372288f498939d5898322441afcb030b5c98150a002c6ebef",
-      "bytes": 7618
+      "sha256": "f535d9e2e101d756c9c0f8f8940643a965a516cdd1b497cf1ffdfc242e2cdabc",
+      "bytes": 7692
     },
     {
       "path": "skills/gtmos-signals-hiring/SKILL.md",
-      "sha256": "074371238ce4bfc69470faf289282eb1272d2f852660055b915074a72491cfc8",
-      "bytes": 7945
+      "sha256": "c26a87614ceebe74f3a759bd8030a47884b873d2188887ed8834758567166440",
+      "bytes": 8010
     },
     {
       "path": "skills/gtmos-signals-job-changes/SKILL.md",

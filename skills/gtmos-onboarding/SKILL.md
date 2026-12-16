@@ -500,7 +500,7 @@ over MCP, read `recommendation.context`, write the set from it and post it with 
 The recommendation rules are guidance and hard limits for that agent, never a trigger.
 `recommendation.accept`, `recommendation.dismiss` and
 `recommendation.start_mission` are the owner's, and `recommendation.withdraw` (a premise turned out false, even after an act) an owner's or admin's (agent keys are refused). After an accept you may call
-`recommendation.act` (a different person approves it) and, later, `recommendation.measure`.
+`recommendation.act` (approved under the org's approval policy, never by you) and, later, `recommendation.measure`.
 `motion.checkpoint` (the +30, +60 and +90 day readings) is the person's too: bring the real numbers.
 
 | Operation | Access | Use |
@@ -519,7 +519,7 @@ The recommendation rules are guidance and hard limits for that agent, never a tr
 | `recommendation.dismiss` | **human only**: agent keys are refused | Dismiss a recommendation with a reason. Agent keys are refused. |
 | `recommendation.withdraw` | **human only**: agent keys are refused | Withdraw a recommendation whose premise turned out false, with a reason, even one already acted on. It cancels nothing: it returns the tasks the approved action created (linkedTaskIds) for a person to cancel. An owner or admin signed in as a person; agent keys are refused. |
 | `recommendation.start_mission` | **human only**: agent keys are refused | Start a bounded mission from an accepted low-risk recommendation. Agent keys are refused; nothing runs until a person approves the mission plan. |
-| `recommendation.act` | proposes (`gtm_act`); a different human approves | Act on an accepted recommendation: its operation is proposed at its own tier and a different person approves. |
+| `recommendation.act` | proposes (`gtm_act`); a different human approves | Act on an accepted recommendation: its operation is proposed at its own tier and approved under the org's approval policy. |
 | `recommendation.measure` | you may call it (`gtm_act`) | Read the same funnel again over the same cohorts and write before and after into the recommendation's outcome. |
 | `plays.catalog` | read (`gtm_query`) | The plays the plan can use (refs catalog:<key>, org:<key>, request:<id>). |
 | `onboarding.plan.set` | you may call it (`gtm_act`) | Shape the 90-day plan: add plays from plays.catalog to a lane, remove, defer with a reason, bring back, reorder, pin a lane, set your own hours, ask Studio for a new play (request). Capacity comes from the Welcome hours; what does not fit is deferred with the reason. Publishes nothing. |

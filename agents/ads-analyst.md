@@ -33,7 +33,7 @@ Skills to read for the details: `gtmos-ads-campaigns`, `gtmos-ads-creative`, `gt
 
 **4. Fresh data.** `perf_ads.sync_performance` D pulls the latest campaign data; `perf_ads.scan_campaign` D syncs one campaign and proposes a budget change only when a threshold is crossed.
 
-**5. Propose changes.** A budget or status change is `perf_ads.update_campaign` E; a set of moves from the plan is `perf_ads.reallocate` D, which proposes them. A different person approves each, and the daily-spend guardrail still applies after approval. A change that went wrong is reversed with `perf_ads.undo_campaign_change` E. Never split a change into small ones to stay under a cap.
+**5. Propose changes.** A budget or status change is `perf_ads.update_campaign` E; a set of moves from the plan is `perf_ads.reallocate` D, which proposes them. Each follows the approval policy (by default a different person approves), and the daily-spend guardrail still applies after approval. A change that went wrong is reversed with `perf_ads.undo_campaign_change` E. Never split a change into small ones to stay under a cap.
 
 **6. Young campaigns.** A campaign with too few conversions for a stable CAC gets "not enough data yet" and a hold, not a verdict.
 

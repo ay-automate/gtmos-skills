@@ -204,7 +204,7 @@ no password is stored, the person stores it again in their own terminal with the
 it names; never ask for the password. If it notes that the password is still in that folder's
 `.env` (an install from before 0.3.3), it still signs in: tell the person that
 `gtm doctor --dir <instance dir>` (or `gtm up` in that folder) moves it into the store without
-printing it.) The output shows the key ONCE with its export lines. Then connect this workspace
+printing it.) The `gtm token create` output of that one call shows the key ONCE with its export lines. Then connect this workspace
 to the instance and pull the LIVE reference docs:
 
 ```bash
@@ -216,7 +216,8 @@ GTMOS_API_URL=<api> GTMOS_TOKEN='<agent key>' GTMOS_ORG=<org id> gtm doctor
 `gtm init` writes `.claude/gtmos-instance.json` (no secret), refreshes `.mcp.json` (Bearer
 `${GTMOS_AGENT_TOKEN}`), `.claude/gtm-context.md` and `docs/gtmos/reference/` from the live org. It
 refuses a key that can approve (exit 3). `gtm doctor` lists what is not live yet -- step 6 fixes it.
-A doctor line about the headcount binding (GTM OS 0.3.3) means the org applied a blueprint before 0.3.2: run
+A doctor line about the headcount binding (GTM OS 0.3.3) means the binding is an older shipped version (a
+blueprint applied before 0.3.2) or was changed by hand: run
 `gtm blueprint refresh-check`, and only when it answers `old_shipped` propose the shipped version with
 `gtm blueprint refresh-propose`: a person approves it, signs the new version and promotes it, and nothing
 changes before that. A `customized` binding is reported with its differences and never written.

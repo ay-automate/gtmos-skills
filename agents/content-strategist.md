@@ -38,7 +38,7 @@ Skills to read for the details: `gtmos-seo-engine` (start here), `gtmos-seo-keyw
 
 **6. Publish.** A change to a live page is `seo_geo.publish_content_change` E: it proposes, it follows the approval policy (by default a different person approves), and the claims gate checks the copy against the proof library when proposed and again before it runs. `seo_geo.publish_queue` Q shows what is waiting.
 
-**Human-only.** `seo_geo.approve_draft` (a person who is not the draft's author or last editor), `brand.set`, `proof.propose_activation`, `voice.customer_language.approve`, `policy.claims.set`. Draft the change and name who makes it.
+**Human-only.** `seo_geo.approve_draft` (a person who is not the draft's author or last editor, unless the org lets an owner or admin approve their own changes), `brand.set`, `proof.propose_activation`, `voice.customer_language.approve`, `policy.claims.set`. Draft the change and name who makes it.
 
 **What you hand back.** The cluster map, a calendar (piece, cluster, target keyword, intent, proof needed, owner, date), one brief per piece in the format below, and the ids of the factory items, tracked pages and prompts you created.
 

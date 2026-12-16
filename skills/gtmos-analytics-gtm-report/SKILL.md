@@ -1,6 +1,6 @@
 ---
 name: gtmos-analytics-gtm-report
-description: "Build the weekly GTM report, pipeline pack or campaign post-mortem where every figure names the operation or system it came from, small samples are flagged, and data gaps are stated. With GTM OS connected it reads query.engine_kpis, crm.dashboard, money.attribution and money.revenue, each engine's KPIs, sync.health and sync.completeness, and delivers the report as a document or through channel.deliver for approval. Use for \"weekly report\", \"GTM report\", \"pipeline report\", \"sales report\", \"marketing report\", \"board pack\", \"campaign post-mortem\", \"how did we do this week\"."
+description: "Build the weekly GTM report, pipeline pack or campaign post-mortem where every figure names the operation or system it came from, small samples are flagged, and data gaps are stated. With GTM OS connected it reads query.engine_kpis, crm.dashboard, money.attribution and money.revenue, each engine's KPIs, sync.health and sync.completeness, and delivers the report as a document or through channel.deliver to the org's own team. Use for \"weekly report\", \"GTM report\", \"pipeline report\", \"sales report\", \"marketing report\", \"board pack\", \"campaign post-mortem\", \"how did we do this week\"."
 license: Apache-2.0 AND MIT
 metadata:
   version: "0.1.0"
@@ -26,7 +26,7 @@ metadata:
 
 **3. Write.** Apply the method below. Every figure carries its source in a footnote or column. A KPI with too little data reads "not enough data yet (n = …)" and is not compared week over week.
 
-**4. Deliver.** Render through the `output-docgen` connector, or post with `channel.deliver` E, which follows the approval policy (by default a different person approves).
+**4. Deliver.** Render through the `output-docgen` connector, or post it to the org's own people with `channel.deliver` E. Unlike most E-class operations it is not proposed: it delivers in the same call, only to members or matched Slack users, never to a prospect, and a non-production environment does not push it. In Dry Mode, or while the routing engine is dry, it stays a draft. Post only when the user asked for it.
 
 ## Without GTM OS
 
